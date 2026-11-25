@@ -76,13 +76,15 @@
       gap: var(--gap-m);
     }
 
-    #tabAim.active {
+    /* 瞄準器與解Spare分頁維持一頁式滿版不滾動 */
+    #tabAim.active, #tabSpare.active {
       overflow: hidden;
       gap: var(--gap-s);
       padding: 2px 10px 4px;
       padding-bottom: calc(56px + env(safe-area-inset-bottom, 12px));
     }
 
+    /* 底部四分頁導航列 */
     .bottom-nav {
       position: absolute;
       bottom: 0;
@@ -95,7 +97,7 @@
       -webkit-backdrop-filter: blur(16px);
       border-top: 1px solid var(--border-glass);
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       z-index: 99;
     }
 
@@ -108,18 +110,19 @@
       align-items: center;
       justify-content: center;
       gap: 2px;
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 600;
       cursor: pointer;
     }
 
     .nav-item svg {
-      width: 20px;
-      height: 20px;
+      width: 19px;
+      height: 19px;
       fill: currentColor;
     }
 
     .nav-item.active-aim { color: var(--primary); }
+    .nav-item.active-spare { color: var(--rose); }
     .nav-item.active-biao { color: var(--gold); }
     .nav-item.active-total { color: var(--emerald); }
 
@@ -131,7 +134,7 @@
     }
 
     .top-bar h1 {
-      font-size: 1.05rem;
+      font-size: 1.02rem;
       font-weight: 800;
       letter-spacing: 0.3px;
     }
@@ -145,26 +148,27 @@
     }
 
     .pill-btn {
-      padding: 3px 8px;
+      padding: 3px 7px;
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 600;
       border-radius: 6px;
       cursor: pointer;
     }
 
     .pill-btn.active { background: var(--primary); color: #090d16; }
+    .pill-btn.active-rose { background: var(--rose); color: #090d16; }
     .pill-btn.active-gold { background: rgba(251, 191, 36, 0.22); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.4); }
     .pill-btn.active-emerald { background: rgba(16, 185, 129, 0.22); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.4); }
 
-    /* 瞄準器 */
+    /* ================= 瞄準器 & 解Spare 共用樣式 ================= */
     .aim-result-card {
       background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
       border: 1px solid var(--border-glass);
       border-radius: 12px;
-      padding: 8px 12px;
+      padding: 7px 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -172,17 +176,22 @@
     }
 
     .aim-target-num {
-      font-size: 2.2rem;
+      font-size: 2.15rem;
       font-weight: 800;
       color: var(--primary);
       line-height: 1;
       text-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
     }
 
+    .aim-target-num.rose-num {
+      color: var(--rose);
+      text-shadow: 0 0 16px rgba(251, 113, 133, 0.38);
+    }
+
     .aim-controls {
       background: var(--bg-card);
       border-radius: 12px;
-      padding: 8px 10px;
+      padding: 7px 10px;
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 6px 12px;
@@ -200,11 +209,12 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       font-weight: 500;
     }
 
     .val-txt { color: var(--primary); font-weight: 700; }
+    .val-txt.rose-txt { color: var(--rose); }
 
     .slider-row {
       display: flex;
@@ -239,6 +249,7 @@
       cursor: pointer;
     }
 
+    input[type=range].rose-slider::-webkit-slider-thumb { border-color: var(--rose); }
     input[type=range].gold-slider::-webkit-slider-thumb { border-color: var(--gold); }
     input[type=range].emerald-slider::-webkit-slider-thumb { border-color: var(--emerald); }
 
@@ -277,13 +288,117 @@
       overflow: hidden;
     }
 
-    #laneSvg {
+    .lane-svg-el {
       height: 100%;
       width: 100%;
       display: block;
     }
 
-    /* 標會卡片 */
+    /* ================= 解Spare 專屬球瓶互動面板 ================= */
+    .spare-rack-card {
+      background: var(--bg-card);
+      border: 1px solid rgba(251, 113, 133, 0.28);
+      border-radius: 12px;
+      padding: 7px 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .pin-triangle {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      flex-shrink: 0;
+    }
+
+    .pin-row {
+      display: flex;
+      gap: 6px;
+    }
+
+    .pin-btn {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.5px solid #64748b;
+      background: #0f172a;
+      color: #cbd5e1;
+      font-size: 0.66rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.12s;
+    }
+
+    .pin-btn.standing {
+      background: #f8fafc;
+      color: #090d16;
+      border-color: #f8fafc;
+      box-shadow: 0 0 8px rgba(248, 250, 252, 0.4);
+    }
+
+    .pin-btn.key-pin {
+      background: var(--rose);
+      color: #ffffff;
+      border-color: #ffe4e6;
+      box-shadow: 0 0 10px rgba(251, 113, 133, 0.7);
+      transform: scale(1.08);
+    }
+
+    .spare-presets-box {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+    }
+
+    .chip {
+      flex: 1 1 auto;
+      min-width: 34px;
+      text-align: center;
+      padding: 3px 5px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border-glass);
+      color: var(--text-muted);
+      font-size: 0.66rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: rgba(251, 191, 36, 0.22);
+      color: var(--gold);
+      border-color: rgba(251, 191, 36, 0.5);
+    }
+    .chip.active-rose {
+      background: rgba(251, 113, 133, 0.22);
+      color: #fecdd3;
+      border-color: var(--rose);
+    }
+    .chip.active-em {
+      background: rgba(16, 185, 129, 0.22);
+      color: var(--emerald);
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+    .chip.active-purp {
+      background: rgba(192, 132, 252, 0.25);
+      color: #e9d5ff;
+      border-color: var(--purple);
+    }
+
+    /* ================= 標會卡片樣式 ================= */
     .hero-card {
       background: linear-gradient(145deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%);
       border: 1px solid rgba(251, 191, 36, 0.35);
@@ -338,41 +453,6 @@
       text-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
     }
 
-    .chips-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-    }
-
-    .chip {
-      flex: 1 1 auto;
-      min-width: 36px;
-      text-align: center;
-      padding: 3px 5px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-glass);
-      color: var(--text-muted);
-      font-size: 0.68rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .chip.active {
-      background: rgba(251, 191, 36, 0.22);
-      color: var(--gold);
-      border-color: rgba(251, 191, 36, 0.5);
-    }
-    .chip.active-em {
-      background: rgba(16, 185, 129, 0.22);
-      color: var(--emerald);
-      border-color: rgba(16, 185, 129, 0.5);
-    }
-    .chip.active-purp {
-      background: rgba(192, 132, 252, 0.25);
-      color: #e9d5ff;
-      border-color: var(--purple);
-    }
-
     .generator-card {
       background: var(--bg-card);
       border: 1px solid var(--border-glass);
@@ -418,27 +498,10 @@
       cursor: pointer;
     }
 
-    .seg-btn.active {
-      background: var(--primary);
-      color: #090d16;
-    }
-
-    .seg-btn.active-purp {
-      background: var(--purple);
-      color: #090d16;
-    }
-
-    .seg-btn.active-dongxing {
-      background: linear-gradient(135deg, #f59e0b, #ef4444);
-      color: #ffffff;
-      box-shadow: 0 0 10px rgba(245, 158, 11, 0.4);
-    }
-
-    .seg-btn.active-highrpm {
-      background: linear-gradient(135deg, #06b6d4, #3b82f6);
-      color: #ffffff;
-      box-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
-    }
+    .seg-btn.active { background: var(--primary); color: #090d16; }
+    .seg-btn.active-purp { background: var(--purple); color: #090d16; }
+    .seg-btn.active-dongxing { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #ffffff; box-shadow: 0 0 10px rgba(245, 158, 11, 0.4); }
+    .seg-btn.active-highrpm { background: linear-gradient(135deg, #06b6d4, #3b82f6); color: #ffffff; box-shadow: 0 0 10px rgba(6, 182, 212, 0.4); }
 
     .special-banner {
       background: rgba(245, 158, 11, 0.12);
@@ -704,10 +767,10 @@
 
   <div class="app-shell">
 
-    <!-- ==================== 分頁 1：球道幾何瞄準計算器 ==================== -->
+    <!-- ==================== 分頁 1：球道幾何瞄準計算器 (Strike/轉折點) ==================== -->
     <div id="tabAim" class="tab-view active">
       <div class="top-bar">
-        <h1>🎯 球道幾何瞄準器</h1>
+        <h1>🎯 轉折點瞄準器</h1>
         <div class="pill-group">
           <button class="pill-btn active" id="btnRight" onclick="setHand('R')">右手 (右1板)</button>
           <button class="pill-btn" id="btnLeft" onclick="setHand('L')">左手 (左1板)</button>
@@ -773,12 +836,125 @@
           <span id="laneRightLabel">右1 ▶</span>
         </div>
         <div class="svg-box">
-          <svg id="laneSvg" viewBox="0 0 260 660" preserveAspectRatio="none"></svg>
+          <svg id="laneSvg" class="lane-svg-el" viewBox="0 0 260 660" preserveAspectRatio="none"></svg>
         </div>
       </div>
     </div>
 
-    <!-- ==================== 分頁 2：單局標會試算儀 ==================== -->
+    <!-- ==================== 分頁 2：解Spare 球瓶直線瞄準器 ==================== -->
+    <div id="tabSpare" class="tab-view">
+      <div class="top-bar">
+        <h1>🎳 解Spare 瞄準器</h1>
+        <div class="pill-group">
+          <button class="pill-btn active-rose" id="spAutoStanceBtn" onclick="toggleSpareAutoStance()">自動跨道站位: 開</button>
+        </div>
+      </div>
+
+      <!-- 結果顯示卡 -->
+      <div class="aim-result-card" style="border-color: rgba(251, 113, 133, 0.35);">
+        <div>
+          <div style="font-size: 0.7rem; color: var(--text-muted);">
+            目標箭頭 (15呎) · <span style="color: var(--emerald); font-weight: 600;" id="spLaydownInfo">落球 30.0 板</span>
+          </div>
+          <div style="font-size: 0.82rem; font-weight: 600; margin-top: 1px;" id="spTargetDesc">第 5 箭頭 (25板) 往右 1.8 板</div>
+        </div>
+        <div class="aim-target-num rose-num" id="spTargetBoard">23.2</div>
+      </div>
+
+      <!-- 互動式 10 顆球瓶架 + 常見殘局快選 -->
+      <div class="spare-rack-card">
+        <div class="pin-triangle">
+          <div class="pin-row">
+            <button class="pin-btn" id="pin7" onclick="selectSparePin(7)">7</button>
+            <button class="pin-btn" id="pin8" onclick="selectSparePin(8)">8</button>
+            <button class="pin-btn" id="pin9" onclick="selectSparePin(9)">9</button>
+            <button class="pin-btn key-pin" id="pin10" onclick="selectSparePin(10)">10</button>
+          </div>
+          <div class="pin-row">
+            <button class="pin-btn" id="pin4" onclick="selectSparePin(4)">4</button>
+            <button class="pin-btn" id="pin5" onclick="selectSparePin(5)">5</button>
+            <button class="pin-btn" id="pin6" onclick="selectSparePin(6)">6</button>
+          </div>
+          <div class="pin-row">
+            <button class="pin-btn" id="pin2" onclick="selectSparePin(2)">2</button>
+            <button class="pin-btn" id="pin3" onclick="selectSparePin(3)">3</button>
+          </div>
+          <div class="pin-row">
+            <button class="pin-btn" id="pin1" onclick="selectSparePin(1)">1</button>
+          </div>
+        </div>
+
+        <div class="spare-presets-box">
+          <div style="display:flex; justify-content:space-between; font-size:0.65rem; color:var(--text-muted);">
+            <span>點選球瓶或殘局：</span>
+            <span style="color:var(--rose); font-weight:700;" id="spLeaveLabel">10號瓶 (3.1板)</span>
+          </div>
+          <div class="chips-wrap" id="spPresetsWrap">
+            <button class="chip active-rose" onclick="applySparePreset('10')">10號瓶</button>
+            <button class="chip" onclick="applySparePreset('7')">7號瓶</button>
+            <button class="chip" onclick="applySparePreset('6-10')">6-10</button>
+            <button class="chip" onclick="applySparePreset('4-7')">4-7</button>
+            <button class="chip" onclick="applySparePreset('3-6-10')">3-6-10</button>
+            <button class="chip" onclick="applySparePreset('2-4-5')">2-4-5</button>
+            <button class="chip" onclick="applySparePreset('5')">5號瓶</button>
+            <button class="chip" onclick="applySparePreset('washout')">1-2-4-10</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2x2 滑桿控制組 -->
+      <div class="aim-controls">
+        <div class="ctrl-box">
+          <div class="ctrl-head"><span>滑步站點</span><span class="val-txt rose-txt" id="spStanceVal">35.0 板</span></div>
+          <div class="slider-row">
+            <span class="hint-txt" id="spStanceLeftHint">左39</span>
+            <input type="range" id="spStanceSlider" class="rose-slider" min="1" max="39" step="0.5" value="5" oninput="onSpareStanceManual()">
+            <span class="hint-txt" id="spStanceRightHint">右1</span>
+          </div>
+        </div>
+
+        <div class="ctrl-box">
+          <div class="ctrl-head"><span>目標瓶擊打板位</span><span class="val-txt rose-txt" id="spTargetPinVal">3.1 板</span></div>
+          <div class="slider-row">
+            <span class="hint-txt" id="spPinLeftHint">左39</span>
+            <input type="range" id="spPinSlider" class="rose-slider" min="1" max="39" step="0.2" value="36.9" oninput="onSparePinManual()">
+            <span class="hint-txt" id="spPinRightHint">右1</span>
+          </div>
+        </div>
+
+        <div class="ctrl-box">
+          <div class="ctrl-head"><span>落球內縮偏移</span><span class="val-txt rose-txt" id="spOffsetVal">5.0 板</span></div>
+          <div class="slider-row">
+            <span class="hint-txt">0</span>
+            <input type="range" id="spOffsetSlider" class="rose-slider" min="0" max="12" step="0.5" value="5" oninput="renderSpare()">
+            <span class="hint-txt">12</span>
+          </div>
+        </div>
+
+        <div class="ctrl-box">
+          <div class="ctrl-head"><span>尾段微弧補償</span><span class="val-txt rose-txt" id="spHookVal">0.0 板</span></div>
+          <div class="slider-row">
+            <span class="hint-txt">直球0</span>
+            <input type="range" id="spHookSlider" class="rose-slider" min="0" max="8" step="0.5" value="0" oninput="renderSpare()">
+            <span class="hint-txt">勾8</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 解Spare 球道軌跡圖 -->
+      <div class="lane-card">
+        <div class="lane-header">
+          <span id="spLaneLeftLabel">◀ 左39</span>
+          <span style="color:var(--rose); font-weight:700;">直線瞄準投影 (0呎 ➔ 15呎 ➔ 60呎球瓶)</span>
+          <span id="spLaneRightLabel">右1 ▶</span>
+        </div>
+        <div class="svg-box">
+          <svg id="spareSvg" class="lane-svg-el" viewBox="0 0 260 660" preserveAspectRatio="none"></svg>
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== 分頁 3：單局標會試算儀 ==================== -->
     <div id="tabBiao" class="tab-view">
       <div class="top-bar">
         <h1>🏆 單局標會試算</h1>
@@ -789,7 +965,6 @@
         </div>
       </div>
 
-      <!-- 單局甲標 -->
       <div class="hero-card">
         <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--gold); font-weight:700;">
           <span>👑 單局甲標 (最高分)</span>
@@ -814,7 +989,6 @@
         </div>
       </div>
 
-      <!-- 單局乙標籤筒設定 -->
       <div class="generator-card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span style="font-size:0.76rem; font-weight:800; color:var(--primary);">🎯 單局乙標籤筒設定</span>
@@ -887,7 +1061,6 @@
         </div>
       </div>
 
-      <!-- 單局丙標 -->
       <div class="generator-card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span style="font-size:0.76rem; font-weight:800; color:var(--purple);">⚡ 單局丙標自訂與快選</span>
@@ -927,7 +1100,7 @@
       </div>
     </div>
 
-    <!-- ==================== 分頁 3：總分標會 ==================== -->
+    <!-- ==================== 分頁 4：總分標會 ==================== -->
     <div id="tabTotal" class="tab-view">
       <div class="top-bar">
         <h1>📊 總分尾局預估</h1>
@@ -1015,7 +1188,6 @@
         </div>
       </div>
 
-      <!-- 總分乙1 籤筒產生器 -->
       <div class="generator-card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span style="font-size:0.76rem; font-weight:800; color:var(--primary);">🎯 預估【總分乙1】籤筒設定</span>
@@ -1085,7 +1257,6 @@
         </div>
       </div>
 
-      <!-- 總分丙1 -->
       <div class="generator-card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span style="font-size:0.76rem; font-weight:800; color:var(--purple);">⚡ 預估【總分丙1】自訂與快選</span>
@@ -1125,7 +1296,6 @@
         <div class="bing-grid" id="totalBingGrid"></div>
       </div>
 
-      <!-- 排名落點預估階梯表 -->
       <div class="generator-card">
         <div style="display:flex; justify-content:space-between; align-items:center;">
           <span style="font-size:0.76rem; font-weight:800; color:var(--gold);">🏅 甲/乙/丙 1~8 名落點與尾局所需分</span>
@@ -1150,11 +1320,15 @@
       </div>
     </div>
 
-    <!-- ==================== 底部三分頁導航列 ==================== -->
+    <!-- ==================== 底部四分頁導航列 ==================== -->
     <nav class="bottom-nav">
       <button class="nav-item active-aim" id="navAim" onclick="switchTab('aim')">
         <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-5.5-2.5l7.51-3.49L17.5 6.5 9.99 9.99 6.5 17.5zm5.5-6.6c.61 0 1.1.49 1.1 1.1s-.49 1.1-1.1 1.1-1.1-.49-1.1-1.1.49-1.1 1.1-1.1z"/></svg>
-        <span>球道瞄準</span>
+        <span>轉折瞄準</span>
+      </button>
+      <button class="nav-item" id="navSpare" onclick="switchTab('spare')">
+        <svg viewBox="0 0 24 24"><path d="M12 2a2.5 2.5 0 0 0-2.5 2.5c0 .84.42 1.58 1.05 2.03-.58.97-1.55 2.75-1.55 5.47 0 3.5 1.2 6.5 1.8 8h2.4c.6-1.5 1.8-4.5 1.8-8 0-2.72-.97-4.5-1.55-5.47A2.49 2.49 0 0 0 14.5 4.5 2.5 2.5 0 0 0 12 2zm-5 8a2 2 0 0 0-2 2c0 .65.31 1.22.78 1.58-.45.77-1.18 2.15-1.18 4.42 0 2.5.8 4.5 1.2 5.5h2.4c.4-1 1.2-3 1.2-5.5 0-2.27-.73-3.65-1.18-4.42A1.99 1.99 0 0 0 9 12a2 2 0 0 0-2-2zm10 0a2 2 0 0 0-2 2c0 .65.31 1.22.78 1.58-.45.77-1.18 2.15-1.18 4.42 0 2.5.8 4.5 1.2 5.5h2.4c.4-1 1.2-3 1.2-5.5 0-2.27-.73-3.65-1.18-4.42A1.99 1.99 0 0 0 19 12a2 2 0 0 0-2-2z"/></svg>
+        <span>解Spare</span>
       </button>
       <button class="nav-item" id="navBiao" onclick="switchTab('biao')">
         <svg viewBox="0 0 24 24"><path d="M19 5h-2V3H7v2H5c-1.1 0-2 .9-2 2v1c0 2.55 1.92 4.63 4.39 4.94.63 1.5 1.98 2.63 3.61 2.96V19H7v2h10v-2h-4v-3.1c1.63-.33 2.98-1.46 3.61-2.96C19.08 12.63 21 10.55 21 8V7c0-1.1-.9-2-2-2zM5 8V7h2v3.82C5.84 10.4 5 9.3 5 8zm14 0c0 1.3-.84 2.4-2 2.82V7h2v1z"/></svg>
@@ -1169,29 +1343,35 @@
   </div>
 
   <script>
-    // 東興 12 支固定籤池 (8, 5, 2 循環)
     const DONGXING_RATES = [0.88, 0.85, 0.82, 0.78, 0.75, 0.72, 0.68, 0.65, 0.62, 0.58, 0.55, 0.52];
-
-    // 高轉速 18 支專屬籤池 (由大到小排序)
     const HIGHRPM_RATES = [
       0.88, 0.85, 0.83, 0.82, 0.80, 0.78, 0.75, 0.73, 0.72,
       0.70, 0.68, 0.65, 0.63, 0.62, 0.60, 0.58, 0.55, 0.52
     ];
-
     const LOT_COUNT_OPTIONS = [3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 25];
 
     function switchTab(tab) {
-      document.getElementById('tabAim').classList.toggle('active', tab === 'aim');
-      document.getElementById('tabBiao').classList.toggle('active', tab === 'biao');
-      document.getElementById('tabTotal').classList.toggle('active', tab === 'total');
+      ['tabAim', 'tabSpare', 'tabBiao', 'tabTotal'].forEach(id => {
+        document.getElementById(id).classList.remove('active');
+      });
+      document.getElementById('navAim').className = 'nav-item' + (tab === 'aim' ? ' active-aim' : '');
+      document.getElementById('navSpare').className = 'nav-item' + (tab === 'spare' ? ' active-spare' : '');
+      document.getElementById('navBiao').className = 'nav-item' + (tab === 'biao' ? ' active-biao' : '');
+      document.getElementById('navTotal').className = 'nav-item' + (tab === 'total' ? ' active-total' : '');
 
-      document.getElementById('navAim').className = 'nav-item ' + (tab === 'aim' ? 'active-aim' : '');
-      document.getElementById('navBiao').className = 'nav-item ' + (tab === 'biao' ? 'active-biao' : '');
-      document.getElementById('navTotal').className = 'nav-item ' + (tab === 'total' ? 'active-total' : '');
-
-      if (tab === 'aim') renderAim();
-      else if (tab === 'biao') renderBiao();
-      else renderTotal();
+      if (tab === 'aim') {
+        document.getElementById('tabAim').classList.add('active');
+        renderAim();
+      } else if (tab === 'spare') {
+        document.getElementById('tabSpare').classList.add('active');
+        renderSpare();
+      } else if (tab === 'biao') {
+        document.getElementById('tabBiao').classList.add('active');
+        renderBiao();
+      } else {
+        document.getElementById('tabTotal').classList.add('active');
+        renderTotal();
+      }
     }
 
     function syncInspectorSlider(sliderId, badgeId, topStartRate, stepSize, currentSelRate) {
@@ -1215,14 +1395,45 @@
       return snapped;
     }
 
-    /* ================= 分頁 1 瞄準器邏輯 ================= */
+    /* ================= 共用座標換算 ================= */
     let currentHand = 'R';
+    function sliderToBoard(val) { return currentHand === 'R' ? (40 - val) : val; }
+    function boardToSlider(board) { return currentHand === 'R' ? (40 - board) : board; }
+    function boardToX(board) { return 30 + ((currentHand === 'R' ? (39 - board) : (board - 1)) / 38) * 200; }
+    function ftToY(ft) { return 620 - (ft / 60) * (620 - 45); }
+
+    function setHand(hand) {
+      currentHand = hand;
+      document.getElementById('btnRight').classList.toggle('active', hand === 'R');
+      document.getElementById('btnLeft').classList.toggle('active', hand === 'L');
+      const isR = (hand === 'R');
+
+      // 同步更新分頁 1 與分頁 2 (解Spare) 的左右標示
+      ['stanceLeftHint', 'bpLeftHint', 'spStanceLeftHint', 'spPinLeftHint'].forEach(id => document.getElementById(id).innerText = isR ? '左39' : '左1');
+      ['stanceRightHint', 'bpRightHint', 'spStanceRightHint', 'spPinRightHint'].forEach(id => document.getElementById(id).innerText = isR ? '右1' : '右39');
+      document.getElementById('laneLeftLabel').innerText = isR ? '◀ 左39' : '◀ 左1';
+      document.getElementById('laneRightLabel').innerText = isR ? '右1 ▶' : '右39 ▶';
+      document.getElementById('spLaneLeftLabel').innerText = isR ? '◀ 左39' : '◀ 左1';
+      document.getElementById('spLaneRightLabel').innerText = isR ? '右1 ▶' : '右39 ▶';
+
+      document.getElementById('stanceSlider').value = boardToSlider(stanceBoard);
+      document.getElementById('bpSlider').value = boardToSlider(bpBoard);
+
+      // 同步轉換解Spare目前選中球瓶的板位
+      if (spareAutoStance) {
+        applySparePreset(sparePresetKey);
+      } else {
+        document.getElementById('spStanceSlider').value = boardToSlider(spStanceBoard);
+        document.getElementById('spPinSlider').value = boardToSlider(spTargetPinBoard);
+        renderSpare();
+      }
+      renderAim();
+    }
+
+    /* ================= 分頁 1：轉折點瞄準器 ================= */
     let stanceBoard = 25;
     let bpBoard = 8;
     let currentScale = 'fit';
-
-    function sliderToBoard(val) { return currentHand === 'R' ? (40 - val) : val; }
-    function boardToSlider(board) { return currentHand === 'R' ? (40 - board) : board; }
 
     function setScale(mode) {
       currentScale = mode;
@@ -1234,35 +1445,10 @@
       renderAim();
     }
 
-    function setHand(hand) {
-      currentHand = hand;
-      document.getElementById('btnRight').classList.toggle('active', hand === 'R');
-      document.getElementById('btnLeft').classList.toggle('active', hand === 'L');
-      const isR = (hand === 'R');
-      document.getElementById('stanceLeftHint').innerText = isR ? '左39' : '左1';
-      document.getElementById('stanceRightHint').innerText = isR ? '右1' : '右39';
-      document.getElementById('bpLeftHint').innerText = isR ? '左39' : '左1';
-      document.getElementById('bpRightHint').innerText = isR ? '右1' : '右39';
-      document.getElementById('laneLeftLabel').innerText = isR ? '◀ 左39' : '◀ 左1';
-      document.getElementById('laneRightLabel').innerText = isR ? '右1 ▶' : '右39 ▶';
-
-      document.getElementById('stanceSlider').value = boardToSlider(stanceBoard);
-      document.getElementById('bpSlider').value = boardToSlider(bpBoard);
-      renderAim();
-    }
-
     function updateAimSliders() {
       stanceBoard = sliderToBoard(parseFloat(document.getElementById('stanceSlider').value));
       bpBoard = sliderToBoard(parseFloat(document.getElementById('bpSlider').value));
       renderAim();
-    }
-
-    function boardToX(board) {
-      return 30 + ((currentHand === 'R' ? (39 - board) : (board - 1)) / 38) * 200;
-    }
-
-    function ftToY(ft) {
-      return 620 - (ft / 60) * (620 - 45);
     }
 
     function renderAim() {
@@ -1374,10 +1560,296 @@
       svg.innerHTML = html;
     }
 
-    /* ================= 分頁 2 單局標會邏輯 ================= */
+    /* ================= 分頁 2：解Spare 直線瞄準器邏輯 ================= */
+    // USBC 標準球瓶幾何資料 (從左到右視覺位置，rhBoard 為右手板號 1=右溝, 39=左溝)
+    const PIN_GEOMETRY = {
+      1:  { rhBoard: 20.0, ft: 60.0 },
+      2:  { rhBoard: 25.6, ft: 60.9 },
+      3:  { rhBoard: 14.4, ft: 60.9 },
+      4:  { rhBoard: 31.3, ft: 61.7 },
+      5:  { rhBoard: 20.0, ft: 61.7 },
+      6:  { rhBoard: 8.7,  ft: 61.7 },
+      7:  { rhBoard: 36.9, ft: 62.6 },
+      8:  { rhBoard: 25.6, ft: 62.6 },
+      9:  { rhBoard: 14.4, ft: 62.6 },
+      10: { rhBoard: 3.1,  ft: 62.6 }
+    };
+
+    let spareAutoStance = true;
+    let sparePresetKey = '10';
+    let standingPins = [10];
+    let keyPinNum = 10;
+    let spStanceBoard = 35.0;
+    let spTargetPinBoard = 3.1;
+    let spTargetPinFt = 62.6;
+
+    function getPinBoardForHand(pinNum) {
+      const rh = PIN_GEOMETRY[pinNum].rhBoard;
+      return currentHand === 'R' ? rh : Math.round((40 - rh) * 10) / 10;
+    }
+
+    function toggleSpareAutoStance() {
+      spareAutoStance = !spareAutoStance;
+      const btn = document.getElementById('spAutoStanceBtn');
+      btn.innerText = `自動跨道站位: ${spareAutoStance ? '開' : '關'}`;
+      btn.className = 'pill-btn ' + (spareAutoStance ? 'active-rose' : '');
+      if (spareAutoStance) applySparePreset(sparePresetKey);
+    }
+
+    // 計算標準跨道站位 (右角打左邊、左角打右邊)
+    function getRecommendedStance(targetBoard) {
+      if (targetBoard <= 6) return 35.0;       // 最外側角落瓶 (如右手10號瓶) -> 站35板大角度切入
+      if (targetBoard <= 11) return 31.0;      // 外側瓶 (如右手6號瓶) -> 站31板
+      if (targetBoard <= 16) return 27.0;      // 中右瓶 (如右手3號瓶) -> 站27板
+      if (targetBoard <= 24) return 23.0;      // 中央瓶 (如1、5號瓶) -> 站23板
+      if (targetBoard <= 29) return 19.0;      // 中左瓶 (如右手2號瓶) -> 站19板
+      if (targetBoard <= 34) return 16.0;      // 左側瓶 (如右手4號瓶) -> 站16板
+      return 14.0;                             // 最左側角落瓶 (如右手7號瓶) -> 站14板
+    }
+
+    function selectSparePin(pinNum) {
+      sparePresetKey = String(pinNum);
+      standingPins = [pinNum];
+      keyPinNum = pinNum;
+      spTargetPinBoard = getPinBoardForHand(pinNum);
+      spTargetPinFt = PIN_GEOMETRY[pinNum].ft;
+
+      if (spareAutoStance) {
+        spStanceBoard = getRecommendedStance(spTargetPinBoard);
+      }
+
+      document.getElementById('spStanceSlider').value = boardToSlider(spStanceBoard);
+      document.getElementById('spPinSlider').value = boardToSlider(spTargetPinBoard);
+      document.getElementById('spLeaveLabel').innerText = `${pinNum}號瓶 (${spTargetPinBoard.toFixed(1)}板)`;
+
+      document.querySelectorAll('#spPresetsWrap .chip').forEach(c => {
+        c.classList.toggle('active-rose', c.innerText === `${pinNum}號瓶`);
+      });
+
+      renderSpare();
+    }
+
+    function applySparePreset(key) {
+      sparePresetKey = key;
+      document.querySelectorAll('#spPresetsWrap .chip').forEach(c => {
+        const label = c.innerText;
+        const match = (key === '10' && label === '10號瓶') ||
+                      (key === '7' && label === '7號瓶') ||
+                      (key === '5' && label === '5號瓶') ||
+                      (key === 'washout' && label === '1-2-4-10') ||
+                      (label === key);
+        c.classList.toggle('active-rose', match);
+      });
+
+      if (key === '10' || key === '7' || key === '5') {
+        selectSparePin(parseInt(key, 10));
+        return;
+      }
+
+      if (key === '6-10') {
+        standingPins = [6, 10];
+        keyPinNum = 6;
+        // 擊打 6 與 10 號瓶中間 (約 6 號瓶外側一點)
+        spTargetPinBoard = (getPinBoardForHand(6) + getPinBoardForHand(10)) / 2;
+        spTargetPinFt = 62.0;
+        document.getElementById('spLeaveLabel').innerText = `6-10 兩瓶中間 (${spTargetPinBoard.toFixed(1)}板)`;
+      } else if (key === '4-7') {
+        standingPins = [4, 7];
+        keyPinNum = 4;
+        spTargetPinBoard = (getPinBoardForHand(4) + getPinBoardForHand(7)) / 2;
+        spTargetPinFt = 62.0;
+        document.getElementById('spLeaveLabel').innerText = `4-7 兩瓶中間 (${spTargetPinBoard.toFixed(1)}板)`;
+      } else if (key === '3-6-10') {
+        standingPins = [3, 6, 10];
+        keyPinNum = 3;
+        // 打 3 號瓶外側一點帶倒 6 與 10
+        const b3 = getPinBoardForHand(3);
+        const b6 = getPinBoardForHand(6);
+        spTargetPinBoard = Math.round(((b3 * 0.65 + b6 * 0.35)) * 10) / 10;
+        spTargetPinFt = 61.0;
+        document.getElementById('spLeaveLabel').innerText = `3-6-10 擊3號外側 (${spTargetPinBoard.toFixed(1)}板)`;
+      } else if (key === '2-4-5') {
+        standingPins = [2, 4, 5];
+        keyPinNum = 2;
+        const b2 = getPinBoardForHand(2);
+        const b5 = getPinBoardForHand(5);
+        spTargetPinBoard = Math.round(((b2 * 0.7 + b5 * 0.3)) * 10) / 10;
+        spTargetPinFt = 61.0;
+        document.getElementById('spLeaveLabel').innerText = `2-4-5 擊2號袋口 (${spTargetPinBoard.toFixed(1)}板)`;
+      } else if (key === 'washout') {
+        standingPins = [1, 2, 4, 10];
+        keyPinNum = 1;
+        // 1-2-4-10 必須薄切 1 號瓶右側把 1 號掃向 10 號
+        const b1 = getPinBoardForHand(1);
+        const b3 = getPinBoardForHand(3);
+        spTargetPinBoard = Math.round(((b1 * 0.65 + b3 * 0.35)) * 10) / 10;
+        spTargetPinFt = 60.0;
+        document.getElementById('spLeaveLabel').innerText = `1-2-4-10 薄切1號右側 (${spTargetPinBoard.toFixed(1)}板)`;
+      }
+
+      if (spareAutoStance) {
+        spStanceBoard = getRecommendedStance(spTargetPinBoard);
+      }
+
+      document.getElementById('spStanceSlider').value = boardToSlider(spStanceBoard);
+      document.getElementById('spPinSlider').value = boardToSlider(spTargetPinBoard);
+      renderSpare();
+    }
+
+    function onSpareStanceManual() {
+      spStanceBoard = sliderToBoard(parseFloat(document.getElementById('spStanceSlider').value));
+      renderSpare();
+    }
+
+    function onSparePinManual() {
+      spTargetPinBoard = sliderToBoard(parseFloat(document.getElementById('spPinSlider').value));
+      document.getElementById('spLeaveLabel').innerText = `自訂目標點 (${spTargetPinBoard.toFixed(1)}板)`;
+      renderSpare();
+    }
+
+    function renderSpare() {
+      // 更新頂部互動球瓶架亮燈狀態
+      for (let p = 1; p <= 10; p++) {
+        const el = document.getElementById('pin' + p);
+        el.className = 'pin-btn';
+        if (p === keyPinNum) el.classList.add('key-pin');
+        else if (standingPins.includes(p)) el.classList.add('standing');
+      }
+
+      const offset = parseFloat(document.getElementById('spOffsetSlider').value);
+      const hookComp = parseFloat(document.getElementById('spHookSlider').value);
+
+      document.getElementById('spStanceVal').innerText = spStanceBoard.toFixed(1) + ' 板';
+      document.getElementById('spTargetPinVal').innerText = spTargetPinBoard.toFixed(1) + ' 板';
+      document.getElementById('spOffsetVal').innerText = offset.toFixed(1) + ' 板';
+      document.getElementById('spHookVal').innerText = hookComp.toFixed(1) + ' 板';
+
+      const laydown = Math.max(1, Math.min(39, spStanceBoard - offset));
+      document.getElementById('spLaydownInfo').innerText = `落球 ${laydown.toFixed(1)} 板`;
+
+      // 若尾段會微勾 (hookComp > 0)，瞄準線在遠端需往外側(板數較小處)補償
+      const effectiveFarTarget = Math.max(1, spTargetPinBoard - hookComp);
+
+      // 直線幾何內插：從 0呎(落球) 連到 spTargetPinFt(60~62.6呎) 求出 15呎 箭頭板位
+      const targetArrow = laydown + (15 / spTargetPinFt) * (effectiveFarTarget - laydown);
+      document.getElementById('spTargetBoard').innerText = targetArrow.toFixed(1);
+
+      let closestArrow = Math.max(1, Math.min(7, Math.round(targetArrow / 5)));
+      const refBoard = closestArrow * 5;
+      const diff = targetArrow - refBoard;
+
+      let desc = `第 ${closestArrow} 箭頭 (${refBoard}板)`;
+      if (Math.abs(diff) >= 0.2) {
+        const goLeft = (currentHand === 'R') ? (diff > 0) : (diff < 0);
+        desc += ` 往${goLeft ? '左' : '右'} ${Math.abs(diff).toFixed(1)} 板`;
+      } else {
+        desc += ' 正中央';
+      }
+      document.getElementById('spTargetDesc').innerText = desc;
+
+      drawSpareLane(spStanceBoard, laydown, targetArrow, effectiveFarTarget, spTargetPinBoard, spTargetPinFt, hookComp);
+    }
+
+    function drawSpareLane(stance, laydown, arrow, farAimBoard, realPinBoard, pinFt, hookComp) {
+      const svg = document.getElementById('spareSvg');
+      const yFoul = ftToY(0), yTop = ftToY(63.5);
+      let html = '';
+
+      // 球道底圖與水溝
+      html += `<rect x="18" y="${yTop}" width="12" height="${yFoul - yTop + 30}" fill="#111827" />`;
+      html += `<rect x="230" y="${yTop}" width="12" height="${yFoul - yTop + 30}" fill="#111827" />`;
+      html += `<rect x="30" y="${yTop}" width="200" height="${yFoul - yTop}" fill="#2b2116" />`;
+      html += `<rect x="30" y="${yFoul}" width="200" height="35" fill="#231a11" />`;
+
+      // 板線與板號
+      for (let b = 1; b <= 39; b++) {
+        const x = boardToX(b);
+        if (b % 5 === 0) {
+          const isC = (b === 20);
+          html += `<line x1="${x}" y1="${yTop}" x2="${x}" y2="${yFoul + 30}" stroke="${isC ? '#785a37' : '#4a3723'}" stroke-width="${isC ? 2 : 1.2}" />`;
+          html += `<text x="${x}" y="648" fill="#94a3b8" font-size="11" text-anchor="middle">${b}</text>`;
+        } else {
+          html += `<line x1="${x}" y1="${yTop}" x2="${x}" y2="${yFoul}" stroke="#332619" stroke-width="0.5" />`;
+        }
+      }
+
+      // 尺標
+      [0, 15, 30, 45, 60].forEach(ft => {
+        html += `<text x="15" y="${ftToY(ft) + 4}" fill="#64748b" font-size="9" text-anchor="end">${ft}'</text>`;
+      });
+
+      // 7呎與12呎定位點
+      [5, 8, 11, 14, 20, 26, 29, 32, 35].forEach(b => html += `<circle cx="${boardToX(b)}" cy="${ftToY(7)}" r="1.8" fill="#64748b" />`);
+      [3, 5, 8, 11, 14, 26, 29, 32, 35, 37].forEach(b => html += `<circle cx="${boardToX(b)}" cy="${ftToY(12)}" r="2" fill="#94a3b8" />`);
+
+      // 15呎 V字箭頭
+      for (let b = 5; b <= 35; b += 5) {
+        const ax = boardToX(b);
+        const ay = ftToY(16 - (Math.abs(20 - b) / 15) * 1.2);
+        const fill = Math.abs(b - arrow) <= 2.5 ? '#fb7185' : '#94a3b8';
+        html += `<polygon points="${ax},${ay - 9} ${ax - 4},${ay + 5} ${ax + 4},${ay + 5}" fill="${fill}" />`;
+      }
+
+      // 繪製頂端 10 顆球瓶 (已倒的暗色半透明，站立的高亮白球，關鍵目標紅球)
+      for (let p = 1; p <= 10; p++) {
+        const pb = getPinBoardForHand(p);
+        const px = boardToX(pb);
+        const py = ftToY(PIN_GEOMETRY[p].ft);
+        const isKey = (p === keyPinNum);
+        const isStand = standingPins.includes(p);
+
+        if (isKey) {
+          html += `<circle cx="${px}" cy="${py}" r="6.5" fill="#fb7185" stroke="#ffffff" stroke-width="2" />`;
+        } else if (isStand) {
+          html += `<circle cx="${px}" cy="${py}" r="5.5" fill="#f8fafc" stroke="#fb7185" stroke-width="1.8" />`;
+        } else {
+          html += `<circle cx="${px}" cy="${py}" r="4" fill="#334155" opacity="0.45" />`;
+        }
+      }
+
+      // 犯規線
+      html += `<line x1="30" y1="${yFoul}" x2="230" y2="${yFoul}" stroke="#ef4444" stroke-width="2" />`;
+
+      const xStance = boardToX(stance);
+      const xLay = boardToX(laydown);
+      const xArr = boardToX(arrow);
+      const xFarAim = boardToX(farAimBoard);
+      const xRealPin = boardToX(realPinBoard);
+      const yArr = ftToY(15);
+      const yPin = ftToY(pinFt);
+
+      // 滑步腳與落球連線
+      html += `<line x1="${xStance}" y1="${yFoul}" x2="${xLay}" y2="${yFoul}" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,3" />`;
+      html += `<circle cx="${xStance}" cy="${yFoul}" r="5" fill="#231a11" stroke="#94a3b8" stroke-width="2" />`;
+
+      if (hookComp > 0.1) {
+        // 若有尾段微弧補償：前 42 呎走直線瞄準，最後 18 呎微勾進目標瓶
+        const yBreak = ftToY(42);
+        const xBreak = xLay + (42 / pinFt) * (xFarAim - xLay);
+        html += `<polyline points="${xLay},${yFoul} ${xArr},${yArr} ${xBreak},${yBreak}" fill="none" stroke="#fb7185" stroke-width="3.5" />`;
+        html += `<path d="M ${xBreak} ${yBreak} Q ${xBreak} ${(yBreak + yPin) / 2} ${xRealPin} ${yPin}" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="4,3" />`;
+      } else {
+        // 純直線貫穿軌跡 (0呎 -> 15呎箭頭 -> 60呎目標瓶)
+        html += `<polyline points="${xLay},${yFoul} ${xArr},${yArr} ${xRealPin},${yPin}" fill="none" stroke="#fb7185" stroke-width="3.5" />`;
+      }
+
+      // 關鍵節點圓點與標籤
+      html += `<circle cx="${xLay}" cy="${yFoul}" r="5.5" fill="#10b981" />`;
+      html += `<circle cx="${xArr}" cy="${yArr}" r="5.5" fill="#38bdf8" />`;
+
+      const alignL = currentHand === 'R';
+      const tag = (x, y, t, c, l) => `<text x="${l ? x - 9 : x + 9}" y="${y + 4}" fill="${c}" font-size="12" font-weight="bold" text-anchor="${l ? 'end' : 'start'}">${t}</text>`;
+      html += tag(xLay, yFoul - 8, `${laydown.toFixed(1)}板`, '#10b981', !alignL);
+      html += tag(xArr, yArr, `瞄${arrow.toFixed(1)}`, '#38bdf8', alignL);
+      html += tag(xRealPin, yPin + 16, `瓶${realPinBoard.toFixed(1)}`, '#fecdd3', realPinBoard < 20 ? false : true);
+
+      svg.innerHTML = html;
+    }
+
+    /* ================= 分頁 3 單局標會邏輯 ================= */
     let jiaScore = 255;
     let roundMode = 'floor';
-    let poolMode = 'highrpm'; // 預設開啟高轉速
+    let poolMode = 'highrpm';
     let startRate = 0.84;
     let lotStep = 0.02;
     let lotCount = 8;
@@ -1682,7 +2154,7 @@
       document.getElementById('bingGrid').innerHTML = bingHtml;
     }
 
-    /* ================= 分頁 3 總分尾局預估邏輯 ================= */
+    /* ================= 分頁 4 總分尾局預估邏輯 ================= */
     let totalGames = 5;
     let estMode = 'pre';
     let leaderPrevSum = 900;
@@ -1690,7 +2162,7 @@
     let directTotalJia = 1125;
     let myPrevSum = 700;
 
-    let tPoolMode = 'highrpm'; // 總分也預設開啟高轉速
+    let tPoolMode = 'highrpm';
     let tStartRate = 0.84;
     let tLotStep = 0.02;
     let tLotCount = 8;
@@ -2131,12 +2603,17 @@
       document.getElementById('rankLadderBody').innerHTML = tableHtml;
     }
 
+    // 啟動初始化
     setRoundMode('floor');
     renderAim();
+    applySparePreset('10');
     renderBiao();
     renderTotal();
 
-    window.addEventListener('resize', renderAim);
+    window.addEventListener('resize', () => {
+      renderAim();
+      renderSpare();
+    });
   </script>
 </body>
 </html>
