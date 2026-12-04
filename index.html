@@ -949,6 +949,133 @@
 
     .rank-table tr.rank-head-row { background: rgba(56, 214, 255, 0.09); }
 
+    /* ==================== 分頁 3 & 4 座艙化元件：獨立三按鈕籤筒 + 方圓輸入 ==================== */
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-main);
+      letter-spacing: 0.01em;
+    }
+
+    .card-meta {
+      font-size: 0.68rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .step-btn.sm {
+      width: 30px;
+      height: 30px;
+      font-size: 0.72rem;
+    }
+
+    /* 獨立三顆圓角大按鈕：東興 / 高轉速 / 自訂 */
+    .pool-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .pool-btn {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 10px 6px;
+      border-radius: 20px;
+      background: linear-gradient(160deg, rgba(16, 29, 58, 0.78), rgba(9, 17, 36, 0.9));
+      border: 1px solid rgba(148, 197, 255, 0.16);
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 6px 16px rgba(0, 0, 0, 0.28);
+    }
+
+    .pool-btn:active { transform: scale(0.95); }
+
+    .pool-btn-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-main);
+      letter-spacing: 0.01em;
+    }
+
+    .pool-btn-sub {
+      font-size: 0.62rem;
+      font-weight: 600;
+      color: var(--text-dim);
+    }
+
+    .pool-btn.active {
+      background: linear-gradient(155deg, rgba(56, 214, 255, 0.24), rgba(14, 165, 233, 0.14));
+      border-color: rgba(56, 214, 255, 0.62);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 0 18px rgba(56, 214, 255, 0.24);
+    }
+    .pool-btn.active .pool-btn-sub { color: #bae6fd; }
+
+    .pool-btn.active-dongxing {
+      background: linear-gradient(155deg, rgba(245, 185, 66, 0.24), rgba(245, 158, 66, 0.12));
+      border-color: rgba(245, 185, 66, 0.65);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 0 18px rgba(245, 185, 66, 0.22);
+    }
+    .pool-btn.active-dongxing .pool-btn-title { color: #fff8eb; }
+    .pool-btn.active-dongxing .pool-btn-sub { color: #fde68a; }
+
+    .pool-btn.active-highrpm {
+      background: linear-gradient(155deg, rgba(56, 214, 255, 0.25), rgba(46, 229, 157, 0.16));
+      border-color: rgba(56, 214, 255, 0.65);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 0 18px rgba(56, 214, 255, 0.26);
+    }
+    .pool-btn.active-highrpm .pool-btn-title { color: #ffffff; }
+    .pool-btn.active-highrpm .pool-btn-sub { color: var(--emerald); }
+
+    /* 方圓儀表內嵌數字輸入框 (用於單局甲標與我前N局總分) */
+    .cockpit-jia-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 2px 0;
+    }
+
+    .jia-squircle {
+      flex: 0 0 144px;
+      padding: 12px 10px 10px;
+    }
+
+    .gauge-input {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 2.15rem;
+      font-weight: 800;
+      text-align: center;
+      outline: none;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 2px 14px rgba(56, 214, 255, 0.28);
+      -moz-appearance: textfield;
+    }
+    .gauge-input::-webkit-inner-spin-button, .gauge-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+    .step-col {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
     /* ==================== 懸浮式膠囊玻璃底部導覽列 ==================== */
     .bottom-nav {
       position: absolute;
@@ -1211,7 +1338,7 @@
     <!-- ==================== 分頁 3：單局標會試算儀 ==================== -->
     <div id="tabBiao" class="tab-view">
       <div class="top-bar">
-        <h1>🏆 單局標會試算</h1>
+        <h1>單局標會</h1>
         <div class="pill-group">
           <button class="pill-btn" id="rRound" onclick="setRoundMode('round')">四捨五入</button>
           <button class="pill-btn active-gold" id="rFloor" onclick="setRoundMode('floor')">捨去</button>
@@ -1219,19 +1346,30 @@
         </div>
       </div>
 
+      <!-- Tesla 方圓主儀表：單局甲標基準分 -->
       <div class="hero-card">
-        <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--gold); font-weight:700;">
-          <span>👑 單局甲標 (最高分)</span>
-          <span style="color:var(--text-muted); font-weight:500;">點擊數字可修改</span>
+        <div class="card-head">
+          <span class="card-title" style="color:var(--gold);">單局甲標 (最高分)</span>
+          <span class="card-meta">點擊中央數字可直接輸入</span>
         </div>
-        <div class="jia-main">
-          <button class="step-btn" onclick="stepJia(-5)">-5</button>
-          <button class="step-btn" onclick="stepJia(-1)">-1</button>
-          <input type="number" id="jiaInput" class="big-input" value="255" min="100" max="300" oninput="onJiaInput()">
-          <button class="step-btn" onclick="stepJia(1)">+1</button>
-          <button class="step-btn" onclick="stepJia(5)">+5</button>
+
+        <div class="cockpit-jia-row">
+          <div class="step-col">
+            <button class="step-btn" onclick="stepJia(-5)">-5</button>
+            <button class="step-btn" onclick="stepJia(-1)">-1</button>
+          </div>
+          <div class="gauge-tile glow-copper jia-squircle">
+            <div class="gauge-label">甲標基準</div>
+            <input type="number" id="jiaInput" class="gauge-input" value="255" min="100" max="300" oninput="onJiaInput()">
+            <div class="gauge-sub">分</div>
+          </div>
+          <div class="step-col">
+            <button class="step-btn" onclick="stepJia(5)">+5</button>
+            <button class="step-btn" onclick="stepJia(1)">+1</button>
+          </div>
         </div>
-        <div class="chips-wrap" id="jiaChips">
+
+        <div class="chips-wrap" id="jiaChips" style="justify-content:center;">
           <button class="chip" onclick="setJia(300)">300</button>
           <button class="chip" onclick="setJia(290)">290</button>
           <button class="chip" onclick="setJia(279)">279</button>
@@ -1243,39 +1381,51 @@
         </div>
       </div>
 
+      <!-- 單局乙標籤筒設定：東興 / 高轉速 / 自訂 獨立三按鈕 -->
       <div class="generator-card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size:0.76rem; font-weight:800; color:var(--primary);">🎯 單局乙標籤筒設定</span>
-          <div class="seg-group">
-            <button class="seg-btn" id="poolModeCustom" onclick="setPoolMode('custom')">自訂</button>
-            <button class="seg-btn" id="poolModeDongxing" onclick="setPoolMode('dongxing')">🏆 東興</button>
-            <button class="seg-btn active-highrpm" id="poolModeHighRpm" onclick="setPoolMode('highrpm')">⚡ 高轉速</button>
-          </div>
+        <div class="card-head">
+          <span class="card-title" style="color:var(--primary);">單局乙標籤筒</span>
+          <span class="card-meta">選擇場館籤筒或自訂</span>
+        </div>
+
+        <div class="pool-mode-grid">
+          <button class="pool-btn" id="poolModeDongxing" onclick="setPoolMode('dongxing')">
+            <span class="pool-btn-title">東興</span>
+            <span class="pool-btn-sub">12 支專屬籤</span>
+          </button>
+          <button class="pool-btn active-highrpm" id="poolModeHighRpm" onclick="setPoolMode('highrpm')">
+            <span class="pool-btn-title">高轉速</span>
+            <span class="pool-btn-sub">18 支專屬籤</span>
+          </button>
+          <button class="pool-btn" id="poolModeCustom" onclick="setPoolMode('custom')">
+            <span class="pool-btn-title">自訂</span>
+            <span class="pool-btn-sub">自設起點/籤差</span>
+          </button>
         </div>
 
         <div id="specialPoolBanner" class="special-banner highrpm-banner">
-          <span id="bannerDescText">✨ 高轉速 18 支專屬籤 (無條件捨去)</span>
+          <span id="bannerDescText">高轉速 18 支專屬籤 (無條件捨去)</span>
           <strong id="poolRangeSummary">132~224分</strong>
         </div>
 
-        <div id="customPoolControls" style="display:none; flex-direction:column; gap:6px;">
+        <div id="customPoolControls" style="display:none; flex-direction:column; gap:8px;">
           <div class="ctrl-box">
             <div class="ctrl-head">
               <span class="gen-label">① 籤筒最高籤 (起點)</span>
               <span style="color:var(--gold); font-weight:800; font-size:0.82rem;" id="startRateVal">0.84 籤</span>
             </div>
             <div class="slider-row">
-              <button class="step-btn" style="width:26px;height:22px;font-size:0.72rem;" onclick="stepStartRate(-0.01)">-</button>
+              <button class="step-btn sm" onclick="stepStartRate(-0.01)">-</button>
               <input type="range" id="startRateSlider" class="gold-slider" min="0.50" max="0.95" step="0.01" value="0.84" oninput="onGenChange()">
-              <button class="step-btn" style="width:26px;height:22px;font-size:0.72rem;" onclick="stepStartRate(0.01)">+</button>
+              <button class="step-btn sm" onclick="stepStartRate(0.01)">+</button>
             </div>
           </div>
 
           <div class="gen-row">
             <span class="gen-label">② 籤差</span>
             <div class="seg-group">
-              <button class="seg-btn" id="step001" onclick="setLotStep(0.01)">0.01(連號)</button>
-              <button class="seg-btn active" id="step002" onclick="setLotStep(0.02)">0.02(跳號)</button>
+              <button class="seg-btn" id="step001" onclick="setLotStep(0.01)">0.01</button>
+              <button class="seg-btn active" id="step002" onclick="setLotStep(0.02)">0.02</button>
               <button class="seg-btn" id="step003" onclick="setLotStep(0.03)">0.03</button>
               <button class="seg-btn" id="step005" onclick="setLotStep(0.05)">0.05</button>
             </div>
@@ -1283,15 +1433,15 @@
 
           <div class="ctrl-box">
             <div class="ctrl-head">
-              <span class="gen-label">③ 總籤數 (可點選或輸入)</span>
+              <span class="gen-label">③ 總籤數</span>
               <div class="inline-num-box">
-                <button class="step-btn" style="width:22px;height:20px;font-size:0.7rem;" onclick="stepLotCount(-1)">-</button>
+                <button class="step-btn sm" onclick="stepLotCount(-1)">-</button>
                 <input type="number" id="lotCountInput" class="inline-input" value="8" min="1" max="40" oninput="onLotCountInput()">
-                <span style="font-size:0.65rem;color:var(--text-muted);">支</span>
-                <button class="step-btn" style="width:22px;height:20px;font-size:0.7rem;" onclick="stepLotCount(1)">+</button>
+                <span class="card-meta">支</span>
+                <button class="step-btn sm" onclick="stepLotCount(1)">+</button>
               </div>
             </div>
-            <div class="chips-wrap" id="lotCountChips" style="margin-top:2px;"></div>
+            <div class="chips-wrap" id="lotCountChips" style="margin-top:4px;"></div>
           </div>
         </div>
 
@@ -1299,26 +1449,27 @@
 
         <div class="inspector-box">
           <div class="inspector-top">
-            <span style="color:var(--text-muted);">
-              🔍 乙標單支快查 <span class="step-badge" id="quickStepBadge">⚡ 高轉速 18 籤</span>
+            <span class="card-meta">
+              乙標單支快查 <span class="step-badge" id="quickStepBadge">高轉速 18 籤</span>
             </span>
             <span>
-              <strong style="color:var(--gold);" id="quickRateTxt">0.88 籤</strong> ➔ 
-              <strong style="color:var(--primary); font-size:0.95rem;" id="quickScoreTxt">224 分</strong>
+              <strong style="color:var(--gold);" id="quickRateTxt">0.88 籤</strong> ➔
+              <strong style="color:var(--primary); font-size:0.98rem;" id="quickScoreTxt">224 分</strong>
             </span>
           </div>
           <div class="slider-row">
-            <button class="step-btn" style="width:26px;height:22px;font-size:0.72rem;" onclick="stepQuickInspect(-1)">-</button>
+            <button class="step-btn sm" onclick="stepQuickInspect(-1)">-</button>
             <input type="range" id="quickInspectSlider" min="0.50" max="0.95" step="0.01" value="0.88" oninput="updateQuickInspect()">
-            <button class="step-btn" style="width:26px;height:22px;font-size:0.72rem;" onclick="stepQuickInspect(1)">+</button>
+            <button class="step-btn sm" onclick="stepQuickInspect(1)">+</button>
           </div>
         </div>
       </div>
 
+      <!-- 單局丙標自訂與快選 -->
       <div class="generator-card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size:0.76rem; font-weight:800; color:var(--purple);">⚡ 單局丙標自訂與快選</span>
-          <span style="font-size:0.68rem; color:var(--text-muted);" id="bingBaseHint">基準: 乙標 0.88 (224分)</span>
+        <div class="card-head">
+          <span class="card-title" style="color:var(--purple);">單局丙標試算</span>
+          <span class="card-meta" id="bingBaseHint">基準: 乙標 0.88 (224分)</span>
         </div>
 
         <div class="seg-group" style="display:grid; grid-template-columns:repeat(3, 1fr);">
@@ -1330,22 +1481,22 @@
         <div class="bing-custom-panel">
           <div class="bing-hero-row">
             <div>
-              <div style="font-size:0.68rem; color:#e9d5ff; font-weight:700;" id="bingCustomLabel">自訂：由乙標扣除分數</div>
-              <div class="bing-input-group" style="margin-top:4px;">
-                <button class="step-btn" onclick="stepSingleBingParam(-1)">-</button>
+              <div style="font-size:0.7rem; color:#bae6fd; font-weight:700;" id="bingCustomLabel">自訂：由乙標扣除分數</div>
+              <div class="bing-input-group" style="margin-top:6px;">
+                <button class="step-btn sm" onclick="stepSingleBingParam(-1)">-</button>
                 <input type="number" id="singleBingInput" class="bing-custom-input" value="15" step="1" oninput="onSingleBingInput()">
-                <button class="step-btn" onclick="stepSingleBingParam(1)">+</button>
-                <span style="font-size:0.72rem; color:var(--text-muted);" id="bingUnitTxt">分</span>
+                <button class="step-btn sm" onclick="stepSingleBingParam(1)">+</button>
+                <span class="card-meta" id="bingUnitTxt">分</span>
               </div>
             </div>
             <div class="bing-hero-result">
-              <div style="font-size:0.65rem; color:var(--text-muted);" id="bingFormulaDetail">224 - 15 =</div>
+              <div class="card-meta" id="bingFormulaDetail">224 - 15 =</div>
               <div class="bing-hero-score" id="bingHeroScore">209 <span style="font-size:0.8rem;">分</span></div>
             </div>
           </div>
 
           <div>
-            <div style="font-size:0.62rem; color:var(--text-muted); margin-bottom:3px;">常用規則快速點選：</div>
+            <div class="card-meta" style="margin-bottom:5px;">常用規則快選</div>
             <div class="chips-wrap" id="singleBingQuickChips"></div>
           </div>
         </div>
@@ -1357,7 +1508,7 @@
     <!-- ==================== 分頁 4：總分標會 ==================== -->
     <div id="tabTotal" class="tab-view">
       <div class="top-bar">
-        <h1>📊 總分尾局預估</h1>
+        <h1>總分甲乙丙</h1>
         <div class="pill-group">
           <button class="pill-btn" id="g4" onclick="setTotalGames(4)">4局制</button>
           <button class="pill-btn active-emerald" id="g5" onclick="setTotalGames(5)">5局制</button>
@@ -1365,9 +1516,28 @@
         </div>
       </div>
 
+      <!-- Tesla 方圓雙儀表：預估總分甲1 + 我目前前N局總分 -->
+      <div class="telemetry-pair">
+        <div class="gauge-tile glow-emerald">
+          <div class="gauge-label">預估總分甲1</div>
+          <div class="gauge-val" id="projTotalDisplay">1125</div>
+          <div class="gauge-sub" id="projFormulaTxt">前4局(900) + 尾局(225)</div>
+        </div>
+        <div class="gauge-tile glow-copper">
+          <div class="gauge-label">我目前前 <span id="myPrevGamesNum">4</span> 局總分</div>
+          <div style="display:flex; align-items:center; justify-content:center; gap:5px; width:100%; position:relative; z-index:1;">
+            <button class="step-btn sm" style="width:26px;height:26px;font-size:0.64rem;" onclick="stepMyPrev(-10)">-10</button>
+            <input type="number" id="myPrevInput" class="gauge-input" style="font-size:1.55rem; width:68px;" value="700" oninput="onMyPrevInput()">
+            <button class="step-btn sm" style="width:26px;height:26px;font-size:0.64rem;" onclick="stepMyPrev(10)">+10</button>
+          </div>
+          <div class="gauge-sub">自動反推尾局需打分</div>
+        </div>
+      </div>
+
+      <!-- 領先者局數與尾局劇本設定卡 -->
       <div class="hero-card emerald-theme">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
-          <span style="font-size:0.74rem; color:var(--emerald); font-weight:800;" id="tModeTitle">👑 5局制 (已打4局 + 預估第5局)</span>
+        <div class="card-head">
+          <span class="card-title" style="color:var(--emerald);" id="tModeTitle">5局制 (已打4局 + 預估第5局)</span>
           <div class="seg-group">
             <button class="seg-btn active" id="estModePre" onclick="setEstMode('pre')">尾局前預估</button>
             <button class="seg-btn" id="estModeDone" onclick="setEstMode('done')">完賽總分</button>
@@ -1382,9 +1552,9 @@
                 <span style="color:var(--emerald);" id="prevAvgTxt">均225</span>
               </div>
               <div class="mini-num-ctrl">
-                <button class="step-btn" style="width:28px;height:28px;" onclick="stepPrevSum(-10)">-10</button>
+                <button class="step-btn sm" onclick="stepPrevSum(-10)">-10</button>
                 <input type="number" id="leaderPrevInput" class="mini-input" value="900" oninput="onLeaderPrevInput()">
-                <button class="step-btn" style="width:28px;height:28px;" onclick="stepPrevSum(10)">+10</button>
+                <button class="step-btn sm" onclick="stepPrevSum(10)">+10</button>
               </div>
             </div>
 
@@ -1394,14 +1564,14 @@
                 <span style="color:var(--gold);">尾局劇本</span>
               </div>
               <div class="mini-num-ctrl">
-                <button class="step-btn" style="width:28px;height:28px;" onclick="stepLastEst(-5)">-5</button>
+                <button class="step-btn sm" onclick="stepLastEst(-5)">-5</button>
                 <input type="number" id="leaderLastInput" class="mini-input" style="color:var(--gold);" value="225" oninput="onLeaderLastInput()">
-                <button class="step-btn" style="width:28px;height:28px;" onclick="stepLastEst(5)">+5</button>
+                <button class="step-btn sm" onclick="stepLastEst(5)">+5</button>
               </div>
             </div>
           </div>
 
-          <div class="chips-wrap" style="margin-top:5px;">
+          <div class="chips-wrap" style="margin-top:8px;">
             <button class="chip" onclick="setLastScenario('avg')">照均分打</button>
             <button class="chip" onclick="setLastScenario(190)">失常 190</button>
             <button class="chip" onclick="setLastScenario(210)">保守 210</button>
@@ -1420,58 +1590,53 @@
             <button class="step-btn" onclick="stepDirectTotal(20)">+20</button>
           </div>
         </div>
-
-        <div class="proj-banner">
-          <div>
-            <div style="font-size:0.65rem; color:var(--text-muted);">預估最終【總分甲1】基準</div>
-            <div style="font-size:0.72rem; color:var(--emerald); font-weight:700;" id="projFormulaTxt">900 + 225 = 1125 (均 225.0)</div>
-          </div>
-          <div style="font-size:1.65rem; font-weight:900; color:var(--gold);" id="projTotalDisplay">1125</div>
-        </div>
-
-        <div class="my-score-bar" style="margin-top:6px;">
-          <div style="font-size:0.72rem;">
-            <span style="color:var(--gold); font-weight:800;">🎯 我目前前 <span id="myPrevGamesNum">4</span> 局總分：</span>
-            <div style="font-size:0.62rem; color:var(--text-muted);">自動反推「尾局需打幾分」</div>
-          </div>
-          <div style="display:flex; align-items:center; gap:4px;">
-            <button class="step-btn" style="width:26px;height:26px;" onclick="stepMyPrev(-10)">-10</button>
-            <input type="number" id="myPrevInput" class="mini-input" style="width:68px; font-size:1.15rem; color:var(--gold); border-bottom:1px solid var(--gold);" value="700" oninput="onMyPrevInput()">
-            <button class="step-btn" style="width:26px;height:26px;" onclick="stepMyPrev(10)">+10</button>
-          </div>
-        </div>
       </div>
 
+      <!-- 總分乙1籤筒設定：東興 / 高轉速 / 自訂 獨立三按鈕 -->
       <div class="generator-card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size:0.76rem; font-weight:800; color:var(--primary);">🎯 預估【總分乙1】籤筒設定</span>
-          <div class="seg-group">
-            <button class="seg-btn" id="tPoolModeCustom" onclick="setTPoolMode('custom')">自訂</button>
-            <button class="seg-btn" id="tPoolModeDongxing" onclick="setTPoolMode('dongxing')">🏆 東興</button>
-            <button class="seg-btn active-highrpm" id="tPoolModeHighRpm" onclick="setTPoolMode('highrpm')">⚡ 高轉速</button>
-          </div>
+        <div class="card-head">
+          <span class="card-title" style="color:var(--primary);">總分乙1籤筒</span>
+          <span class="card-meta">選擇場館籤筒或自訂</span>
+        </div>
+
+        <div class="pool-mode-grid">
+          <button class="pool-btn" id="tPoolModeDongxing" onclick="setTPoolMode('dongxing')">
+            <span class="pool-btn-title">東興</span>
+            <span class="pool-btn-sub">12 支專屬籤</span>
+          </button>
+          <button class="pool-btn active-highrpm" id="tPoolModeHighRpm" onclick="setTPoolMode('highrpm')">
+            <span class="pool-btn-title">高轉速</span>
+            <span class="pool-btn-sub">18 支專屬籤</span>
+          </button>
+          <button class="pool-btn" id="tPoolModeCustom" onclick="setTPoolMode('custom')">
+            <span class="pool-btn-title">自訂</span>
+            <span class="pool-btn-sub">自設起點/籤差</span>
+          </button>
         </div>
 
         <div id="tSpecialPoolBanner" class="special-banner highrpm-banner">
-          <span id="tBannerDescText">✨ 高轉速 18 支專屬籤 (0.88 ~ 0.52)</span>
+          <span id="tBannerDescText">高轉速 18 支專屬籤 (0.88 ~ 0.52)</span>
           <strong id="totalYiSummary">585~990分</strong>
         </div>
 
-        <div id="tCustomPoolControls" style="display:none; flex-direction:column; gap:6px;">
-          <div class="gen-row">
-            <span class="gen-label">① 最高籤 <strong style="color:var(--gold);" id="tStartRateVal">0.84</strong></span>
-            <div class="slider-row" style="flex:1;">
-              <button class="step-btn" style="width:24px;height:22px;font-size:0.7rem;" onclick="stepTStartRate(-0.01)">-</button>
+        <div id="tCustomPoolControls" style="display:none; flex-direction:column; gap:8px;">
+          <div class="ctrl-box">
+            <div class="ctrl-head">
+              <span class="gen-label">① 最高籤</span>
+              <strong style="color:var(--gold); font-size:0.82rem;" id="tStartRateVal">0.84</strong>
+            </div>
+            <div class="slider-row">
+              <button class="step-btn sm" onclick="stepTStartRate(-0.01)">-</button>
               <input type="range" id="tStartRateSlider" class="emerald-slider" min="0.50" max="0.95" step="0.01" value="0.84" oninput="onTGenChange()">
-              <button class="step-btn" style="width:24px;height:22px;font-size:0.7rem;" onclick="stepTStartRate(0.01)">+</button>
+              <button class="step-btn sm" onclick="stepTStartRate(0.01)">+</button>
             </div>
           </div>
 
           <div class="gen-row">
             <span class="gen-label">② 籤差</span>
             <div class="seg-group">
-              <button class="seg-btn" id="tStep001" onclick="setTLotStep(0.01)">0.01(連號)</button>
-              <button class="seg-btn active" id="tStep002" onclick="setTLotStep(0.02)">0.02(跳號)</button>
+              <button class="seg-btn" id="tStep001" onclick="setTLotStep(0.01)">0.01</button>
+              <button class="seg-btn active" id="tStep002" onclick="setTLotStep(0.02)">0.02</button>
               <button class="seg-btn" id="tStep003" onclick="setTLotStep(0.03)">0.03</button>
               <button class="seg-btn" id="tStep005" onclick="setTLotStep(0.05)">0.05</button>
             </div>
@@ -1479,15 +1644,15 @@
 
           <div class="ctrl-box">
             <div class="ctrl-head">
-              <span class="gen-label">③ 總籤數 (可點選或輸入)</span>
+              <span class="gen-label">③ 總籤數</span>
               <div class="inline-num-box">
-                <button class="step-btn" style="width:22px;height:20px;font-size:0.7rem;" onclick="stepTLotCount(-1)">-</button>
+                <button class="step-btn sm" onclick="stepTLotCount(-1)">-</button>
                 <input type="number" id="tLotCountInput" class="inline-input" value="8" min="1" max="40" oninput="onTLotCountInput()">
-                <span style="font-size:0.65rem;color:var(--text-muted);">支</span>
-                <button class="step-btn" style="width:22px;height:20px;font-size:0.7rem;" onclick="stepTLotCount(1)">+</button>
+                <span class="card-meta">支</span>
+                <button class="step-btn sm" onclick="stepTLotCount(1)">+</button>
               </div>
             </div>
-            <div class="chips-wrap" id="tLotCountChips" style="margin-top:2px;"></div>
+            <div class="chips-wrap" id="tLotCountChips" style="margin-top:4px;"></div>
           </div>
         </div>
 
@@ -1495,26 +1660,27 @@
 
         <div class="inspector-box">
           <div class="inspector-top">
-            <span style="color:var(--text-muted);">
-              🔍 乙1單籤快查 <span class="step-badge" id="tQuickStepBadge">⚡ 高轉速 18 籤</span>
+            <span class="card-meta">
+              乙1單籤快查 <span class="step-badge" id="tQuickStepBadge">高轉速 18 籤</span>
             </span>
             <span>
-              <strong style="color:var(--gold);" id="tQuickRateTxt">0.88 籤</strong> ➔ 
-              <strong style="color:var(--primary); font-size:0.92rem;" id="tQuickScoreTxt">990 分</strong>
+              <strong style="color:var(--gold);" id="tQuickRateTxt">0.88 籤</strong> ➔
+              <strong style="color:var(--primary); font-size:0.95rem;" id="tQuickScoreTxt">990 分</strong>
             </span>
           </div>
           <div class="slider-row">
-            <button class="step-btn" style="width:26px;height:22px;font-size:0.72rem;" onclick="stepTQuickInspect(-1)">-</button>
+            <button class="step-btn sm" onclick="stepTQuickInspect(-1)">-</button>
             <input type="range" id="tQuickSlider" min="0.50" max="0.95" step="0.01" value="0.88" oninput="updateTQuickInspect()">
-            <button class="step-btn" style="width:26px;height:22px;font-size:0.72rem;" onclick="stepTQuickInspect(1)">+</button>
+            <button class="step-btn sm" onclick="stepTQuickInspect(1)">+</button>
           </div>
         </div>
       </div>
 
+      <!-- 總分丙1自訂與快選 -->
       <div class="generator-card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size:0.76rem; font-weight:800; color:var(--purple);">⚡ 預估【總分丙1】自訂與快選</span>
-          <span style="font-size:0.68rem; color:var(--text-muted);" id="totalBingHint">基準: 乙1=990分</span>
+        <div class="card-head">
+          <span class="card-title" style="color:var(--purple);">總分丙1試算</span>
+          <span class="card-meta" id="totalBingHint">基準: 乙1=990分</span>
         </div>
 
         <div class="seg-group" style="display:grid; grid-template-columns:repeat(3, 1fr);">
@@ -1526,23 +1692,23 @@
         <div class="bing-custom-panel">
           <div class="bing-hero-row">
             <div>
-              <div style="font-size:0.68rem; color:#e9d5ff; font-weight:700;" id="tBingCustomLabel">自訂：乙1 × 固定折數</div>
-              <div class="bing-input-group" style="margin-top:4px;">
-                <button class="step-btn" onclick="stepTotalBingParam(-1)">-</button>
+              <div style="font-size:0.7rem; color:#bae6fd; font-weight:700;" id="tBingCustomLabel">自訂：乙1 × 固定折數</div>
+              <div class="bing-input-group" style="margin-top:6px;">
+                <button class="step-btn sm" onclick="stepTotalBingParam(-1)">-</button>
                 <input type="number" id="totalBingInput" class="bing-custom-input" value="0.88" step="0.01" oninput="onTotalBingInput()">
-                <button class="step-btn" onclick="stepTotalBingParam(1)">+</button>
-                <span style="font-size:0.72rem; color:var(--text-muted);" id="tBingUnitTxt">折</span>
+                <button class="step-btn sm" onclick="stepTotalBingParam(1)">+</button>
+                <span class="card-meta" id="tBingUnitTxt">折</span>
               </div>
             </div>
             <div class="bing-hero-result">
-              <div style="font-size:0.65rem; color:var(--text-muted);" id="tBingFormulaDetail">990 × 0.88 =</div>
+              <div class="card-meta" id="tBingFormulaDetail">990 × 0.88 =</div>
               <div class="bing-hero-score" id="tBingHeroScore">871 <span style="font-size:0.75rem;">分</span></div>
               <div class="need-tag" id="tBingHeroNeed">尾局打 171</div>
             </div>
           </div>
 
           <div>
-            <div style="font-size:0.62rem; color:var(--text-muted); margin-bottom:3px;">常用規則快速點選：</div>
+            <div class="card-meta" style="margin-bottom:5px;">常用規則快選</div>
             <div class="chips-wrap" id="totalBingQuickChips"></div>
           </div>
         </div>
@@ -1550,9 +1716,10 @@
         <div class="bing-grid" id="totalBingGrid"></div>
       </div>
 
+      <!-- 甲/乙/丙 1~8 名落點表 -->
       <div class="generator-card">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <span style="font-size:0.76rem; font-weight:800; color:var(--gold);">🏅 甲/乙/丙 1~8 名落點與尾局所需分</span>
+        <div class="card-head">
+          <span class="card-title" style="color:var(--gold);">1~8 名落點與尾局分</span>
           <div class="seg-group">
             <button class="seg-btn" id="gap1" onclick="setRankGap(1)">差1分</button>
             <button class="seg-btn active" id="gap3" onclick="setRankGap(3)">差3分</button>
@@ -2406,9 +2573,9 @@
 
     function setPoolMode(mode) {
       poolMode = mode;
-      document.getElementById('poolModeCustom').className = 'seg-btn ' + (mode === 'custom' ? 'active' : '');
-      document.getElementById('poolModeDongxing').className = 'seg-btn ' + (mode === 'dongxing' ? 'active-dongxing' : '');
-      document.getElementById('poolModeHighRpm').className = 'seg-btn ' + (mode === 'highrpm' ? 'active-highrpm' : '');
+      document.getElementById('poolModeCustom').className = 'pool-btn ' + (mode === 'custom' ? 'active' : '');
+      document.getElementById('poolModeDongxing').className = 'pool-btn ' + (mode === 'dongxing' ? 'active-dongxing' : '');
+      document.getElementById('poolModeHighRpm').className = 'pool-btn ' + (mode === 'highrpm' ? 'active-highrpm' : '');
 
       const isCustom = (mode === 'custom');
       document.getElementById('specialPoolBanner').style.display = isCustom ? 'none' : 'flex';
@@ -2705,9 +2872,9 @@
 
     function setTPoolMode(mode) {
       tPoolMode = mode;
-      document.getElementById('tPoolModeCustom').className = 'seg-btn ' + (mode === 'custom' ? 'active' : '');
-      document.getElementById('tPoolModeDongxing').className = 'seg-btn ' + (mode === 'dongxing' ? 'active-dongxing' : '');
-      document.getElementById('tPoolModeHighRpm').className = 'seg-btn ' + (mode === 'highrpm' ? 'active-highrpm' : '');
+      document.getElementById('tPoolModeCustom').className = 'pool-btn ' + (mode === 'custom' ? 'active' : '');
+      document.getElementById('tPoolModeDongxing').className = 'pool-btn ' + (mode === 'dongxing' ? 'active-dongxing' : '');
+      document.getElementById('tPoolModeHighRpm').className = 'pool-btn ' + (mode === 'highrpm' ? 'active-highrpm' : '');
 
       const isCustom = (mode === 'custom');
       document.getElementById('tSpecialPoolBanner').style.display = isCustom ? 'none' : 'flex';
