@@ -9,34 +9,33 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="保齡球助手">
-  <meta name="theme-color" content="#070e1f">
+  <meta name="theme-color" content="#0e1624">
 
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23070e1f'/%3E%3Ccircle cx='50' cy='50' r='36' fill='%230d1b36' stroke='%2338bdf8' stroke-width='3'/%3E%3Ccircle cx='42' cy='38' r='4.2' fill='%23ffffff'/%3E%3Ccircle cx='58' cy='38' r='4.2' fill='%23ffffff'/%3E%3Ccircle cx='50' cy='54' r='4.2' fill='%2338bdf8'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='26' fill='%230e1624'/%3E%3Ccircle cx='50' cy='50' r='34' fill='%231e2c42' stroke='%23ffffff' stroke-opacity='0.35' stroke-width='2.5'/%3E%3Ccircle cx='42' cy='38' r='4' fill='%23ffffff'/%3E%3Ccircle cx='58' cy='38' r='4' fill='%23ffffff'/%3E%3Ccircle cx='50' cy='54' r='4' fill='%235ac8fa'/%3E%3C/svg%3E">
 
   <style>
     :root {
-      --bg-deep: #060c1b;
-      --bg-surface: rgba(13, 24, 48, 0.72);
-      --bg-surface-strong: rgba(16, 29, 58, 0.86);
-      --bg-pill: rgba(9, 17, 36, 0.78);
-      --border-outer: rgba(148, 197, 255, 0.16);
-      --border-inner: rgba(255, 255, 255, 0.06);
-      --primary: #38d6ff;
-      --primary-deep: #0ea5e9;
-      --emerald: #2ee59d;
-      --gold: #f5b942;
-      --copper: #f59e42;
-      --purple: #60a5fa;
-      --rose: #38d6ff;
+      --bg-deep: #0c1320;
+      --glass-1: rgba(255, 255, 255, 0.07);
+      --glass-2: rgba(255, 255, 255, 0.11);
+      --glass-3: rgba(255, 255, 255, 0.16);
+      --glass-dark: rgba(10, 16, 28, 0.42);
+      --border-glass: rgba(255, 255, 255, 0.14);
+      --border-soft: rgba(255, 255, 255, 0.09);
+      --primary: #5ac8fa;
+      --emerald: #4ade80;
+      --gold: #fbbf24;
+      --purple: #93c5fd;
+      --rose: #5ac8fa;
       --danger: #fb7185;
-      --text-main: #f4f8ff;
-      --text-muted: #93a7c7;
-      --text-dim: #5d7294;
-      --radius-card: 24px;
+      --text-main: #f8fafc;
+      --text-muted: rgba(226, 236, 250, 0.66);
+      --text-dim: rgba(203, 218, 240, 0.44);
+      --radius-card: 26px;
       --radius-squircle: 26px;
       --radius-pill: 999px;
-      --gap-s: 8px;
-      --gap-m: 12px;
+      --gap-s: 10px;
+      --gap-m: 13px;
     }
 
     * {
@@ -51,10 +50,12 @@
     html, body {
       width: 100%;
       height: 100%;
+      /* 通透深色大氣霧光漸層，讓毛玻璃卡片呈現真實透光層次 */
       background:
-        radial-gradient(ellipse 90% 45% at 50% -10%, rgba(36, 99, 235, 0.24), transparent 70%),
-        radial-gradient(ellipse 70% 40% at 85% 100%, rgba(14, 165, 233, 0.12), transparent 65%),
-        linear-gradient(180deg, #0a152e 0%, #060c1b 55%, #040814 100%);
+        radial-gradient(ellipse 85% 55% at 15% 8%, rgba(86, 156, 238, 0.28), transparent 65%),
+        radial-gradient(ellipse 75% 50% at 88% 22%, rgba(124, 148, 230, 0.2), transparent 62%),
+        radial-gradient(ellipse 80% 55% at 50% 95%, rgba(56, 189, 248, 0.16), transparent 68%),
+        linear-gradient(180deg, #10192b 0%, #0b1220 52%, #090f1b 100%);
       color: var(--text-main);
       font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
       overflow: hidden;
@@ -68,7 +69,7 @@
       max-width: 460px;
       height: 100%;
       margin: 0 auto;
-      padding-top: max(env(safe-area-inset-top), 10px);
+      padding-top: max(env(safe-area-inset-top), 12px);
       position: relative;
     }
 
@@ -78,7 +79,7 @@
       width: 100%;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 4px 12px calc(92px + env(safe-area-inset-bottom, 12px));
+      padding: 4px 14px calc(96px + env(safe-area-inset-bottom, 12px));
       scrollbar-width: none;
     }
     .tab-view::-webkit-scrollbar { display: none; }
@@ -92,37 +93,39 @@
     #tabAim.active, #tabSpare.active {
       overflow-y: auto;
       gap: var(--gap-s);
-      padding: 4px 12px calc(90px + env(safe-area-inset-bottom, 12px));
+      padding: 4px 14px calc(94px + env(safe-area-inset-bottom, 12px));
     }
 
-    /* ==================== 頂部極簡導覽列 ==================== */
+    /* ==================== 頂部極簡通透導覽列 ==================== */
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
       gap: 8px;
-      padding: 2px 2px 4px;
+      padding: 2px 4px 4px;
       flex-shrink: 0;
     }
 
     .top-bar h1 {
-      font-size: 1.15rem;
+      font-size: 1.24rem;
       font-weight: 700;
-      letter-spacing: -0.02em;
-      color: var(--text-main);
+      letter-spacing: -0.025em;
+      color: #ffffff;
       white-space: nowrap;
     }
 
-    /* ==================== 圓滑膠囊分段開關 ==================== */
+    /* ==================== 圓潤通透膠囊開關 ==================== */
     .pill-group, .seg-group {
       display: inline-flex;
       align-items: center;
-      background: var(--bg-pill);
-      border: 1px solid var(--border-outer);
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid var(--border-glass);
       border-radius: var(--radius-pill);
       padding: 3px;
       gap: 2px;
-      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.45);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
     }
 
     .pill-btn, .seg-btn {
@@ -131,58 +134,29 @@
       color: var(--text-muted);
       font-size: 0.72rem;
       font-weight: 600;
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: var(--radius-pill);
       cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
       white-space: nowrap;
     }
 
     .pill-btn:active, .seg-btn:active { transform: scale(0.95); }
 
-    .pill-btn.active, .seg-btn.active {
-      background: linear-gradient(135deg, rgba(56, 214, 255, 0.26), rgba(14, 165, 233, 0.18));
-      color: #ffffff;
-      box-shadow: inset 0 0 0 1px rgba(56, 214, 255, 0.45), 0 0 14px rgba(56, 214, 255, 0.25);
-    }
-
-    .pill-btn.active-rose {
-      background: linear-gradient(135deg, rgba(56, 214, 255, 0.28), rgba(46, 229, 157, 0.2));
-      color: #ffffff;
-      box-shadow: inset 0 0 0 1px rgba(56, 214, 255, 0.5), 0 0 14px rgba(56, 214, 255, 0.28);
-    }
-
-    .pill-btn.active-gold {
-      background: linear-gradient(135deg, rgba(245, 185, 66, 0.28), rgba(245, 158, 66, 0.16));
-      color: #fff8eb;
-      box-shadow: inset 0 0 0 1px rgba(245, 185, 66, 0.48), 0 0 14px rgba(245, 185, 66, 0.22);
-    }
-
-    .pill-btn.active-emerald, .seg-btn.active-em {
-      background: linear-gradient(135deg, rgba(46, 229, 157, 0.28), rgba(16, 185, 129, 0.18));
-      color: #ecfdf5;
-      box-shadow: inset 0 0 0 1px rgba(46, 229, 157, 0.48), 0 0 14px rgba(46, 229, 157, 0.24);
-    }
-
+    /* 通透白霧實心高亮態（致敬附圖潔淨感） */
+    .pill-btn.active,
+    .pill-btn.active-rose,
+    .pill-btn.active-gold,
+    .pill-btn.active-emerald,
+    .seg-btn.active,
+    .seg-btn.active-em,
     .seg-btn.active-purp {
-      background: linear-gradient(135deg, rgba(96, 165, 250, 0.3), rgba(56, 189, 248, 0.18));
-      color: #ffffff;
-      box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.5), 0 0 14px rgba(96, 165, 250, 0.24);
+      background: rgba(255, 255, 255, 0.92);
+      color: #0d1626;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
     }
 
-    .seg-btn.active-dongxing {
-      background: linear-gradient(135deg, rgba(245, 185, 66, 0.28), rgba(234, 179, 8, 0.16));
-      color: #fef3c7;
-      box-shadow: inset 0 0 0 1px rgba(245, 185, 66, 0.5), 0 0 12px rgba(245, 185, 66, 0.22);
-    }
-
-    .seg-btn.active-highrpm {
-      background: linear-gradient(135deg, rgba(56, 214, 255, 0.28), rgba(46, 229, 157, 0.18));
-      color: #e0faff;
-      box-shadow: inset 0 0 0 1px rgba(56, 214, 255, 0.5), 0 0 12px rgba(56, 214, 255, 0.25);
-    }
-
-    /* ==================== Tesla 方圓儀表板數值卡 (Squircle Telemetry) ==================== */
+    /* ==================== 通透極簡雙數值卡 ==================== */
     .telemetry-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -192,73 +166,63 @@
 
     .gauge-tile {
       position: relative;
-      background: linear-gradient(160deg, rgba(18, 32, 64, 0.84), rgba(9, 17, 36, 0.92));
-      border: 1px solid var(--border-outer);
+      background: var(--glass-1);
+      border: 1px solid var(--border-glass);
       border-radius: var(--radius-squircle);
-      padding: 11px 12px 10px;
+      padding: 13px 14px 12px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
       overflow: hidden;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(28px) saturate(140%);
+      -webkit-backdrop-filter: blur(28px) saturate(140%);
       box-shadow:
-        inset 0 0 0 1px rgba(255, 255, 255, 0.05),
-        0 10px 26px rgba(0, 0, 0, 0.36);
-    }
-
-    .gauge-tile::before {
-      content: "";
-      position: absolute;
-      inset: 4px;
-      border-radius: 21px;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      pointer-events: none;
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 10px 28px rgba(0, 0, 0, 0.22);
     }
 
     .gauge-tile::after {
       content: "";
       position: absolute;
-      width: 92px;
-      height: 92px;
-      left: -24px;
-      bottom: -34px;
+      width: 110px;
+      height: 110px;
+      left: -30px;
+      bottom: -45px;
       border-radius: 50%;
-      filter: blur(18px);
-      opacity: 0.44;
+      filter: blur(26px);
+      opacity: 0.22;
       pointer-events: none;
     }
 
-    .gauge-tile.glow-cyan::after { background: radial-gradient(circle, #38d6ff 0%, transparent 72%); }
-    .gauge-tile.glow-emerald::after { background: radial-gradient(circle, #2ee59d 0%, transparent 72%); }
-    .gauge-tile.glow-copper::after { background: radial-gradient(circle, #f59e42 0%, transparent 72%); }
+    .gauge-tile.glow-cyan::after { background: #5ac8fa; }
+    .gauge-tile.glow-emerald::after { background: #4ade80; }
+    .gauge-tile.glow-copper::after { background: #fbbf24; }
 
     .gauge-label {
-      font-size: 0.67rem;
+      font-size: 0.69rem;
       font-weight: 600;
       color: var(--text-muted);
-      letter-spacing: 0.02em;
+      letter-spacing: 0.01em;
       position: relative;
       z-index: 1;
     }
 
     .gauge-val {
-      font-size: 1.9rem;
-      font-weight: 800;
-      line-height: 1.1;
+      font-size: 1.92rem;
+      font-weight: 700;
+      line-height: 1.12;
       letter-spacing: -0.03em;
       font-variant-numeric: tabular-nums;
       color: #ffffff;
       margin: 2px 0;
       position: relative;
       z-index: 1;
-      text-shadow: 0 2px 14px rgba(56, 214, 255, 0.25);
     }
 
     .gauge-sub {
-      font-size: 0.64rem;
+      font-size: 0.65rem;
       font-weight: 600;
       color: var(--primary);
       white-space: nowrap;
@@ -272,53 +236,47 @@
     .gauge-tile.glow-emerald .gauge-sub { color: var(--emerald); }
     .gauge-tile.glow-copper .gauge-sub { color: var(--gold); }
 
-    /* ==================== 通用玻璃方圓卡片 ==================== */
-    .hero-card, .generator-card, .lane-card, .spare-rack-card {
+    /* ==================== 通用通透毛玻璃圓角卡 ==================== */
+    .hero-card, .generator-card, .lane-card, .spare-rack-card, .spare-bottom-panel {
       position: relative;
-      background: var(--bg-surface);
-      border: 1px solid var(--border-outer);
+      background: var(--glass-1);
+      border: 1px solid var(--border-glass);
       border-radius: var(--radius-card);
-      padding: 12px 14px;
-      backdrop-filter: blur(20px);
-      -webkit-backdrop-filter: blur(20px);
+      padding: 14px 15px;
+      backdrop-filter: blur(28px) saturate(140%);
+      -webkit-backdrop-filter: blur(28px) saturate(140%);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.07),
-        0 10px 28px rgba(0, 0, 0, 0.34);
+        inset 0 1px 0 rgba(255, 255, 255, 0.16),
+        0 12px 32px rgba(0, 0, 0, 0.22);
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
 
     .hero-card.emerald-theme {
-      border-color: rgba(46, 229, 157, 0.24);
-      background: linear-gradient(165deg, rgba(13, 30, 52, 0.84), rgba(9, 19, 38, 0.88));
+      background: linear-gradient(165deg, rgba(255, 255, 255, 0.085), rgba(74, 222, 128, 0.04));
     }
 
-    /* ==================== 球道視窗卡片 ==================== */
+    /* ==================== 3D 球道通透視窗 ==================== */
     .lane-card {
       flex: 1 1 auto;
-      min-height: 260px;
-      padding: 10px 10px 8px;
+      min-height: 295px;
+      padding: 11px 11px 8px;
       gap: 6px;
-      background: linear-gradient(180deg, rgba(11, 22, 46, 0.88) 0%, rgba(7, 14, 31, 0.94) 100%);
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.035) 100%);
       overflow: hidden;
     }
 
     .lane-card.spare-cockpit {
       min-height: 305px;
-      padding: 10px 10px 6px;
       border-radius: 28px;
-      box-shadow:
-        inset 0 0 0 1px rgba(255, 255, 255, 0.06),
-        inset 0 18px 36px rgba(56, 214, 255, 0.05),
-        0 14px 36px rgba(0, 0, 0, 0.45);
     }
 
     .lane-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.67rem;
+      font-size: 0.68rem;
       font-weight: 600;
       color: var(--text-muted);
       padding: 0 4px;
@@ -330,20 +288,20 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      background: rgba(8, 18, 38, 0.88);
-      border: 1px solid rgba(56, 214, 255, 0.38);
+      background: rgba(255, 255, 255, 0.11);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: var(--radius-pill);
-      padding: 4px 12px;
+      padding: 5px 13px;
       font-size: 0.72rem;
-      font-weight: 700;
-      color: #e6faff;
-      box-shadow: 0 0 16px rgba(56, 214, 255, 0.18);
+      font-weight: 600;
+      color: #ffffff;
+      backdrop-filter: blur(14px);
     }
 
     .hit-pill.warn {
-      border-color: rgba(251, 113, 133, 0.5);
+      background: rgba(251, 113, 133, 0.18);
+      border-color: rgba(251, 113, 133, 0.4);
       color: #ffe4e6;
-      box-shadow: 0 0 16px rgba(251, 113, 133, 0.22);
     }
 
     .hit-dot {
@@ -351,14 +309,10 @@
       height: 7px;
       border-radius: 50%;
       background: var(--primary);
-      box-shadow: 0 0 8px var(--primary);
       flex-shrink: 0;
     }
 
-    .hit-pill.warn .hit-dot {
-      background: var(--danger);
-      box-shadow: 0 0 8px var(--danger);
-    }
+    .hit-pill.warn .hit-dot { background: var(--danger); }
 
     .svg-box {
       flex: 1 1 0%;
@@ -373,17 +327,15 @@
     .lane-svg-el {
       width: 100%;
       height: 100%;
-      max-height: 360px;
+      max-height: 325px;
       display: block;
-      transition: width 0.25s ease;
     }
 
-    #spareSvg {
+    #spareSvg, #laneSvg {
       touch-action: none;
       cursor: grab;
-      max-height: 325px;
     }
-    #spareSvg.dragging { cursor: grabbing; }
+    #spareSvg.dragging, #laneSvg.dragging { cursor: grabbing; }
 
     .drag-hint-bar {
       display: flex;
@@ -395,7 +347,7 @@
       padding: 2px 6px 0;
     }
 
-    /* ==================== 2x2 滑桿控制組 ==================== */
+    /* ==================== 2x2 圓潤滑桿控制組 ==================== */
     .aim-controls {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -404,26 +356,26 @@
     }
 
     .ctrl-box {
-      background: rgba(11, 20, 42, 0.72);
-      border: 1px solid rgba(148, 197, 255, 0.12);
-      border-radius: 18px;
-      padding: 8px 10px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 9px 11px;
       display: flex;
       flex-direction: column;
-      gap: 5px;
+      gap: 6px;
     }
 
     .ctrl-head {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.68rem;
+      font-size: 0.69rem;
       color: var(--text-muted);
       font-weight: 600;
     }
 
     .val-txt {
-      color: var(--primary);
+      color: #ffffff;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       font-size: 0.76rem;
@@ -434,7 +386,7 @@
     .slider-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
     .hint-txt {
@@ -448,9 +400,9 @@
       -webkit-appearance: none;
       appearance: none;
       flex: 1;
-      height: 6px;
+      height: 5px;
       border-radius: 999px;
-      background: rgba(148, 197, 255, 0.16);
+      background: rgba(255, 255, 255, 0.16);
       outline: none;
     }
 
@@ -461,40 +413,18 @@
       height: 20px;
       border-radius: 50%;
       background: #ffffff;
-      border: 2.5px solid var(--primary);
-      box-shadow: 0 0 12px rgba(56, 214, 255, 0.65), 0 2px 6px rgba(0, 0, 0, 0.45);
+      border: none;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35), 0 0 0 2px rgba(255, 255, 255, 0.25);
       cursor: pointer;
       transition: transform 0.15s ease;
     }
 
-    input[type="range"]::-webkit-slider-thumb:active { transform: scale(1.16); }
+    input[type="range"]::-webkit-slider-thumb:active { transform: scale(1.14); }
 
-    input[type="range"].rose-slider::-webkit-slider-thumb {
-      border-color: var(--emerald);
-      box-shadow: 0 0 12px rgba(46, 229, 157, 0.6), 0 2px 6px rgba(0, 0, 0, 0.45);
-    }
-
-    input[type="range"].gold-slider::-webkit-slider-thumb {
-      border-color: var(--gold);
-      box-shadow: 0 0 12px rgba(245, 185, 66, 0.6), 0 2px 6px rgba(0, 0, 0, 0.45);
-    }
-
-    input[type="range"].emerald-slider::-webkit-slider-thumb {
-      border-color: var(--emerald);
-      box-shadow: 0 0 12px rgba(46, 229, 157, 0.6), 0 2px 6px rgba(0, 0, 0, 0.45);
-    }
-
-    /* ==================== 解Spare 下方控制面板 & 可展開十瓶架 ==================== */
+    /* ==================== 解Spare 下方控制與可展開十瓶架 ==================== */
     .spare-bottom-panel {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-outer);
-      border-radius: var(--radius-card);
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
+      padding: 12px 13px;
+      gap: 9px;
       flex-shrink: 0;
     }
 
@@ -507,8 +437,8 @@
 
     .pin-rack-drawer {
       display: none;
-      padding: 8px 4px 4px;
-      border-top: 1px solid rgba(148, 197, 255, 0.1);
+      padding: 10px 4px 4px;
+      border-top: 1px solid var(--border-soft);
       justify-content: center;
     }
 
@@ -518,23 +448,19 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
     }
 
-    .pin-row {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-    }
+    .pin-row { display: flex; justify-content: center; gap: 9px; }
 
     .pin-btn {
-      width: 30px;
-      height: 30px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
-      border: 1px solid rgba(148, 197, 255, 0.22);
-      background: rgba(12, 22, 46, 0.85);
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.08);
       color: var(--text-muted);
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
       display: flex;
@@ -543,36 +469,31 @@
       transition: all 0.18s ease;
     }
 
-    .pin-btn:active { transform: scale(0.9); }
+    .pin-btn:active { transform: scale(0.92); }
 
     .pin-btn.standing {
-      background: rgba(46, 229, 157, 0.22);
-      border-color: var(--emerald);
+      background: rgba(74, 222, 128, 0.22);
+      border-color: rgba(74, 222, 128, 0.65);
       color: #ffffff;
-      box-shadow: 0 0 10px rgba(46, 229, 157, 0.32);
     }
 
     .pin-btn.key-pin {
-      background: linear-gradient(135deg, #38d6ff, #0ea5e9);
+      background: rgba(255, 255, 255, 0.94);
       border-color: #ffffff;
-      color: #041020;
-      box-shadow: 0 0 14px rgba(56, 214, 255, 0.65);
+      color: #0d1626;
+      box-shadow: 0 4px 14px rgba(90, 200, 250, 0.35);
     }
 
-    /* ==================== 膠囊快選晶片 (Chips) ==================== */
-    .chips-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-    }
+    /* ==================== 圓潤通透膠囊晶片 (Chips) ==================== */
+    .chips-wrap { display: flex; flex-wrap: wrap; gap: 6px; }
 
     .chip {
-      background: rgba(11, 21, 44, 0.78);
-      border: 1px solid rgba(148, 197, 255, 0.16);
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid var(--border-soft);
       color: var(--text-muted);
       font-size: 0.72rem;
       font-weight: 600;
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: var(--radius-pill);
       cursor: pointer;
       transition: all 0.18s ease;
@@ -581,28 +502,37 @@
 
     .chip:active { transform: scale(0.94); }
 
-    .chip.active, .chip.active-rose {
-      background: rgba(56, 214, 255, 0.24);
-      border-color: rgba(56, 214, 255, 0.6);
-      color: #ffffff;
-      box-shadow: 0 0 12px rgba(56, 214, 255, 0.26);
-    }
-
-    .chip.active-em {
-      background: rgba(46, 229, 157, 0.22);
-      border-color: rgba(46, 229, 157, 0.55);
-      color: #ecfdf5;
-      box-shadow: 0 0 12px rgba(46, 229, 157, 0.22);
-    }
-
+    .chip.active,
+    .chip.active-rose,
+    .chip.active-em,
     .chip.active-purp {
-      background: rgba(96, 165, 250, 0.24);
-      border-color: rgba(96, 165, 250, 0.58);
-      color: #eff6ff;
-      box-shadow: 0 0 12px rgba(96, 165, 250, 0.24);
+      background: rgba(255, 255, 255, 0.92);
+      border-color: transparent;
+      color: #0d1626;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.18);
     }
 
-    /* ==================== 標會試算：圓形微調鍵 & 大數字輸入 ==================== */
+    /* ==================== 標會試算：圓形微調鍵 & 卡片標題 ==================== */
+    .card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.01em;
+    }
+
+    .card-meta {
+      font-size: 0.68rem;
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
     .jia-main {
       display: flex;
       align-items: center;
@@ -612,12 +542,14 @@
     }
 
     .step-btn {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border-radius: 50%;
-      border: 1px solid rgba(148, 197, 255, 0.22);
-      background: linear-gradient(145deg, rgba(24, 42, 82, 0.85), rgba(11, 21, 44, 0.92));
-      color: var(--text-main);
+      border: 1px solid var(--border-glass);
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      color: #ffffff;
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
@@ -625,108 +557,162 @@
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 4px 12px rgba(0, 0, 0, 0.28);
-      transition: all 0.15s ease;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 4px 12px rgba(0, 0, 0, 0.18);
+      transition: all 0.16s ease;
     }
+
+    .step-btn.sm { width: 30px; height: 30px; font-size: 0.72rem; }
 
     .step-btn:active {
-      transform: scale(0.9);
-      background: rgba(56, 214, 255, 0.22);
-      border-color: var(--primary);
+      transform: scale(0.91);
+      background: rgba(255, 255, 255, 0.22);
     }
 
-    .big-input {
-      width: 112px;
-      background: rgba(7, 14, 30, 0.82);
-      border: 1px solid rgba(56, 214, 255, 0.32);
-      border-radius: 20px;
+    .cockpit-jia-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 2px 0;
+    }
+
+    .jia-squircle {
+      flex: 0 0 150px;
+      padding: 13px 10px 11px;
+    }
+
+    .gauge-input {
+      width: 100%;
+      background: transparent;
+      border: none;
       color: #ffffff;
-      font-size: 2.05rem;
-      font-weight: 800;
+      font-size: 2.15rem;
+      font-weight: 700;
+      text-align: center;
+      outline: none;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+      position: relative;
+      z-index: 1;
+      -moz-appearance: textfield;
+    }
+    .gauge-input::-webkit-inner-spin-button, .gauge-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+    .step-col { display: flex; flex-direction: column; gap: 8px; }
+
+    .big-input {
+      width: 116px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-glass);
+      border-radius: 22px;
+      color: #ffffff;
+      font-size: 2rem;
+      font-weight: 700;
       text-align: center;
       padding: 6px 8px;
       outline: none;
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.02em;
-      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45), 0 0 18px rgba(56, 214, 255, 0.12);
       -moz-appearance: textfield;
     }
     .big-input::-webkit-inner-spin-button, .big-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+    .big-input.emerald-txt { color: var(--emerald); }
 
-    .big-input:focus {
-      border-color: var(--primary);
-      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(56, 214, 255, 0.18);
-    }
-
-    .big-input.emerald-txt {
-      color: var(--emerald);
-      border-color: rgba(46, 229, 157, 0.36);
-    }
-
-    .inline-num-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-    }
+    .inline-num-box { display: inline-flex; align-items: center; gap: 6px; }
 
     .inline-input {
-      width: 44px;
-      background: rgba(7, 14, 30, 0.82);
-      border: 1px solid rgba(148, 197, 255, 0.22);
-      border-radius: 10px;
+      width: 46px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-glass);
+      border-radius: 12px;
       color: #ffffff;
-      font-size: 0.82rem;
+      font-size: 0.84rem;
       font-weight: 700;
       text-align: center;
-      padding: 2px 4px;
+      padding: 3px 4px;
       outline: none;
       font-variant-numeric: tabular-nums;
       -moz-appearance: textfield;
     }
     .inline-input::-webkit-inner-spin-button, .inline-input::-webkit-outer-spin-button { -webkit-appearance: none; }
 
-    .gen-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
+    .gen-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .gen-label { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
+
+    /* ==================== 東興 / 高轉速 / 自訂 獨立通透三按鈕 ==================== */
+    .pool-mode-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
-      flex-wrap: wrap;
     }
 
-    .gen-label {
-      font-size: 0.72rem;
+    .pool-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      padding: 11px 6px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, 0.065);
+      border: 1px solid var(--border-soft);
       color: var(--text-muted);
-      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
     }
 
+    .pool-btn:active { transform: scale(0.95); }
+
+    .pool-btn-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: #ffffff;
+    }
+
+    .pool-btn-sub {
+      font-size: 0.62rem;
+      font-weight: 500;
+      color: var(--text-dim);
+    }
+
+    .pool-btn.active,
+    .pool-btn.active-dongxing,
+    .pool-btn.active-highrpm {
+      background: rgba(255, 255, 255, 0.93);
+      border-color: transparent;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+    }
+
+    .pool-btn.active .pool-btn-title,
+    .pool-btn.active-dongxing .pool-btn-title,
+    .pool-btn.active-highrpm .pool-btn-title { color: #0d1626; }
+
+    .pool-btn.active .pool-btn-sub { color: #0284c7; font-weight: 600; }
+    .pool-btn.active-dongxing .pool-btn-sub { color: #b45309; font-weight: 600; }
+    .pool-btn.active-highrpm .pool-btn-sub { color: #059669; font-weight: 600; }
+
+    /* 專屬籤筒柔霧橫幅 */
     .special-banner {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: linear-gradient(135deg, rgba(245, 185, 66, 0.14), rgba(245, 158, 66, 0.06));
-      border: 1px solid rgba(245, 185, 66, 0.28);
-      border-radius: 16px;
-      padding: 7px 12px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 8px 13px;
       font-size: 0.72rem;
-      color: #fde68a;
+      color: var(--text-muted);
     }
 
-    .special-banner.highrpm-banner {
-      background: linear-gradient(135deg, rgba(56, 214, 255, 0.14), rgba(46, 229, 157, 0.07));
-      border-color: rgba(56, 214, 255, 0.28);
-      color: #bae6fd;
-    }
+    .special-banner strong { color: #ffffff; }
 
-    .yi-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 7px;
-    }
+    /* 乙標籤格 */
+    .yi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; }
 
     .lot-card {
-      background: rgba(10, 19, 39, 0.78);
-      border: 1px solid rgba(148, 197, 255, 0.14);
-      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
       padding: 8px 4px;
       text-align: center;
       cursor: pointer;
@@ -736,23 +722,28 @@
     .lot-card:active { transform: scale(0.95); }
 
     .lot-card.selected {
-      background: linear-gradient(155deg, rgba(56, 214, 255, 0.22), rgba(14, 165, 233, 0.12));
-      border-color: rgba(56, 214, 255, 0.6);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 16px rgba(56, 214, 255, 0.22);
+      background: rgba(255, 255, 255, 0.92);
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     }
 
     .lot-rate { font-size: 0.64rem; color: var(--text-muted); font-weight: 600; }
-    .lot-score { font-size: 1.08rem; font-weight: 800; color: #ffffff; font-variant-numeric: tabular-nums; margin: 1px 0; }
+    .lot-score { font-size: 1.08rem; font-weight: 700; color: #ffffff; font-variant-numeric: tabular-nums; margin: 1px 0; }
     .lot-exact { font-size: 0.6rem; color: var(--text-dim); font-variant-numeric: tabular-nums; }
 
+    .lot-card.selected .lot-rate { color: #475569; }
+    .lot-card.selected .lot-score { color: #0d1626; }
+    .lot-card.selected .lot-exact { color: #64748b; }
+
+    /* 快查滑桿盒 */
     .inspector-box {
-      background: rgba(8, 16, 34, 0.76);
-      border: 1px solid rgba(148, 197, 255, 0.14);
-      border-radius: 18px;
-      padding: 9px 11px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
 
     .inspector-top {
@@ -766,43 +757,38 @@
 
     .step-badge {
       display: inline-block;
-      background: rgba(56, 214, 255, 0.14);
-      color: var(--primary);
-      border: 1px solid rgba(56, 214, 255, 0.28);
+      background: rgba(255, 255, 255, 0.1);
+      color: var(--text-main);
+      border: 1px solid var(--border-soft);
       border-radius: var(--radius-pill);
-      padding: 1px 7px;
+      padding: 2px 8px;
       font-size: 0.62rem;
-      font-weight: 700;
-      margin-left: 3px;
+      font-weight: 600;
+      margin-left: 4px;
     }
 
+    /* 丙標自訂面板 */
     .bing-custom-panel {
-      background: rgba(9, 18, 38, 0.78);
-      border: 1px solid rgba(96, 165, 250, 0.22);
-      border-radius: 20px;
-      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 11px 13px;
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 9px;
     }
 
-    .bing-hero-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
+    .bing-hero-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .bing-input-group { display: flex; align-items: center; gap: 6px; }
 
     .bing-custom-input {
       width: 66px;
-      background: rgba(6, 12, 26, 0.88);
-      border: 1px solid rgba(96, 165, 250, 0.35);
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid var(--border-glass);
       border-radius: 14px;
       color: #ffffff;
       font-size: 1.08rem;
-      font-weight: 800;
+      font-weight: 700;
       text-align: center;
       padding: 5px 4px;
       outline: none;
@@ -814,48 +800,49 @@
     .bing-hero-result { text-align: right; }
 
     .bing-hero-score {
-      font-size: 1.6rem;
-      font-weight: 800;
-      color: var(--primary);
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: #ffffff;
       font-variant-numeric: tabular-nums;
       line-height: 1.1;
     }
 
-    .bing-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 7px;
-    }
+    .bing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; }
 
     .bing-card {
-      background: rgba(10, 19, 39, 0.78);
-      border: 1px solid rgba(148, 197, 255, 0.14);
-      border-radius: 16px;
-      padding: 8px 6px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 9px 6px;
       text-align: center;
       cursor: pointer;
       transition: all 0.18s ease;
     }
 
     .bing-card.selected {
-      background: linear-gradient(155deg, rgba(96, 165, 250, 0.22), rgba(56, 214, 255, 0.12));
-      border-color: rgba(96, 165, 250, 0.62);
-      box-shadow: 0 0 14px rgba(96, 165, 250, 0.22);
+      background: rgba(255, 255, 255, 0.92);
+      border-color: transparent;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
     }
 
     .bing-title { font-size: 0.64rem; color: var(--text-muted); font-weight: 600; }
-    .bing-val { font-size: 1.1rem; font-weight: 800; color: #ffffff; font-variant-numeric: tabular-nums; margin: 1px 0; }
+    .bing-val { font-size: 1.12rem; font-weight: 700; color: #ffffff; font-variant-numeric: tabular-nums; margin: 1px 0; }
 
+    .bing-card.selected .bing-title { color: #475569; }
+    .bing-card.selected .bing-val { color: #0d1626; }
+    .bing-card.selected .lot-exact { color: #64748b; }
+
+    /* 總分預估區塊 */
     .est-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     .est-box {
-      background: rgba(8, 16, 34, 0.78);
-      border: 1px solid rgba(148, 197, 255, 0.14);
-      border-radius: 18px;
-      padding: 8px 9px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid var(--border-soft);
+      border-radius: 20px;
+      padding: 9px 10px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 7px;
     }
 
     .est-box-title {
@@ -866,21 +853,16 @@
       font-weight: 600;
     }
 
-    .mini-num-ctrl {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 4px;
-    }
+    .mini-num-ctrl { display: flex; align-items: center; justify-content: space-between; gap: 4px; }
 
     .mini-input {
       width: 62px;
-      background: rgba(6, 12, 26, 0.85);
-      border: 1px solid rgba(148, 197, 255, 0.2);
-      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
       color: #ffffff;
-      font-size: 1.05rem;
-      font-weight: 800;
+      font-size: 1.04rem;
+      font-weight: 700;
       text-align: center;
       padding: 4px 2px;
       outline: none;
@@ -889,209 +871,69 @@
     }
     .mini-input::-webkit-inner-spin-button, .mini-input::-webkit-outer-spin-button { -webkit-appearance: none; }
 
-    .proj-banner {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: linear-gradient(135deg, rgba(46, 229, 157, 0.14), rgba(56, 214, 255, 0.08));
-      border: 1px solid rgba(46, 229, 157, 0.28);
-      border-radius: 18px;
-      padding: 9px 13px;
-    }
-
-    .my-score-bar {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      background: rgba(8, 16, 34, 0.76);
-      border: 1px solid rgba(245, 185, 66, 0.24);
-      border-radius: 18px;
-      padding: 8px 11px;
-      gap: 8px;
-    }
-
     .need-tag {
       display: inline-block;
-      margin-top: 2px;
-      padding: 2px 7px;
+      margin-top: 3px;
+      padding: 2px 8px;
       border-radius: var(--radius-pill);
-      background: rgba(46, 229, 157, 0.16);
-      border: 1px solid rgba(46, 229, 157, 0.34);
+      background: rgba(74, 222, 128, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.34);
       color: var(--emerald);
       font-size: 0.6rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
     }
 
+    .lot-card.selected .need-tag,
+    .bing-card.selected .need-tag {
+      background: rgba(5, 150, 105, 0.14);
+      border-color: rgba(5, 150, 105, 0.25);
+      color: #047857;
+    }
+
+    /* 1~8 名落點表 */
     .rank-table {
       width: 100%;
       border-collapse: collapse;
       text-align: center;
       font-size: 0.72rem;
-      border-radius: 16px;
+      border-radius: 18px;
       overflow: hidden;
     }
 
     .rank-table th {
-      background: rgba(7, 14, 30, 0.88);
-      padding: 8px 3px;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 9px 3px;
       font-size: 0.68rem;
-      font-weight: 700;
-      border-bottom: 1px solid var(--border-outer);
+      font-weight: 600;
+      border-bottom: 1px solid var(--border-soft);
     }
 
     .rank-table td {
-      padding: 6px 3px;
-      border-bottom: 1px solid rgba(148, 197, 255, 0.07);
+      padding: 7px 3px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.05);
       font-variant-numeric: tabular-nums;
-      font-weight: 700;
-    }
-
-    .rank-table tr.rank-head-row { background: rgba(56, 214, 255, 0.09); }
-
-    /* ==================== 分頁 3 & 4 座艙化元件：獨立三按鈕籤筒 + 方圓輸入 ==================== */
-    .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .card-title {
-      font-size: 0.78rem;
-      font-weight: 700;
-      color: var(--text-main);
-      letter-spacing: 0.01em;
-    }
-
-    .card-meta {
-      font-size: 0.68rem;
       font-weight: 600;
-      color: var(--text-muted);
     }
 
-    .step-btn.sm {
-      width: 30px;
-      height: 30px;
-      font-size: 0.72rem;
-    }
+    .rank-table tr.rank-head-row { background: rgba(255, 255, 255, 0.08); }
 
-    /* 獨立三顆圓角大按鈕：東興 / 高轉速 / 自訂 */
-    .pool-mode-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    .pool-btn {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      padding: 10px 6px;
-      border-radius: 20px;
-      background: linear-gradient(160deg, rgba(16, 29, 58, 0.78), rgba(9, 17, 36, 0.9));
-      border: 1px solid rgba(148, 197, 255, 0.16);
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 6px 16px rgba(0, 0, 0, 0.28);
-    }
-
-    .pool-btn:active { transform: scale(0.95); }
-
-    .pool-btn-title {
-      font-size: 0.84rem;
-      font-weight: 800;
-      color: var(--text-main);
-      letter-spacing: 0.01em;
-    }
-
-    .pool-btn-sub {
-      font-size: 0.62rem;
-      font-weight: 600;
-      color: var(--text-dim);
-    }
-
-    .pool-btn.active {
-      background: linear-gradient(155deg, rgba(56, 214, 255, 0.24), rgba(14, 165, 233, 0.14));
-      border-color: rgba(56, 214, 255, 0.62);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 0 18px rgba(56, 214, 255, 0.24);
-    }
-    .pool-btn.active .pool-btn-sub { color: #bae6fd; }
-
-    .pool-btn.active-dongxing {
-      background: linear-gradient(155deg, rgba(245, 185, 66, 0.24), rgba(245, 158, 66, 0.12));
-      border-color: rgba(245, 185, 66, 0.65);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 0 18px rgba(245, 185, 66, 0.22);
-    }
-    .pool-btn.active-dongxing .pool-btn-title { color: #fff8eb; }
-    .pool-btn.active-dongxing .pool-btn-sub { color: #fde68a; }
-
-    .pool-btn.active-highrpm {
-      background: linear-gradient(155deg, rgba(56, 214, 255, 0.25), rgba(46, 229, 157, 0.16));
-      border-color: rgba(56, 214, 255, 0.65);
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.1), 0 0 18px rgba(56, 214, 255, 0.26);
-    }
-    .pool-btn.active-highrpm .pool-btn-title { color: #ffffff; }
-    .pool-btn.active-highrpm .pool-btn-sub { color: var(--emerald); }
-
-    /* 方圓儀表內嵌數字輸入框 (用於單局甲標與我前N局總分) */
-    .cockpit-jia-row {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 2px 0;
-    }
-
-    .jia-squircle {
-      flex: 0 0 144px;
-      padding: 12px 10px 10px;
-    }
-
-    .gauge-input {
-      width: 100%;
-      background: transparent;
-      border: none;
-      color: #ffffff;
-      font-size: 2.15rem;
-      font-weight: 800;
-      text-align: center;
-      outline: none;
-      font-variant-numeric: tabular-nums;
-      letter-spacing: -0.03em;
-      position: relative;
-      z-index: 1;
-      text-shadow: 0 2px 14px rgba(56, 214, 255, 0.28);
-      -moz-appearance: textfield;
-    }
-    .gauge-input::-webkit-inner-spin-button, .gauge-input::-webkit-outer-spin-button { -webkit-appearance: none; }
-
-    .step-col {
-      display: flex;
-      flex-direction: column;
-      gap: 7px;
-    }
-
-    /* ==================== 懸浮式膠囊玻璃底部導覽列 ==================== */
+    /* ==================== 懸浮式通透毛玻璃膠囊底部導覽列 ==================== */
     .bottom-nav {
       position: absolute;
-      bottom: max(env(safe-area-inset-bottom, 10px), 10px);
-      left: 12px;
-      right: 12px;
-      height: 62px;
-      padding: 5px 8px;
-      background: rgba(11, 21, 44, 0.86);
-      backdrop-filter: blur(24px);
-      -webkit-backdrop-filter: blur(24px);
-      border: 1px solid rgba(148, 197, 255, 0.2);
+      bottom: max(env(safe-area-inset-bottom, 12px), 12px);
+      left: 14px;
+      right: 14px;
+      height: 64px;
+      padding: 5px 6px;
+      background: rgba(20, 30, 48, 0.66);
+      backdrop-filter: blur(30px) saturate(160%);
+      -webkit-backdrop-filter: blur(30px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: var(--radius-pill);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.1),
-        0 12px 32px rgba(0, 0, 0, 0.55);
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 14px 36px rgba(0, 0, 0, 0.38);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       z-index: 50;
@@ -1110,40 +952,31 @@
       font-weight: 600;
       border-radius: var(--radius-pill);
       cursor: pointer;
-      position: relative;
-      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     .nav-item svg {
       width: 20px;
       height: 20px;
       fill: currentColor;
-      transition: transform 0.2s ease, filter 0.2s ease;
+      transition: transform 0.2s ease;
     }
 
     .nav-item.active-aim,
-    .nav-item.active-spare {
-      color: var(--primary);
-      background: rgba(56, 214, 255, 0.13);
-      box-shadow: inset 0 0 0 1px rgba(56, 214, 255, 0.28);
-    }
-
-    .nav-item.active-biao {
-      color: var(--gold);
-      background: rgba(245, 185, 66, 0.13);
-      box-shadow: inset 0 0 0 1px rgba(245, 185, 66, 0.28);
-    }
-
+    .nav-item.active-spare,
+    .nav-item.active-biao,
     .nav-item.active-total {
-      color: var(--emerald);
-      background: rgba(46, 229, 157, 0.13);
-      box-shadow: inset 0 0 0 1px rgba(46, 229, 157, 0.28);
+      background: rgba(255, 255, 255, 0.92);
+      color: #0d1626;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.22);
     }
 
     .nav-item.active-aim svg,
-    .nav-item.active-spare svg { filter: drop-shadow(0 0 8px rgba(56, 214, 255, 0.6)); transform: translateY(-1px); }
-    .nav-item.active-biao svg { filter: drop-shadow(0 0 8px rgba(245, 185, 66, 0.55)); transform: translateY(-1px); }
-    .nav-item.active-total svg { filter: drop-shadow(0 0 8px rgba(46, 229, 157, 0.55)); transform: translateY(-1px); }
+    .nav-item.active-spare svg,
+    .nav-item.active-biao svg,
+    .nav-item.active-total svg {
+      transform: translateY(-1px);
+    }
   </style>
 </head>
 <body>
@@ -1921,13 +1754,13 @@
       let html = `
         <defs>
           <linearGradient id="${idPrefix}Deck" x1="0" y1="1" x2="0" y2="0">
-            <stop offset="0%" stop-color="#13254a" stop-opacity="0.92"/>
-            <stop offset="55%" stop-color="#0d1b38" stop-opacity="0.96"/>
-            <stop offset="100%" stop-color="#071022" stop-opacity="0.98"/>
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.11"/>
+            <stop offset="55%" stop-color="#93c5fd" stop-opacity="0.06"/>
+            <stop offset="100%" stop-color="#0f172a" stop-opacity="0.22"/>
           </linearGradient>
           <linearGradient id="${idPrefix}Approach" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#101f40" stop-opacity="0.92"/>
-            <stop offset="100%" stop-color="#081124" stop-opacity="0.98"/>
+            <stop offset="0%" stop-color="#ffffff" stop-opacity="0.09"/>
+            <stop offset="100%" stop-color="#ffffff" stop-opacity="0.02"/>
           </linearGradient>
           <linearGradient id="${idPrefix}Beam" x1="0" y1="1" x2="0" y2="0">
             <stop offset="0%" stop-color="#38d6ff"/>
@@ -1945,8 +1778,8 @@
       `;
 
       // 左右深色水溝區域
-      html += `<polygon points="${pBL.x - 18},${pBL.y} ${pBL.x},${pBL.y} ${pTL.x},${pTL.y} ${pTL.x - 8},${pTL.y}" fill="rgba(4, 9, 20, 0.85)" />`;
-      html += `<polygon points="${pBR.x},${pBR.y} ${pBR.x + 18},${pBR.y} ${pTR.x + 8},${pTR.y} ${pTR.x},${pTR.y}" fill="rgba(4, 9, 20, 0.85)" />`;
+      html += `<polygon points="${pBL.x - 18},${pBL.y} ${pBL.x},${pBL.y} ${pTL.x},${pTL.y} ${pTL.x - 8},${pTL.y}" fill="rgba(8, 14, 26, 0.38)" />`;
+      html += `<polygon points="${pBR.x},${pBR.y} ${pBR.x + 18},${pBR.y} ${pTR.x + 8},${pTR.y} ${pTR.x},${pTR.y}" fill="rgba(8, 14, 26, 0.38)" />`;
 
       // 球道本體與助走區
       html += `<polygon points="${pBL.x},${pBL.y} ${pBR.x},${pBR.y} ${pTR.x},${pTR.y} ${pTL.x},${pTL.y}" fill="url(#${idPrefix}Deck)" />`;
@@ -2150,8 +1983,8 @@
         <g data-drag="aim-foot" style="cursor:grab;">
           <circle cx="${pFootHandle.x.toFixed(1)}" cy="${pFootHandle.y.toFixed(1)}" r="22" fill="transparent" />
           <line x1="${pFootHandle.x.toFixed(1)}" y1="${(pFootHandle.y - 8).toFixed(1)}" x2="${pStance.x.toFixed(1)}" y2="${pStance.y.toFixed(1)}" stroke="#38d6ff" stroke-width="1.8" />
-          <rect x="${(pFootHandle.x - 28).toFixed(1)}" y="${(pFootHandle.y - 10).toFixed(1)}" width="56" height="20" rx="10" fill="rgba(12, 26, 56, 0.95)" stroke="#38d6ff" stroke-width="1.5" filter="url(#aimGlow)" />
-          <text x="${pFootHandle.x.toFixed(1)}" y="${(pFootHandle.y + 3.5).toFixed(1)}" fill="#ffffff" font-size="9.5" font-weight="800" text-anchor="middle">${footTag} ${stance.toFixed(1)}</text>
+          <rect x="${(pFootHandle.x - 28).toFixed(1)}" y="${(pFootHandle.y - 10).toFixed(1)}" width="56" height="20" rx="10" fill="rgba(255, 255, 255, 0.94)" stroke="rgba(255,255,255,0.4)" stroke-width="1" filter="url(#aimGlow)" />
+          <text x="${pFootHandle.x.toFixed(1)}" y="${(pFootHandle.y + 3.5).toFixed(1)}" fill="#0d1626" font-size="9.5" font-weight="800" text-anchor="middle">${footTag} ${stance.toFixed(1)}</text>
         </g>`;
 
       svg.innerHTML = html;
@@ -2482,8 +2315,8 @@
         <g data-drag="spare-foot" style="cursor:grab;">
           <circle cx="${pFootHandle.x.toFixed(1)}" cy="${pFootHandle.y.toFixed(1)}" r="22" fill="transparent" />
           <line x1="${pFootHandle.x.toFixed(1)}" y1="${(pFootHandle.y - 8).toFixed(1)}" x2="${pStance.x.toFixed(1)}" y2="${pStance.y.toFixed(1)}" stroke="#38d6ff" stroke-width="1.8" />
-          <rect x="${(pFootHandle.x - 28).toFixed(1)}" y="${(pFootHandle.y - 10).toFixed(1)}" width="56" height="20" rx="10" fill="rgba(12, 26, 56, 0.95)" stroke="#38d6ff" stroke-width="1.5" filter="url(#spGlow)" />
-          <text x="${pFootHandle.x.toFixed(1)}" y="${(pFootHandle.y + 3.5).toFixed(1)}" fill="#ffffff" font-size="9.5" font-weight="800" text-anchor="middle">${footTag} ${stance.toFixed(1)}</text>
+          <rect x="${(pFootHandle.x - 28).toFixed(1)}" y="${(pFootHandle.y - 10).toFixed(1)}" width="56" height="20" rx="10" fill="rgba(255, 255, 255, 0.94)" stroke="rgba(255,255,255,0.4)" stroke-width="1" filter="url(#spGlow)" />
+          <text x="${pFootHandle.x.toFixed(1)}" y="${(pFootHandle.y + 3.5).toFixed(1)}" fill="#0d1626" font-size="9.5" font-weight="800" text-anchor="middle">${footTag} ${stance.toFixed(1)}</text>
         </g>`;
 
       svg.innerHTML = html;
