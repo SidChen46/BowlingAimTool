@@ -9,25 +9,34 @@
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <meta name="apple-mobile-web-app-title" content="保齡球助手">
-  <meta name="theme-color" content="#090d16">
+  <meta name="theme-color" content="#070e1f">
 
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23090d16'/%3E%3Ccircle cx='50' cy='50' r='36' fill='%23ef4444' stroke='%23fbbf24' stroke-width='3'/%3E%3Ccircle cx='42' cy='38' r='4' fill='%23ffffff'/%3E%3Ccircle cx='58' cy='38' r='4' fill='%23ffffff'/%3E%3Ccircle cx='50' cy='54' r='4' fill='%23ffffff'/%3E%3C/svg%3E">
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23070e1f'/%3E%3Ccircle cx='50' cy='50' r='36' fill='%230d1b36' stroke='%2338bdf8' stroke-width='3'/%3E%3Ccircle cx='42' cy='38' r='4.2' fill='%23ffffff'/%3E%3Ccircle cx='58' cy='38' r='4.2' fill='%23ffffff'/%3E%3Ccircle cx='50' cy='54' r='4.2' fill='%2338bdf8'/%3E%3C/svg%3E">
 
   <style>
     :root {
-      --bg-deep: #090d16;
-      --bg-card: rgba(20, 28, 46, 0.88);
-      --border-glass: rgba(255, 255, 255, 0.09);
-      --primary: #38bdf8;
-      --gold: #fbbf24;
-      --purple: #c084fc;
-      --emerald: #10b981;
-      --rose: #fb7185;
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --text-dim: #64748b;
-      --gap-s: 6px;
-      --gap-m: 10px;
+      --bg-deep: #060c1b;
+      --bg-surface: rgba(13, 24, 48, 0.72);
+      --bg-surface-strong: rgba(16, 29, 58, 0.86);
+      --bg-pill: rgba(9, 17, 36, 0.78);
+      --border-outer: rgba(148, 197, 255, 0.16);
+      --border-inner: rgba(255, 255, 255, 0.06);
+      --primary: #38d6ff;
+      --primary-deep: #0ea5e9;
+      --emerald: #2ee59d;
+      --gold: #f5b942;
+      --copper: #f59e42;
+      --purple: #60a5fa;
+      --rose: #38d6ff;
+      --danger: #fb7185;
+      --text-main: #f4f8ff;
+      --text-muted: #93a7c7;
+      --text-dim: #5d7294;
+      --radius-card: 24px;
+      --radius-squircle: 26px;
+      --radius-pill: 999px;
+      --gap-s: 8px;
+      --gap-m: 12px;
     }
 
     * {
@@ -42,10 +51,14 @@
     html, body {
       width: 100%;
       height: 100%;
-      background-color: var(--bg-deep);
+      background:
+        radial-gradient(ellipse 90% 45% at 50% -10%, rgba(36, 99, 235, 0.24), transparent 70%),
+        radial-gradient(ellipse 70% 40% at 85% 100%, rgba(14, 165, 233, 0.12), transparent 65%),
+        linear-gradient(180deg, #0a152e 0%, #060c1b 55%, #040814 100%);
       color: var(--text-main);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang TC", "Noto Sans TC", sans-serif;
       overflow: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
     .app-shell {
@@ -55,7 +68,7 @@
       max-width: 460px;
       height: 100%;
       margin: 0 auto;
-      padding-top: max(env(safe-area-inset-top), 8px);
+      padding-top: max(env(safe-area-inset-top), 10px);
       position: relative;
     }
 
@@ -65,7 +78,7 @@
       width: 100%;
       overflow-y: auto;
       -webkit-overflow-scrolling: touch;
-      padding: 4px 10px calc(72px + env(safe-area-inset-bottom, 12px));
+      padding: 4px 12px calc(92px + env(safe-area-inset-bottom, 12px));
       scrollbar-width: none;
     }
     .tab-view::-webkit-scrollbar { display: none; }
@@ -76,536 +89,701 @@
       gap: var(--gap-m);
     }
 
-    /* 瞄準器與解Spare分頁維持一頁式滿版不滾動 */
     #tabAim.active, #tabSpare.active {
-      overflow: hidden;
+      overflow-y: auto;
       gap: var(--gap-s);
-      padding: 2px 10px 4px;
-      padding-bottom: calc(56px + env(safe-area-inset-bottom, 12px));
+      padding: 4px 12px calc(90px + env(safe-area-inset-bottom, 12px));
     }
 
-    /* 底部四分頁導航列 */
-    .bottom-nav {
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      height: calc(52px + env(safe-area-inset-bottom, 12px));
-      padding-bottom: env(safe-area-inset-bottom, 12px);
-      background: rgba(11, 16, 28, 0.96);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-top: 1px solid var(--border-glass);
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      z-index: 99;
-    }
-
-    .nav-item {
-      border: none;
-      background: transparent;
-      color: var(--text-dim);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2px;
-      font-size: 0.68rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .nav-item svg {
-      width: 19px;
-      height: 19px;
-      fill: currentColor;
-    }
-
-    .nav-item.active-aim { color: var(--primary); }
-    .nav-item.active-spare { color: var(--rose); }
-    .nav-item.active-biao { color: var(--gold); }
-    .nav-item.active-total { color: var(--emerald); }
-
+    /* ==================== 頂部極簡導覽列 ==================== */
     .top-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 8px;
+      padding: 2px 2px 4px;
       flex-shrink: 0;
     }
 
     .top-bar h1 {
-      font-size: 1.02rem;
-      font-weight: 800;
-      letter-spacing: 0.3px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-main);
+      white-space: nowrap;
     }
 
-    .pill-group {
-      display: flex;
-      background: var(--bg-card);
-      border-radius: 8px;
-      padding: 2px;
-      border: 1px solid var(--border-glass);
-    }
-
-    .pill-btn {
-      padding: 3px 7px;
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.7rem;
-      font-weight: 600;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .pill-btn.active { background: var(--primary); color: #090d16; }
-    .pill-btn.active-rose { background: var(--rose); color: #090d16; }
-    .pill-btn.active-gold { background: rgba(251, 191, 36, 0.22); color: var(--gold); border: 1px solid rgba(251, 191, 36, 0.4); }
-    .pill-btn.active-emerald { background: rgba(16, 185, 129, 0.22); color: var(--emerald); border: 1px solid rgba(16, 185, 129, 0.4); }
-
-    /* ================= 瞄準器 & 解Spare 共用樣式 ================= */
-    .aim-result-card {
-      background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
-      border: 1px solid var(--border-glass);
-      border-radius: 12px;
-      padding: 7px 12px;
-      display: flex;
+    /* ==================== 圓滑膠囊分段開關 ==================== */
+    .pill-group, .seg-group {
+      display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      flex-shrink: 0;
+      background: var(--bg-pill);
+      border: 1px solid var(--border-outer);
+      border-radius: var(--radius-pill);
+      padding: 3px;
+      gap: 2px;
+      box-shadow: inset 0 1px 4px rgba(0, 0, 0, 0.45);
     }
 
-    .aim-target-num {
-      font-size: 2.15rem;
-      font-weight: 800;
-      color: var(--primary);
-      line-height: 1;
-      text-shadow: 0 0 16px rgba(56, 189, 248, 0.35);
+    .pill-btn, .seg-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+      white-space: nowrap;
     }
 
-    .aim-target-num.rose-num {
-      color: var(--rose);
-      text-shadow: 0 0 16px rgba(251, 113, 133, 0.38);
+    .pill-btn:active, .seg-btn:active { transform: scale(0.95); }
+
+    .pill-btn.active, .seg-btn.active {
+      background: linear-gradient(135deg, rgba(56, 214, 255, 0.26), rgba(14, 165, 233, 0.18));
+      color: #ffffff;
+      box-shadow: inset 0 0 0 1px rgba(56, 214, 255, 0.45), 0 0 14px rgba(56, 214, 255, 0.25);
     }
 
-    .aim-controls {
-      background: var(--bg-card);
-      border-radius: 12px;
-      padding: 7px 10px;
+    .pill-btn.active-rose {
+      background: linear-gradient(135deg, rgba(56, 214, 255, 0.28), rgba(46, 229, 157, 0.2));
+      color: #ffffff;
+      box-shadow: inset 0 0 0 1px rgba(56, 214, 255, 0.5), 0 0 14px rgba(56, 214, 255, 0.28);
+    }
+
+    .pill-btn.active-gold {
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.28), rgba(245, 158, 66, 0.16));
+      color: #fff8eb;
+      box-shadow: inset 0 0 0 1px rgba(245, 185, 66, 0.48), 0 0 14px rgba(245, 185, 66, 0.22);
+    }
+
+    .pill-btn.active-emerald, .seg-btn.active-em {
+      background: linear-gradient(135deg, rgba(46, 229, 157, 0.28), rgba(16, 185, 129, 0.18));
+      color: #ecfdf5;
+      box-shadow: inset 0 0 0 1px rgba(46, 229, 157, 0.48), 0 0 14px rgba(46, 229, 157, 0.24);
+    }
+
+    .seg-btn.active-purp {
+      background: linear-gradient(135deg, rgba(96, 165, 250, 0.3), rgba(56, 189, 248, 0.18));
+      color: #ffffff;
+      box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.5), 0 0 14px rgba(96, 165, 250, 0.24);
+    }
+
+    .seg-btn.active-dongxing {
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.28), rgba(234, 179, 8, 0.16));
+      color: #fef3c7;
+      box-shadow: inset 0 0 0 1px rgba(245, 185, 66, 0.5), 0 0 12px rgba(245, 185, 66, 0.22);
+    }
+
+    .seg-btn.active-highrpm {
+      background: linear-gradient(135deg, rgba(56, 214, 255, 0.28), rgba(46, 229, 157, 0.18));
+      color: #e0faff;
+      box-shadow: inset 0 0 0 1px rgba(56, 214, 255, 0.5), 0 0 12px rgba(56, 214, 255, 0.25);
+    }
+
+    /* ==================== Tesla 方圓儀表板數值卡 (Squircle Telemetry) ==================== */
+    .telemetry-pair {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 6px 12px;
-      border: 1px solid var(--border-glass);
+      gap: 10px;
       flex-shrink: 0;
     }
 
-    .ctrl-box {
+    .gauge-tile {
+      position: relative;
+      background: linear-gradient(160deg, rgba(18, 32, 64, 0.84), rgba(9, 17, 36, 0.92));
+      border: 1px solid var(--border-outer);
+      border-radius: var(--radius-squircle);
+      padding: 11px 12px 10px;
       display: flex;
       flex-direction: column;
-      gap: 2px;
-    }
-
-    .ctrl-head {
-      display: flex;
-      justify-content: space-between;
       align-items: center;
-      font-size: 0.7rem;
-      font-weight: 500;
-    }
-
-    .val-txt { color: var(--primary); font-weight: 700; }
-    .val-txt.rose-txt { color: var(--rose); }
-
-    .slider-row {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
-
-    .hint-txt {
-      font-size: 0.58rem;
-      color: var(--text-muted);
-      flex-shrink: 0;
-    }
-
-    input[type=range] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 5px;
-      background: #334155;
-      border-radius: 3px;
-      outline: none;
-    }
-
-    input[type=range]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 18px;
-      height: 18px;
-      border-radius: 50%;
-      background: #f8fafc;
-      border: 2.5px solid var(--primary);
-      cursor: pointer;
-    }
-
-    input[type=range].rose-slider::-webkit-slider-thumb { border-color: var(--rose); }
-    input[type=range].gold-slider::-webkit-slider-thumb { border-color: var(--gold); }
-    input[type=range].emerald-slider::-webkit-slider-thumb { border-color: var(--emerald); }
-
-    .lane-card {
-      background: var(--bg-card);
-      border-radius: 12px;
-      padding: 6px 8px;
-      display: flex;
-      flex-direction: column;
-      border: 1px solid var(--border-glass);
-      flex: 1 1 0%;
-      min-height: 0;
+      justify-content: center;
+      text-align: center;
       overflow: hidden;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.05),
+        0 10px 26px rgba(0, 0, 0, 0.36);
+    }
+
+    .gauge-tile::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border-radius: 21px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      pointer-events: none;
+    }
+
+    .gauge-tile::after {
+      content: "";
+      position: absolute;
+      width: 92px;
+      height: 92px;
+      left: -24px;
+      bottom: -34px;
+      border-radius: 50%;
+      filter: blur(18px);
+      opacity: 0.44;
+      pointer-events: none;
+    }
+
+    .gauge-tile.glow-cyan::after { background: radial-gradient(circle, #38d6ff 0%, transparent 72%); }
+    .gauge-tile.glow-emerald::after { background: radial-gradient(circle, #2ee59d 0%, transparent 72%); }
+    .gauge-tile.glow-copper::after { background: radial-gradient(circle, #f59e42 0%, transparent 72%); }
+
+    .gauge-label {
+      font-size: 0.67rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      position: relative;
+      z-index: 1;
+    }
+
+    .gauge-val {
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: #ffffff;
+      margin: 2px 0;
+      position: relative;
+      z-index: 1;
+      text-shadow: 0 2px 14px rgba(56, 214, 255, 0.25);
+    }
+
+    .gauge-sub {
+      font-size: 0.64rem;
+      font-weight: 600;
+      color: var(--primary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    .gauge-tile.glow-emerald .gauge-sub { color: var(--emerald); }
+    .gauge-tile.glow-copper .gauge-sub { color: var(--gold); }
+
+    /* ==================== 通用玻璃方圓卡片 ==================== */
+    .hero-card, .generator-card, .lane-card, .spare-rack-card {
+      position: relative;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-outer);
+      border-radius: var(--radius-card);
+      padding: 12px 14px;
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        0 10px 28px rgba(0, 0, 0, 0.34);
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .hero-card.emerald-theme {
+      border-color: rgba(46, 229, 157, 0.24);
+      background: linear-gradient(165deg, rgba(13, 30, 52, 0.84), rgba(9, 19, 38, 0.88));
+    }
+
+    /* ==================== 球道視窗卡片 ==================== */
+    .lane-card {
+      flex: 1 1 auto;
+      min-height: 260px;
+      padding: 10px 10px 8px;
+      gap: 6px;
+      background: linear-gradient(180deg, rgba(11, 22, 46, 0.88) 0%, rgba(7, 14, 31, 0.94) 100%);
+      overflow: hidden;
+    }
+
+    .lane-card.spare-cockpit {
+      min-height: 305px;
+      padding: 10px 10px 6px;
+      border-radius: 28px;
+      box-shadow:
+        inset 0 0 0 1px rgba(255, 255, 255, 0.06),
+        inset 0 18px 36px rgba(56, 214, 255, 0.05),
+        0 14px 36px rgba(0, 0, 0, 0.45);
     }
 
     .lane-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.65rem;
+      font-size: 0.67rem;
+      font-weight: 600;
       color: var(--text-muted);
-      margin-bottom: 3px;
+      padding: 0 4px;
+      gap: 6px;
       flex-shrink: 0;
+    }
+
+    .hit-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(8, 18, 38, 0.88);
+      border: 1px solid rgba(56, 214, 255, 0.38);
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: #e6faff;
+      box-shadow: 0 0 16px rgba(56, 214, 255, 0.18);
+    }
+
+    .hit-pill.warn {
+      border-color: rgba(251, 113, 133, 0.5);
+      color: #ffe4e6;
+      box-shadow: 0 0 16px rgba(251, 113, 133, 0.22);
+    }
+
+    .hit-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+      box-shadow: 0 0 8px var(--primary);
+      flex-shrink: 0;
+    }
+
+    .hit-pill.warn .hit-dot {
+      background: var(--danger);
+      box-shadow: 0 0 8px var(--danger);
     }
 
     .svg-box {
       flex: 1 1 0%;
-      width: 100%;
-      height: 100%;
       min-height: 0;
-      background: #070a12;
-      border-radius: 8px;
       display: flex;
       justify-content: center;
       align-items: center;
-      overflow: hidden;
+      position: relative;
+      width: 100%;
     }
 
     .lane-svg-el {
-      height: 100%;
       width: 100%;
+      height: 100%;
+      max-height: 360px;
       display: block;
+      transition: width 0.25s ease;
     }
 
-    /* ================= 解Spare 專屬球瓶互動面板 ================= */
-    .spare-rack-card {
-      background: var(--bg-card);
-      border: 1px solid rgba(251, 113, 133, 0.28);
-      border-radius: 12px;
-      padding: 7px 10px;
+    #spareSvg {
+      touch-action: none;
+      cursor: grab;
+      max-height: 325px;
+    }
+    #spareSvg.dragging { cursor: grabbing; }
+
+    .drag-hint-bar {
       display: flex;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.64rem;
+      color: var(--text-dim);
+      padding: 2px 6px 0;
+    }
+
+    /* ==================== 2x2 滑桿控制組 ==================== */
+    .aim-controls {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
       gap: 8px;
       flex-shrink: 0;
     }
+
+    .ctrl-box {
+      background: rgba(11, 20, 42, 0.72);
+      border: 1px solid rgba(148, 197, 255, 0.12);
+      border-radius: 18px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .val-txt {
+      color: var(--primary);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      font-size: 0.76rem;
+    }
+
+    .val-txt.rose-txt { color: var(--emerald); }
+
+    .slider-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hint-txt {
+      font-size: 0.6rem;
+      color: var(--text-dim);
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      flex: 1;
+      height: 6px;
+      border-radius: 999px;
+      background: rgba(148, 197, 255, 0.16);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: 2.5px solid var(--primary);
+      box-shadow: 0 0 12px rgba(56, 214, 255, 0.65), 0 2px 6px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"]::-webkit-slider-thumb:active { transform: scale(1.16); }
+
+    input[type="range"].rose-slider::-webkit-slider-thumb {
+      border-color: var(--emerald);
+      box-shadow: 0 0 12px rgba(46, 229, 157, 0.6), 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    input[type="range"].gold-slider::-webkit-slider-thumb {
+      border-color: var(--gold);
+      box-shadow: 0 0 12px rgba(245, 185, 66, 0.6), 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    input[type="range"].emerald-slider::-webkit-slider-thumb {
+      border-color: var(--emerald);
+      box-shadow: 0 0 12px rgba(46, 229, 157, 0.6), 0 2px 6px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ==================== 解Spare 下方控制面板 & 可展開十瓶架 ==================== */
+    .spare-bottom-panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-outer);
+      border-radius: var(--radius-card);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      flex-shrink: 0;
+    }
+
+    .spare-chips-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pin-rack-drawer {
+      display: none;
+      padding: 8px 4px 4px;
+      border-top: 1px solid rgba(148, 197, 255, 0.1);
+      justify-content: center;
+    }
+
+    .pin-rack-drawer.open { display: flex; }
 
     .pin-triangle {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 3px;
-      flex-shrink: 0;
+      gap: 5px;
     }
 
     .pin-row {
       display: flex;
-      gap: 6px;
+      justify-content: center;
+      gap: 8px;
     }
 
     .pin-btn {
-      width: 22px;
-      height: 22px;
+      width: 30px;
+      height: 30px;
       border-radius: 50%;
-      border: 1.5px solid #64748b;
-      background: #0f172a;
-      color: #cbd5e1;
-      font-size: 0.66rem;
-      font-weight: 800;
+      border: 1px solid rgba(148, 197, 255, 0.22);
+      background: rgba(12, 22, 46, 0.85);
+      color: var(--text-muted);
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      transition: all 0.12s;
+      transition: all 0.18s ease;
     }
 
+    .pin-btn:active { transform: scale(0.9); }
+
     .pin-btn.standing {
-      background: #f8fafc;
-      color: #090d16;
-      border-color: #f8fafc;
-      box-shadow: 0 0 8px rgba(248, 250, 252, 0.4);
+      background: rgba(46, 229, 157, 0.22);
+      border-color: var(--emerald);
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(46, 229, 157, 0.32);
     }
 
     .pin-btn.key-pin {
-      background: var(--rose);
-      color: #ffffff;
-      border-color: #ffe4e6;
-      box-shadow: 0 0 10px rgba(251, 113, 133, 0.7);
-      transform: scale(1.08);
+      background: linear-gradient(135deg, #38d6ff, #0ea5e9);
+      border-color: #ffffff;
+      color: #041020;
+      box-shadow: 0 0 14px rgba(56, 214, 255, 0.65);
     }
 
-    .spare-presets-box {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
-    }
-
+    /* ==================== 膠囊快選晶片 (Chips) ==================== */
     .chips-wrap {
       display: flex;
       flex-wrap: wrap;
-      gap: 4px;
+      gap: 6px;
     }
 
     .chip {
-      flex: 1 1 auto;
-      min-width: 34px;
-      text-align: center;
-      padding: 3px 5px;
-      border-radius: 6px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid var(--border-glass);
+      background: rgba(11, 21, 44, 0.78);
+      border: 1px solid rgba(148, 197, 255, 0.16);
       color: var(--text-muted);
-      font-size: 0.66rem;
+      font-size: 0.72rem;
       font-weight: 600;
+      padding: 5px 11px;
+      border-radius: var(--radius-pill);
       cursor: pointer;
+      transition: all 0.18s ease;
+      font-variant-numeric: tabular-nums;
     }
-    .chip.active {
-      background: rgba(251, 191, 36, 0.22);
-      color: var(--gold);
-      border-color: rgba(251, 191, 36, 0.5);
+
+    .chip:active { transform: scale(0.94); }
+
+    .chip.active, .chip.active-rose {
+      background: rgba(56, 214, 255, 0.24);
+      border-color: rgba(56, 214, 255, 0.6);
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(56, 214, 255, 0.26);
     }
-    .chip.active-rose {
-      background: rgba(251, 113, 133, 0.22);
-      color: #fecdd3;
-      border-color: var(--rose);
-    }
+
     .chip.active-em {
-      background: rgba(16, 185, 129, 0.22);
-      color: var(--emerald);
-      border-color: rgba(16, 185, 129, 0.5);
+      background: rgba(46, 229, 157, 0.22);
+      border-color: rgba(46, 229, 157, 0.55);
+      color: #ecfdf5;
+      box-shadow: 0 0 12px rgba(46, 229, 157, 0.22);
     }
+
     .chip.active-purp {
-      background: rgba(192, 132, 252, 0.25);
-      color: #e9d5ff;
-      border-color: var(--purple);
+      background: rgba(96, 165, 250, 0.24);
+      border-color: rgba(96, 165, 250, 0.58);
+      color: #eff6ff;
+      box-shadow: 0 0 12px rgba(96, 165, 250, 0.24);
     }
 
-    /* ================= 標會卡片樣式 ================= */
-    .hero-card {
-      background: linear-gradient(145deg, rgba(30, 41, 59, 0.92) 0%, rgba(15, 23, 42, 0.96) 100%);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      border-radius: 14px;
-      padding: 10px 12px;
-      box-shadow: 0 6px 20px -8px rgba(251, 191, 36, 0.18);
-      flex-shrink: 0;
-    }
-
-    .hero-card.emerald-theme {
-      border-color: rgba(16, 185, 129, 0.38);
-      box-shadow: 0 6px 20px -8px rgba(16, 185, 129, 0.18);
-    }
-
+    /* ==================== 標會試算：圓形微調鍵 & 大數字輸入 ==================== */
     .jia-main {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      margin: 2px 0 6px;
+      justify-content: center;
+      gap: 8px;
+      padding: 4px 0;
     }
 
     .step-btn {
-      width: 34px;
-      height: 30px;
-      border-radius: 7px;
-      border: 1px solid var(--border-glass);
-      background: rgba(255, 255, 255, 0.06);
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 197, 255, 0.22);
+      background: linear-gradient(145deg, rgba(24, 42, 82, 0.85), rgba(11, 21, 44, 0.92));
       color: var(--text-main);
       font-size: 0.78rem;
       font-weight: 700;
       cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 4px 12px rgba(0, 0, 0, 0.28);
+      transition: all 0.15s ease;
     }
-    .step-btn:active { background: rgba(251, 191, 36, 0.25); }
+
+    .step-btn:active {
+      transform: scale(0.9);
+      background: rgba(56, 214, 255, 0.22);
+      border-color: var(--primary);
+    }
 
     .big-input {
-      width: 110px;
-      background: transparent;
-      border: none;
+      width: 112px;
+      background: rgba(7, 14, 30, 0.82);
+      border: 1px solid rgba(56, 214, 255, 0.32);
+      border-radius: 20px;
+      color: #ffffff;
+      font-size: 2.05rem;
+      font-weight: 800;
       text-align: center;
-      font-size: 2.1rem;
-      font-weight: 900;
-      color: var(--gold);
-      text-shadow: 0 0 18px rgba(251, 191, 36, 0.35);
+      padding: 6px 8px;
       outline: none;
-      user-select: text;
-      -webkit-user-select: text;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45), 0 0 18px rgba(56, 214, 255, 0.12);
+      -moz-appearance: textfield;
+    }
+    .big-input::-webkit-inner-spin-button, .big-input::-webkit-outer-spin-button { -webkit-appearance: none; }
+
+    .big-input:focus {
+      border-color: var(--primary);
+      box-shadow: inset 0 2px 8px rgba(0, 0, 0, 0.45), 0 0 0 3px rgba(56, 214, 255, 0.18);
     }
 
     .big-input.emerald-txt {
       color: var(--emerald);
-      text-shadow: 0 0 18px rgba(16, 185, 129, 0.35);
+      border-color: rgba(46, 229, 157, 0.36);
     }
 
-    .generator-card {
-      background: var(--bg-card);
-      border: 1px solid var(--border-glass);
-      border-radius: 14px;
-      padding: 10px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      flex-shrink: 0;
+    .inline-num-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
+
+    .inline-input {
+      width: 44px;
+      background: rgba(7, 14, 30, 0.82);
+      border: 1px solid rgba(148, 197, 255, 0.22);
+      border-radius: 10px;
+      color: #ffffff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 2px 4px;
+      outline: none;
+      font-variant-numeric: tabular-nums;
+      -moz-appearance: textfield;
+    }
+    .inline-input::-webkit-inner-spin-button, .inline-input::-webkit-outer-spin-button { -webkit-appearance: none; }
 
     .gen-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 6px;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .gen-label {
       font-size: 0.72rem;
       color: var(--text-muted);
       font-weight: 600;
-      flex-shrink: 0;
     }
-
-    .seg-group {
-      display: flex;
-      gap: 2px;
-      background: rgba(9, 13, 22, 0.85);
-      padding: 2px;
-      border-radius: 7px;
-      border: 1px solid var(--border-glass);
-    }
-
-    .seg-btn {
-      border: none;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.68rem;
-      font-weight: 700;
-      padding: 4px 6px;
-      border-radius: 5px;
-      cursor: pointer;
-    }
-
-    .seg-btn.active { background: var(--primary); color: #090d16; }
-    .seg-btn.active-purp { background: var(--purple); color: #090d16; }
-    .seg-btn.active-dongxing { background: linear-gradient(135deg, #f59e0b, #ef4444); color: #ffffff; box-shadow: 0 0 10px rgba(245, 158, 11, 0.4); }
-    .seg-btn.active-highrpm { background: linear-gradient(135deg, #06b6d4, #3b82f6); color: #ffffff; box-shadow: 0 0 10px rgba(6, 182, 212, 0.4); }
 
     .special-banner {
-      background: rgba(245, 158, 11, 0.12);
-      border: 1px dashed rgba(245, 158, 11, 0.45);
-      border-radius: 8px;
-      padding: 5px 8px;
-      font-size: 0.68rem;
-      color: var(--gold);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      background: linear-gradient(135deg, rgba(245, 185, 66, 0.14), rgba(245, 158, 66, 0.06));
+      border: 1px solid rgba(245, 185, 66, 0.28);
+      border-radius: 16px;
+      padding: 7px 12px;
+      font-size: 0.72rem;
+      color: #fde68a;
     }
 
     .special-banner.highrpm-banner {
-      background: rgba(6, 182, 212, 0.12);
-      border: 1px dashed rgba(6, 182, 212, 0.45);
-      color: #38bdf8;
-    }
-
-    .inline-num-box {
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      background: rgba(9, 13, 22, 0.85);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 7px;
-      padding: 2px 4px;
-    }
-
-    .inline-input {
-      width: 44px;
-      background: transparent;
-      border: none;
-      color: var(--primary);
-      font-size: 0.8rem;
-      font-weight: 800;
-      text-align: center;
-      outline: none;
-      user-select: text;
-      -webkit-user-select: text;
+      background: linear-gradient(135deg, rgba(56, 214, 255, 0.14), rgba(46, 229, 157, 0.07));
+      border-color: rgba(56, 214, 255, 0.28);
+      color: #bae6fd;
     }
 
     .yi-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
+      gap: 7px;
     }
 
     .lot-card {
-      background: rgba(13, 19, 33, 0.88);
-      border: 1px solid var(--border-glass);
-      border-radius: 9px;
-      padding: 5px 3px;
+      background: rgba(10, 19, 39, 0.78);
+      border: 1px solid rgba(148, 197, 255, 0.14);
+      border-radius: 16px;
+      padding: 8px 4px;
       text-align: center;
       cursor: pointer;
-      transition: all 0.12s;
+      transition: all 0.18s ease;
     }
+
+    .lot-card:active { transform: scale(0.95); }
 
     .lot-card.selected {
-      background: linear-gradient(145deg, rgba(56, 189, 248, 0.24), rgba(15, 23, 42, 0.95));
-      border-color: var(--primary);
-      box-shadow: 0 0 10px rgba(56, 189, 248, 0.25);
+      background: linear-gradient(155deg, rgba(56, 214, 255, 0.22), rgba(14, 165, 233, 0.12));
+      border-color: rgba(56, 214, 255, 0.6);
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 0 16px rgba(56, 214, 255, 0.22);
     }
 
-    .lot-rate { font-size: 0.62rem; color: var(--text-muted); font-weight: 600; }
-    .lot-score { font-size: 1.18rem; font-weight: 800; color: var(--text-main); line-height: 1.1; margin: 1px 0; }
-    .lot-card.selected .lot-score { color: var(--primary); }
-    .lot-exact { font-size: 0.58rem; color: var(--text-dim); }
-    .need-tag { font-size: 0.58rem; color: var(--gold); font-weight: 700; }
+    .lot-rate { font-size: 0.64rem; color: var(--text-muted); font-weight: 600; }
+    .lot-score { font-size: 1.08rem; font-weight: 800; color: #ffffff; font-variant-numeric: tabular-nums; margin: 1px 0; }
+    .lot-exact { font-size: 0.6rem; color: var(--text-dim); font-variant-numeric: tabular-nums; }
 
     .inspector-box {
-      background: rgba(9, 13, 22, 0.78);
-      border: 1px dashed rgba(251, 191, 36, 0.35);
-      border-radius: 9px;
-      padding: 6px 8px;
+      background: rgba(8, 16, 34, 0.76);
+      border: 1px solid rgba(148, 197, 255, 0.14);
+      border-radius: 18px;
+      padding: 9px 11px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 7px;
     }
 
     .inspector-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      font-size: 0.7rem;
+      font-size: 0.72rem;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .step-badge {
-      font-size: 0.58rem;
-      background: rgba(56, 189, 248, 0.15);
+      display: inline-block;
+      background: rgba(56, 214, 255, 0.14);
       color: var(--primary);
-      border: 1px solid rgba(56, 189, 248, 0.3);
-      padding: 1px 4px;
-      border-radius: 4px;
+      border: 1px solid rgba(56, 214, 255, 0.28);
+      border-radius: var(--radius-pill);
+      padding: 1px 7px;
+      font-size: 0.62rem;
+      font-weight: 700;
+      margin-left: 3px;
     }
 
     .bing-custom-panel {
-      background: linear-gradient(135deg, rgba(192, 132, 252, 0.14), rgba(15, 23, 42, 0.9));
-      border: 1px solid rgba(192, 132, 252, 0.38);
-      border-radius: 11px;
-      padding: 8px 10px;
+      background: rgba(9, 18, 38, 0.78);
+      border: 1px solid rgba(96, 165, 250, 0.22);
+      border-radius: 20px;
+      padding: 10px 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
+      gap: 8px;
     }
 
     .bing-hero-row {
@@ -615,83 +793,77 @@
       gap: 8px;
     }
 
-    .bing-input-group {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-    }
+    .bing-input-group { display: flex; align-items: center; gap: 6px; }
 
     .bing-custom-input {
-      width: 68px;
-      background: rgba(9, 13, 22, 0.9);
-      border: 1px solid var(--purple);
-      border-radius: 8px;
-      color: #f3e8ff;
-      font-size: 1.05rem;
+      width: 66px;
+      background: rgba(6, 12, 26, 0.88);
+      border: 1px solid rgba(96, 165, 250, 0.35);
+      border-radius: 14px;
+      color: #ffffff;
+      font-size: 1.08rem;
       font-weight: 800;
       text-align: center;
-      padding: 4px 2px;
+      padding: 5px 4px;
       outline: none;
-      user-select: text;
-      -webkit-user-select: text;
+      font-variant-numeric: tabular-nums;
+      -moz-appearance: textfield;
     }
+    .bing-custom-input::-webkit-inner-spin-button, .bing-custom-input::-webkit-outer-spin-button { -webkit-appearance: none; }
 
     .bing-hero-result { text-align: right; }
+
     .bing-hero-score {
-      font-size: 1.65rem;
-      font-weight: 900;
-      color: var(--purple);
-      line-height: 1;
-      text-shadow: 0 0 14px rgba(192, 132, 252, 0.4);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
     }
 
     .bing-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 5px;
+      gap: 7px;
     }
 
     .bing-card {
-      background: rgba(13, 19, 33, 0.88);
-      border: 1px solid rgba(192, 132, 252, 0.2);
-      border-radius: 9px;
-      padding: 6px 4px;
+      background: rgba(10, 19, 39, 0.78);
+      border: 1px solid rgba(148, 197, 255, 0.14);
+      border-radius: 16px;
+      padding: 8px 6px;
       text-align: center;
       cursor: pointer;
+      transition: all 0.18s ease;
     }
 
     .bing-card.selected {
-      background: linear-gradient(145deg, rgba(192, 132, 252, 0.25), rgba(15, 23, 42, 0.95));
-      border-color: var(--purple);
-      box-shadow: 0 0 10px rgba(192, 132, 252, 0.25);
+      background: linear-gradient(155deg, rgba(96, 165, 250, 0.22), rgba(56, 214, 255, 0.12));
+      border-color: rgba(96, 165, 250, 0.62);
+      box-shadow: 0 0 14px rgba(96, 165, 250, 0.22);
     }
 
-    .bing-title { font-size: 0.62rem; color: #d8b4fe; font-weight: 600; }
-    .bing-val { font-size: 1.15rem; font-weight: 800; color: var(--text-main); line-height: 1.15; margin: 1px 0; }
-    .bing-card.selected .bing-val { color: var(--purple); }
+    .bing-title { font-size: 0.64rem; color: var(--text-muted); font-weight: 600; }
+    .bing-val { font-size: 1.1rem; font-weight: 800; color: #ffffff; font-variant-numeric: tabular-nums; margin: 1px 0; }
 
-    .est-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-top: 4px;
-    }
+    .est-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 
     .est-box {
-      background: rgba(9, 13, 22, 0.65);
-      border: 1px solid var(--border-glass);
-      border-radius: 10px;
-      padding: 6px 8px;
+      background: rgba(8, 16, 34, 0.78);
+      border: 1px solid rgba(148, 197, 255, 0.14);
+      border-radius: 18px;
+      padding: 8px 9px;
       display: flex;
       flex-direction: column;
-      gap: 3px;
+      gap: 6px;
     }
 
     .est-box-title {
-      font-size: 0.65rem;
-      color: var(--text-muted);
       display: flex;
       justify-content: space-between;
+      font-size: 0.66rem;
+      color: var(--text-muted);
+      font-weight: 600;
     }
 
     .mini-num-ctrl {
@@ -702,194 +874,283 @@
     }
 
     .mini-input {
-      width: 100%;
-      background: transparent;
-      border: none;
+      width: 62px;
+      background: rgba(6, 12, 26, 0.85);
+      border: 1px solid rgba(148, 197, 255, 0.2);
+      border-radius: 12px;
+      color: #ffffff;
+      font-size: 1.05rem;
+      font-weight: 800;
       text-align: center;
-      font-size: 1.3rem;
-      font-weight: 900;
-      color: var(--text-main);
+      padding: 4px 2px;
       outline: none;
-      user-select: text;
-      -webkit-user-select: text;
+      font-variant-numeric: tabular-nums;
+      -moz-appearance: textfield;
     }
+    .mini-input::-webkit-inner-spin-button, .mini-input::-webkit-outer-spin-button { -webkit-appearance: none; }
 
     .proj-banner {
-      margin-top: 6px;
-      padding: 6px 10px;
-      border-radius: 9px;
-      background: linear-gradient(90deg, rgba(16, 185, 129, 0.18), rgba(251, 191, 36, 0.15));
-      border: 1px solid rgba(16, 185, 129, 0.4);
       display: flex;
       justify-content: space-between;
       align-items: center;
+      background: linear-gradient(135deg, rgba(46, 229, 157, 0.14), rgba(56, 214, 255, 0.08));
+      border: 1px solid rgba(46, 229, 157, 0.28);
+      border-radius: 18px;
+      padding: 9px 13px;
     }
 
     .my-score-bar {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      background: rgba(251, 191, 36, 0.1);
-      border: 1px solid rgba(251, 191, 36, 0.35);
-      border-radius: 10px;
-      padding: 6px 10px;
+      background: rgba(8, 16, 34, 0.76);
+      border: 1px solid rgba(245, 185, 66, 0.24);
+      border-radius: 18px;
+      padding: 8px 11px;
+      gap: 8px;
+    }
+
+    .need-tag {
+      display: inline-block;
+      margin-top: 2px;
+      padding: 2px 7px;
+      border-radius: var(--radius-pill);
+      background: rgba(46, 229, 157, 0.16);
+      border: 1px solid rgba(46, 229, 157, 0.34);
+      color: var(--emerald);
+      font-size: 0.6rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
     }
 
     .rank-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.72rem;
       text-align: center;
-      border-radius: 8px;
+      font-size: 0.72rem;
+      border-radius: 16px;
       overflow: hidden;
     }
 
     .rank-table th {
-      background: rgba(9, 13, 22, 0.9);
-      padding: 5px 2px;
-      font-size: 0.66rem;
-      border-bottom: 1px solid var(--border-glass);
+      background: rgba(7, 14, 30, 0.88);
+      padding: 8px 3px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      border-bottom: 1px solid var(--border-outer);
     }
 
     .rank-table td {
-      padding: 4px 2px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      padding: 6px 3px;
+      border-bottom: 1px solid rgba(148, 197, 255, 0.07);
       font-variant-numeric: tabular-nums;
       font-weight: 700;
     }
 
-    .rank-table tr.rank-head-row {
-      background: rgba(251, 191, 36, 0.08);
+    .rank-table tr.rank-head-row { background: rgba(56, 214, 255, 0.09); }
+
+    /* ==================== 懸浮式膠囊玻璃底部導覽列 ==================== */
+    .bottom-nav {
+      position: absolute;
+      bottom: max(env(safe-area-inset-bottom, 10px), 10px);
+      left: 12px;
+      right: 12px;
+      height: 62px;
+      padding: 5px 8px;
+      background: rgba(11, 21, 44, 0.86);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(148, 197, 255, 0.2);
+      border-radius: var(--radius-pill);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        0 12px 32px rgba(0, 0, 0, 0.55);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      z-index: 50;
     }
+
+    .nav-item {
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      font-size: 0.64rem;
+      font-weight: 600;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      position: relative;
+      transition: all 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .nav-item svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+      transition: transform 0.2s ease, filter 0.2s ease;
+    }
+
+    .nav-item.active-aim,
+    .nav-item.active-spare {
+      color: var(--primary);
+      background: rgba(56, 214, 255, 0.13);
+      box-shadow: inset 0 0 0 1px rgba(56, 214, 255, 0.28);
+    }
+
+    .nav-item.active-biao {
+      color: var(--gold);
+      background: rgba(245, 185, 66, 0.13);
+      box-shadow: inset 0 0 0 1px rgba(245, 185, 66, 0.28);
+    }
+
+    .nav-item.active-total {
+      color: var(--emerald);
+      background: rgba(46, 229, 157, 0.13);
+      box-shadow: inset 0 0 0 1px rgba(46, 229, 157, 0.28);
+    }
+
+    .nav-item.active-aim svg,
+    .nav-item.active-spare svg { filter: drop-shadow(0 0 8px rgba(56, 214, 255, 0.6)); transform: translateY(-1px); }
+    .nav-item.active-biao svg { filter: drop-shadow(0 0 8px rgba(245, 185, 66, 0.55)); transform: translateY(-1px); }
+    .nav-item.active-total svg { filter: drop-shadow(0 0 8px rgba(46, 229, 157, 0.55)); transform: translateY(-1px); }
   </style>
 </head>
 <body>
 
   <div class="app-shell">
 
-    <!-- ==================== 分頁 1：球道幾何瞄準計算器 (Strike/轉折點) ==================== -->
+    <!-- ==================== 分頁 1：球道幾何瞄準計算器 (Strike/曲球轉折點) ==================== -->
     <div id="tabAim" class="tab-view active">
       <div class="top-bar">
-        <h1>🎯 轉折點瞄準器</h1>
+        <h1>轉折瞄準</h1>
         <div class="pill-group">
           <button class="pill-btn active" id="btnRight" onclick="setHand('R')">右手 (右1板)</button>
           <button class="pill-btn" id="btnLeft" onclick="setHand('L')">左手 (左1板)</button>
         </div>
       </div>
 
-      <div class="aim-result-card">
-        <div>
-          <div style="font-size: 0.7rem; color: var(--text-muted);">
-            目標箭頭 (15呎) · <span style="color: var(--emerald); font-weight: 600;" id="laydownInfo">落球 20.0 板</span>
-          </div>
-          <div style="font-size: 0.82rem; font-weight: 600; margin-top: 1px;" id="targetDesc">第 3 箭頭 (15板) 往左 0.5 板</div>
+      <div class="telemetry-pair">
+        <div class="gauge-tile glow-cyan">
+          <div class="gauge-label" id="aimFootLabel">左腳站位 (板)</div>
+          <div class="gauge-val" id="stanceGauge">25.0</div>
+          <div class="gauge-sub" id="laydownInfo">落球 20.0 板</div>
         </div>
-        <div class="aim-target-num" id="targetBoard">15.5</div>
-      </div>
-
-      <div class="aim-controls">
-        <div class="ctrl-box">
-          <div class="ctrl-head"><span>滑步站點</span><span class="val-txt" id="stanceVal">25.0 板</span></div>
-          <div class="slider-row">
-            <span class="hint-txt" id="stanceLeftHint">左39</span>
-            <input type="range" id="stanceSlider" min="1" max="39" step="0.5" value="15" oninput="updateAimSliders()">
-            <span class="hint-txt" id="stanceRightHint">右1</span>
-          </div>
-        </div>
-
-        <div class="ctrl-box">
-          <div class="ctrl-head"><span>轉折點板位</span><span class="val-txt" id="bpBoardVal">8.0 板</span></div>
-          <div class="slider-row">
-            <span class="hint-txt" id="bpLeftHint">左39</span>
-            <input type="range" id="bpSlider" min="1" max="39" step="0.5" value="32" oninput="updateAimSliders()">
-            <span class="hint-txt" id="bpRightHint">右1</span>
-          </div>
-        </div>
-
-        <div class="ctrl-box">
-          <div class="ctrl-head"><span>落球內縮偏移</span><span class="val-txt" id="offsetVal">5.0 板</span></div>
-          <div class="slider-row">
-            <span class="hint-txt">0</span>
-            <input type="range" id="offsetSlider" min="0" max="12" step="0.5" value="5" oninput="updateAimSliders()">
-            <span class="hint-txt">12</span>
-          </div>
-        </div>
-
-        <div class="ctrl-box">
-          <div class="ctrl-head"><span>轉折點距離</span><span class="val-txt" id="bpDistVal">40 呎</span></div>
-          <div class="slider-row">
-            <span class="hint-txt">35</span>
-            <input type="range" id="bpDistSlider" min="35" max="46" step="1" value="40" oninput="updateAimSliders()">
-            <span class="hint-txt">46呎</span>
-          </div>
+        <div class="gauge-tile glow-emerald">
+          <div class="gauge-label">目標箭頭 (15呎)</div>
+          <div class="gauge-val" id="targetBoard">15.5</div>
+          <div class="gauge-sub" id="targetDesc">第 3 箭頭 (15板) 往左 0.5 板</div>
         </div>
       </div>
 
-      <div class="lane-card">
+      <div class="lane-card spare-cockpit">
         <div class="lane-header">
           <span id="laneLeftLabel">◀ 左39</span>
-          <div class="pill-group">
-            <button class="pill-btn active" id="scaleFit" onclick="setScale('fit')" style="font-size:0.62rem;padding:2px 6px;">實戰寬版</button>
-            <button class="pill-btn" id="scaleSlim" onclick="setScale('slim')" style="font-size:0.62rem;padding:2px 6px;">擬真修長</button>
-            <button class="pill-btn" id="scaleTrue" onclick="setScale('true')" style="font-size:0.62rem;padding:2px 6px;">1:1真實</button>
+          <div class="hit-pill" id="aimBpPill">
+            <span class="hit-dot" style="background:var(--gold);box-shadow:0 0 8px var(--gold);"></span>
+            <span id="aimBpSummary">轉折 8.0板 · 40呎</span>
           </div>
           <span id="laneRightLabel">右1 ▶</span>
         </div>
         <div class="svg-box">
-          <svg id="laneSvg" class="lane-svg-el" viewBox="0 0 260 660" preserveAspectRatio="none"></svg>
+          <svg id="laneSvg" class="lane-svg-el" viewBox="0 0 320 336" preserveAspectRatio="xMidYMid meet" style="touch-action:none;cursor:grab;max-height:325px;"></svg>
+        </div>
+        <div class="drag-hint-bar">
+          <span>拖拉底部腳位或橘色轉折點 · 自動計算 15呎目標箭頭</span>
+        </div>
+      </div>
+
+      <div class="spare-bottom-panel">
+        <div class="aim-controls">
+          <div class="ctrl-box">
+            <div class="ctrl-head"><span>轉折點板位</span><span class="val-txt" id="bpBoardVal" style="color:var(--gold);">8.0 板</span></div>
+            <div class="slider-row">
+              <span class="hint-txt" id="bpLeftHint">左39</span>
+              <input type="range" id="bpSlider" class="gold-slider" min="1" max="39" step="0.5" value="32" oninput="updateAimSliders()">
+              <span class="hint-txt" id="bpRightHint">右1</span>
+            </div>
+          </div>
+
+          <div class="ctrl-box">
+            <div class="ctrl-head"><span>轉折點距離</span><span class="val-txt" id="bpDistVal" style="color:var(--gold);">40 呎</span></div>
+            <div class="slider-row">
+              <span class="hint-txt">35</span>
+              <input type="range" id="bpDistSlider" class="gold-slider" min="35" max="46" step="1" value="40" oninput="updateAimSliders()">
+              <span class="hint-txt">46呎</span>
+            </div>
+          </div>
+
+          <div class="ctrl-box">
+            <div class="ctrl-head"><span>尾段曲度</span><span class="val-txt" id="curveVal">標準 5</span></div>
+            <div class="slider-row">
+              <span class="hint-txt">弧線</span>
+              <input type="range" id="curveSlider" min="1" max="10" step="1" value="5" oninput="updateAimSliders()">
+              <span class="hint-txt">急轉</span>
+            </div>
+          </div>
+
+          <div class="ctrl-box">
+            <div class="ctrl-head"><span>落球內縮偏移</span><span class="val-txt rose-txt" id="offsetVal">5.0 板</span></div>
+            <div class="slider-row">
+              <span class="hint-txt">0</span>
+              <input type="range" id="offsetSlider" class="rose-slider" min="0" max="12" step="0.5" value="5" oninput="updateAimSliders()">
+              <span class="hint-txt">12</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
 
-    <!-- ==================== 分頁 2：解Spare 球瓶直線瞄準器 ==================== -->
+    <!-- ==================== 分頁 2：解Spare 3D透視互動瞄準器 ==================== -->
     <div id="tabSpare" class="tab-view">
       <div class="top-bar">
-        <h1>🎳 解Spare 瞄準器</h1>
+        <h1>解 Spare</h1>
         <div class="pill-group">
-          <button class="pill-btn active-rose" id="spAutoStanceBtn" onclick="toggleSpareAutoStance()">自動跨道站位: 開</button>
+          <button class="pill-btn active-rose" id="spAutoStanceBtn" onclick="toggleSpareAutoStance()">自動站位: 開</button>
+          <button class="pill-btn" id="spHandQuickBtn" onclick="setHand(currentHand === 'R' ? 'L' : 'R')">右手</button>
         </div>
       </div>
 
-      <!-- 結果顯示卡 -->
-      <div class="aim-result-card" style="border-color: rgba(251, 113, 133, 0.35);">
-        <div>
-          <div style="font-size: 0.7rem; color: var(--text-muted);">
-            目標箭頭 (15呎) · <span style="color: var(--emerald); font-weight: 600;" id="spLaydownInfo">落球 30.0 板</span>
-          </div>
-          <div style="font-size: 0.82rem; font-weight: 600; margin-top: 1px;" id="spTargetDesc">第 5 箭頭 (25板) 往右 1.8 板</div>
+      <!-- Tesla 方圓雙儀表：左腳站位 + 目標箭頭 -->
+      <div class="telemetry-pair">
+        <div class="gauge-tile glow-cyan">
+          <div class="gauge-label" id="spFootLabel">左腳站位 (板)</div>
+          <div class="gauge-val" id="spStanceGauge">35.0</div>
+          <div class="gauge-sub" id="spLaydownInfo">落球 30.0 板</div>
         </div>
-        <div class="aim-target-num rose-num" id="spTargetBoard">23.2</div>
+        <div class="gauge-tile glow-emerald">
+          <div class="gauge-label">目標箭頭 (15呎)</div>
+          <div class="gauge-val" id="spTargetBoard">23.2</div>
+          <div class="gauge-sub" id="spTargetDesc">第 5 箭頭 (25板) 往右 1.8 板</div>
+        </div>
       </div>
 
-      <!-- 互動式 10 顆球瓶架 + 常見殘局快選 -->
-      <div class="spare-rack-card">
-        <div class="pin-triangle">
-          <div class="pin-row">
-            <button class="pin-btn" id="pin7" onclick="selectSparePin(7)">7</button>
-            <button class="pin-btn" id="pin8" onclick="selectSparePin(8)">8</button>
-            <button class="pin-btn" id="pin9" onclick="selectSparePin(9)">9</button>
-            <button class="pin-btn key-pin" id="pin10" onclick="selectSparePin(10)">10</button>
+      <!-- Tesla Autopilot 3D 透視互動解球道 (可直接拖拉左腳站位與15呎箭頭) -->
+      <div class="lane-card spare-cockpit">
+        <div class="lane-header">
+          <span id="spLaneLeftLabel">◀ 左39</span>
+          <div class="hit-pill" id="spHitPill">
+            <span class="hit-dot"></span>
+            <span id="spLeaveLabel">預計命中：10 號瓶</span>
           </div>
-          <div class="pin-row">
-            <button class="pin-btn" id="pin4" onclick="selectSparePin(4)">4</button>
-            <button class="pin-btn" id="pin5" onclick="selectSparePin(5)">5</button>
-            <button class="pin-btn" id="pin6" onclick="selectSparePin(6)">6</button>
-          </div>
-          <div class="pin-row">
-            <button class="pin-btn" id="pin2" onclick="selectSparePin(2)">2</button>
-            <button class="pin-btn" id="pin3" onclick="selectSparePin(3)">3</button>
-          </div>
-          <div class="pin-row">
-            <button class="pin-btn" id="pin1" onclick="selectSparePin(1)">1</button>
-          </div>
+          <span id="spLaneRightLabel">右1 ▶</span>
         </div>
+        <div class="svg-box">
+          <svg id="spareSvg" class="lane-svg-el" viewBox="0 0 320 336" preserveAspectRatio="xMidYMid meet"></svg>
+        </div>
+        <div class="drag-hint-bar">
+          <span>拖拉底部腳位與 15呎準星，或直接點選上方球瓶</span>
+          <button class="pill-btn" id="spDragModeBtn" onclick="toggleSpareDragMode()" style="padding:3px 9px;font-size:0.64rem;border:1px solid rgba(148,197,255,0.2);">鎖定球瓶</button>
+        </div>
+      </div>
 
-        <div class="spare-presets-box">
-          <div style="display:flex; justify-content:space-between; font-size:0.65rem; color:var(--text-muted);">
-            <span>點選球瓶或殘局：</span>
-            <span style="color:var(--rose); font-weight:700;" id="spLeaveLabel">10號瓶 (3.1板)</span>
-          </div>
-          <div class="chips-wrap" id="spPresetsWrap">
+      <!-- 下方圓滑快捷殘局 + 可展開十瓶架 + 偏移/微弧滑桿 -->
+      <div class="spare-bottom-panel">
+        <div class="spare-chips-header">
+          <div class="chips-wrap" id="spPresetsWrap" style="flex:1;">
             <button class="chip active-rose" onclick="applySparePreset('10')">10號瓶</button>
             <button class="chip" onclick="applySparePreset('7')">7號瓶</button>
             <button class="chip" onclick="applySparePreset('6-10')">6-10</button>
@@ -899,57 +1160,50 @@
             <button class="chip" onclick="applySparePreset('5')">5號瓶</button>
             <button class="chip" onclick="applySparePreset('washout')">1-2-4-10</button>
           </div>
+          <button class="chip" id="spRackToggleBtn" onclick="togglePinRack()" style="flex-shrink:0;border-color:rgba(56,214,255,0.35);color:var(--primary);">十瓶架 ▾</button>
         </div>
-      </div>
 
-      <!-- 2x2 滑桿控制組 -->
-      <div class="aim-controls">
-        <div class="ctrl-box">
-          <div class="ctrl-head"><span>滑步站點</span><span class="val-txt rose-txt" id="spStanceVal">35.0 板</span></div>
-          <div class="slider-row">
-            <span class="hint-txt" id="spStanceLeftHint">左39</span>
-            <input type="range" id="spStanceSlider" class="rose-slider" min="1" max="39" step="0.5" value="5" oninput="onSpareStanceManual()">
-            <span class="hint-txt" id="spStanceRightHint">右1</span>
+        <div class="pin-rack-drawer" id="pinRackDrawer">
+          <div class="pin-triangle">
+            <div class="pin-row">
+              <button class="pin-btn" id="pin7" onclick="selectSparePin(7)">7</button>
+              <button class="pin-btn" id="pin8" onclick="selectSparePin(8)">8</button>
+              <button class="pin-btn" id="pin9" onclick="selectSparePin(9)">9</button>
+              <button class="pin-btn key-pin" id="pin10" onclick="selectSparePin(10)">10</button>
+            </div>
+            <div class="pin-row">
+              <button class="pin-btn" id="pin4" onclick="selectSparePin(4)">4</button>
+              <button class="pin-btn" id="pin5" onclick="selectSparePin(5)">5</button>
+              <button class="pin-btn" id="pin6" onclick="selectSparePin(6)">6</button>
+            </div>
+            <div class="pin-row">
+              <button class="pin-btn" id="pin2" onclick="selectSparePin(2)">2</button>
+              <button class="pin-btn" id="pin3" onclick="selectSparePin(3)">3</button>
+            </div>
+            <div class="pin-row">
+              <button class="pin-btn" id="pin1" onclick="selectSparePin(1)">1</button>
+            </div>
           </div>
         </div>
 
-        <div class="ctrl-box">
-          <div class="ctrl-head"><span>目標瓶擊打板位</span><span class="val-txt rose-txt" id="spTargetPinVal">3.1 板</span></div>
-          <div class="slider-row">
-            <span class="hint-txt" id="spPinLeftHint">左39</span>
-            <input type="range" id="spPinSlider" class="rose-slider" min="1" max="39" step="0.2" value="36.9" oninput="onSparePinManual()">
-            <span class="hint-txt" id="spPinRightHint">右1</span>
+        <div class="aim-controls">
+          <div class="ctrl-box">
+            <div class="ctrl-head"><span>落球內縮偏移</span><span class="val-txt rose-txt" id="spOffsetVal">5.0 板</span></div>
+            <div class="slider-row">
+              <span class="hint-txt">0</span>
+              <input type="range" id="spOffsetSlider" class="rose-slider" min="0" max="12" step="0.5" value="5" oninput="renderSpare()">
+              <span class="hint-txt">12</span>
+            </div>
           </div>
-        </div>
 
-        <div class="ctrl-box">
-          <div class="ctrl-head"><span>落球內縮偏移</span><span class="val-txt rose-txt" id="spOffsetVal">5.0 板</span></div>
-          <div class="slider-row">
-            <span class="hint-txt">0</span>
-            <input type="range" id="spOffsetSlider" class="rose-slider" min="0" max="12" step="0.5" value="5" oninput="renderSpare()">
-            <span class="hint-txt">12</span>
+          <div class="ctrl-box">
+            <div class="ctrl-head"><span>尾段微弧補償</span><span class="val-txt rose-txt" id="spHookVal">0.0 板</span></div>
+            <div class="slider-row">
+              <span class="hint-txt">直球0</span>
+              <input type="range" id="spHookSlider" class="rose-slider" min="0" max="8" step="0.5" value="0" oninput="renderSpare()">
+              <span class="hint-txt">勾8</span>
+            </div>
           </div>
-        </div>
-
-        <div class="ctrl-box">
-          <div class="ctrl-head"><span>尾段微弧補償</span><span class="val-txt rose-txt" id="spHookVal">0.0 板</span></div>
-          <div class="slider-row">
-            <span class="hint-txt">直球0</span>
-            <input type="range" id="spHookSlider" class="rose-slider" min="0" max="8" step="0.5" value="0" oninput="renderSpare()">
-            <span class="hint-txt">勾8</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- 解Spare 球道軌跡圖 -->
-      <div class="lane-card">
-        <div class="lane-header">
-          <span id="spLaneLeftLabel">◀ 左39</span>
-          <span style="color:var(--rose); font-weight:700;">直線瞄準投影 (0呎 ➔ 15呎 ➔ 60呎球瓶)</span>
-          <span id="spLaneRightLabel">右1 ▶</span>
-        </div>
-        <div class="svg-box">
-          <svg id="spareSvg" class="lane-svg-el" viewBox="0 0 260 660" preserveAspectRatio="none"></svg>
         </div>
       </div>
     </div>
@@ -1395,173 +1649,12 @@
       return snapped;
     }
 
-    /* ================= 共用座標換算 ================= */
+    /* ================= 共用座標換算與 Tesla 3D 透視引擎 ================= */
     let currentHand = 'R';
     function sliderToBoard(val) { return currentHand === 'R' ? (40 - val) : val; }
     function boardToSlider(board) { return currentHand === 'R' ? (40 - board) : board; }
-    function boardToX(board) { return 30 + ((currentHand === 'R' ? (39 - board) : (board - 1)) / 38) * 200; }
-    function ftToY(ft) { return 620 - (ft / 60) * (620 - 45); }
 
-    function setHand(hand) {
-      currentHand = hand;
-      document.getElementById('btnRight').classList.toggle('active', hand === 'R');
-      document.getElementById('btnLeft').classList.toggle('active', hand === 'L');
-      const isR = (hand === 'R');
-
-      // 同步更新分頁 1 與分頁 2 (解Spare) 的左右標示
-      ['stanceLeftHint', 'bpLeftHint', 'spStanceLeftHint', 'spPinLeftHint'].forEach(id => document.getElementById(id).innerText = isR ? '左39' : '左1');
-      ['stanceRightHint', 'bpRightHint', 'spStanceRightHint', 'spPinRightHint'].forEach(id => document.getElementById(id).innerText = isR ? '右1' : '右39');
-      document.getElementById('laneLeftLabel').innerText = isR ? '◀ 左39' : '◀ 左1';
-      document.getElementById('laneRightLabel').innerText = isR ? '右1 ▶' : '右39 ▶';
-      document.getElementById('spLaneLeftLabel').innerText = isR ? '◀ 左39' : '◀ 左1';
-      document.getElementById('spLaneRightLabel').innerText = isR ? '右1 ▶' : '右39 ▶';
-
-      document.getElementById('stanceSlider').value = boardToSlider(stanceBoard);
-      document.getElementById('bpSlider').value = boardToSlider(bpBoard);
-
-      // 同步轉換解Spare目前選中球瓶的板位
-      if (spareAutoStance) {
-        applySparePreset(sparePresetKey);
-      } else {
-        document.getElementById('spStanceSlider').value = boardToSlider(spStanceBoard);
-        document.getElementById('spPinSlider').value = boardToSlider(spTargetPinBoard);
-        renderSpare();
-      }
-      renderAim();
-    }
-
-    /* ================= 分頁 1：轉折點瞄準器 ================= */
-    let stanceBoard = 25;
-    let bpBoard = 8;
-    let currentScale = 'fit';
-
-    function setScale(mode) {
-      currentScale = mode;
-      document.getElementById('scaleFit').classList.toggle('active', mode === 'fit');
-      document.getElementById('scaleSlim').classList.toggle('active', mode === 'slim');
-      document.getElementById('scaleTrue').classList.toggle('active', mode === 'true');
-      const svg = document.getElementById('laneSvg');
-      svg.style.width = (mode === 'fit') ? '100%' : (mode === 'slim' ? '52%' : '16%');
-      renderAim();
-    }
-
-    function updateAimSliders() {
-      stanceBoard = sliderToBoard(parseFloat(document.getElementById('stanceSlider').value));
-      bpBoard = sliderToBoard(parseFloat(document.getElementById('bpSlider').value));
-      renderAim();
-    }
-
-    function renderAim() {
-      const offset = parseFloat(document.getElementById('offsetSlider').value);
-      const bpDist = parseFloat(document.getElementById('bpDistSlider').value);
-
-      document.getElementById('stanceVal').innerText = stanceBoard.toFixed(1) + ' 板';
-      document.getElementById('offsetVal').innerText = offset.toFixed(1) + ' 板';
-      document.getElementById('bpBoardVal').innerText = bpBoard.toFixed(1) + ' 板';
-      document.getElementById('bpDistVal').innerText = bpDist + ' 呎';
-
-      const laydown = Math.max(1, Math.min(39, stanceBoard - offset));
-      document.getElementById('laydownInfo').innerText = '落球 ' + laydown.toFixed(1) + ' 板';
-
-      const targetArrow = laydown + (15 / bpDist) * (bpBoard - laydown);
-      document.getElementById('targetBoard').innerText = targetArrow.toFixed(1);
-
-      let closestArrow = Math.max(1, Math.min(7, Math.round(targetArrow / 5)));
-      const refBoard = closestArrow * 5;
-      const diff = targetArrow - refBoard;
-
-      let desc = `第 ${closestArrow} 箭頭 (${refBoard}板)`;
-      if (Math.abs(diff) >= 0.2) {
-        const goLeft = (currentHand === 'R') ? (diff > 0) : (diff < 0);
-        desc += ` 往${goLeft ? '左' : '右'} ${Math.abs(diff).toFixed(1)} 板`;
-      } else {
-        desc += ' 正中央';
-      }
-      document.getElementById('targetDesc').innerText = desc;
-
-      drawRealisticLane(stanceBoard, laydown, targetArrow, bpBoard, bpDist);
-    }
-
-    function drawRealisticLane(stance, laydown, arrow, bp, bpDist) {
-      const svg = document.getElementById('laneSvg');
-      const yFoul = ftToY(0), yTop = ftToY(63), yBp = ftToY(bpDist);
-      let html = '';
-
-      html += `<rect x="18" y="${yTop}" width="12" height="${yFoul - yTop + 30}" fill="#111827" />`;
-      html += `<rect x="230" y="${yTop}" width="12" height="${yFoul - yTop + 30}" fill="#111827" />`;
-      html += `<rect x="30" y="${yTop}" width="200" height="${yFoul - yTop}" fill="#2b2116" />`;
-      html += `<rect x="30" y="${yFoul}" width="200" height="35" fill="#231a11" />`;
-      html += `<rect x="30" y="${yBp}" width="200" height="${yFoul - yBp}" fill="rgba(56, 189, 248, 0.08)" />`;
-      html += `<line x1="30" y1="${yBp}" x2="230" y2="${yBp}" stroke="rgba(56, 189, 248, 0.35)" stroke-width="1.5" stroke-dasharray="4,4" />`;
-
-      for (let b = 1; b <= 39; b++) {
-        const x = boardToX(b);
-        if (b % 5 === 0) {
-          const isC = (b === 20);
-          html += `<line x1="${x}" y1="${yTop}" x2="${x}" y2="${yFoul + 30}" stroke="${isC ? '#785a37' : '#4a3723'}" stroke-width="${isC ? 2 : 1.2}" />`;
-          if (currentScale !== 'true') html += `<text x="${x}" y="648" fill="#94a3b8" font-size="11" text-anchor="middle">${b}</text>`;
-        } else if (currentScale === 'fit') {
-          html += `<line x1="${x}" y1="${yTop}" x2="${x}" y2="${yFoul}" stroke="#332619" stroke-width="0.5" />`;
-        }
-      }
-
-      if (currentScale !== 'true') {
-        [0, 15, 30, 40, 60].forEach(ft => {
-          html += `<text x="15" y="${ftToY(ft) + 4}" fill="#64748b" font-size="9" text-anchor="end">${ft}'</text>`;
-        });
-      }
-
-      [5, 8, 11, 14, 20, 26, 29, 32, 35].forEach(b => html += `<circle cx="${boardToX(b)}" cy="${ftToY(7)}" r="1.8" fill="#64748b" />`);
-      [3, 5, 8, 11, 14, 26, 29, 32, 35, 37].forEach(b => html += `<circle cx="${boardToX(b)}" cy="${ftToY(12)}" r="2" fill="#94a3b8" />`);
-
-      for (let b = 5; b <= 35; b += 5) {
-        const ax = boardToX(b);
-        const ay = ftToY(16 - (Math.abs(20 - b) / 15) * 1.2);
-        const fill = Math.abs(b - arrow) <= 2.5 ? '#38bdf8' : '#94a3b8';
-        html += `<polygon points="${ax},${ay - 9} ${ax - 4},${ay + 5} ${ax + 4},${ay + 5}" fill="${fill}" />`;
-      }
-
-      [10, 15, 20, 25, 30].forEach(b => {
-        const mx = boardToX(b);
-        html += `<line x1="${mx}" y1="${ftToY(35)}" x2="${mx}" y2="${ftToY(34)}" stroke="#64748b" stroke-width="2" />`;
-        html += `<line x1="${mx}" y1="${ftToY(43)}" x2="${mx}" y2="${ftToY(40)}" stroke="#94a3b8" stroke-width="2" />`;
-      });
-
-      const pins = [
-        { b: 20, ft: 60 }, { b: 15, ft: 61 }, { b: 25, ft: 61 },
-        { b: 10, ft: 62 }, { b: 20, ft: 62 }, { b: 30, ft: 62 },
-        { b: 5, ft: 63 }, { b: 15, ft: 63 }, { b: 25, ft: 63 }, { b: 35, ft: 63 }
-      ];
-      pins.forEach((p, i) => {
-        html += `<circle cx="${boardToX(p.b)}" cy="${ftToY(p.ft)}" r="4.5" fill="#f8fafc" stroke="${i === 0 ? '#ef4444' : '#64748b'}" stroke-width="1.5" />`;
-      });
-
-      html += `<line x1="30" y1="${yFoul}" x2="230" y2="${yFoul}" stroke="#ef4444" stroke-width="2" />`;
-
-      const xStance = boardToX(stance), xLay = boardToX(laydown), xArr = boardToX(arrow), xBp = boardToX(bp), xPoc = boardToX(17.5);
-      const yArr = ftToY(15), yPoc = ftToY(60);
-
-      html += `<line x1="${xStance}" y1="${yFoul}" x2="${xLay}" y2="${yFoul}" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,3" />`;
-      html += `<circle cx="${xStance}" cy="${yFoul}" r="5" fill="#231a11" stroke="#94a3b8" stroke-width="2" />`;
-      html += `<polyline points="${xLay},${yFoul} ${xArr},${yArr} ${xBp},${yBp}" fill="none" stroke="#f59e0b" stroke-width="3.5" />`;
-      html += `<path d="M ${xBp} ${yBp} Q ${xBp} ${(yBp + yPoc) / 2} ${xPoc} ${yPoc}" fill="none" stroke="#ef4444" stroke-width="3" stroke-dasharray="5,3" />`;
-
-      html += `<circle cx="${xLay}" cy="${yFoul}" r="5.5" fill="#10b981" />`;
-      html += `<circle cx="${xArr}" cy="${yArr}" r="5.5" fill="#38bdf8" />`;
-      html += `<circle cx="${xBp}" cy="${yBp}" r="5.5" fill="#ef4444" />`;
-
-      if (currentScale !== 'true') {
-        const alignL = currentHand === 'R';
-        const tag = (x, y, t, c, l) => `<text x="${l ? x - 9 : x + 9}" y="${y + 4}" fill="${c}" font-size="12" font-weight="bold" text-anchor="${l ? 'end' : 'start'}">${t}</text>`;
-        html += tag(xLay, yFoul - 8, `${laydown.toFixed(1)}板`, '#10b981', !alignL);
-        html += tag(xArr, yArr, `瞄${arrow.toFixed(1)}`, '#38bdf8', alignL);
-        html += tag(xBp, yBp, `折${bp.toFixed(1)}(${bpDist}')`, '#f87171', alignL);
-      }
-      svg.innerHTML = html;
-    }
-
-    /* ================= 分頁 2：解Spare 直線瞄準器邏輯 ================= */
-    // USBC 標準球瓶幾何資料 (從左到右視覺位置，rhBoard 為右手板號 1=右溝, 39=左溝)
+    // USBC 標準球瓶幾何資料 (rhBoard 為右手板號 1=右溝, 39=左溝)
     const PIN_GEOMETRY = {
       1:  { rhBoard: 20.0, ft: 60.0 },
       2:  { rhBoard: 25.6, ft: 60.9 },
@@ -1575,39 +1668,428 @@
       10: { rhBoard: 3.1,  ft: 62.6 }
     };
 
+    function getPinBoardForHand(pinNum) {
+      const rh = PIN_GEOMETRY[pinNum].rhBoard;
+      return currentHand === 'R' ? rh : Math.round((40 - rh) * 10) / 10;
+    }
+
+    // 3D 透視投影座標 (viewBox 320x336)
+    const PERSP_Y_BOTTOM = 276;
+    const PERSP_Y_TOP = 46;
+    const PERSP_HALF_W_BOTTOM = 122;
+    const PERSP_HALF_W_TOP = 50;
+
+    function perspDepth(ft) {
+      if (ft <= 0) return 0;
+      const t = Math.min(1, ft / 63);
+      return 1 - Math.pow(1 - t, 1.48);
+    }
+
+    function perspHalfW(ft) {
+      if (ft < 0) return PERSP_HALF_W_BOTTOM - ft * 2.8;
+      const d = perspDepth(ft);
+      return PERSP_HALF_W_BOTTOM * (1 - d) + PERSP_HALF_W_TOP * d;
+    }
+
+    function perspY(ft) {
+      if (ft < 0) return PERSP_Y_BOTTOM - ft * 13;
+      const d = perspDepth(ft);
+      return PERSP_Y_BOTTOM - d * (PERSP_Y_BOTTOM - PERSP_Y_TOP);
+    }
+
+    function persp(board, ft) {
+      const u = currentHand === 'R' ? (39 - board) / 38 : (board - 1) / 38;
+      const hw = perspHalfW(ft);
+      return {
+        x: 160 + (u - 0.5) * 2 * hw,
+        y: perspY(ft)
+      };
+    }
+
+    function svgXToBoard(svgX, ft) {
+      const hw = perspHalfW(ft);
+      const u = Math.max(0, Math.min(1, 0.5 + (svgX - 160) / (2 * hw)));
+      const raw = currentHand === 'R' ? (39 - u * 38) : (1 + u * 38);
+      return Math.max(1, Math.min(39, Math.round(raw * 2) / 2));
+    }
+
+    function svgYToFt(svgY) {
+      const d = Math.max(0, Math.min(0.995, (PERSP_Y_BOTTOM - svgY) / (PERSP_Y_BOTTOM - PERSP_Y_TOP)));
+      const t = 1 - Math.pow(1 - d, 1 / 1.48);
+      return Math.round(t * 63);
+    }
+
+    function getSvgPoint(svg, clientX, clientY) {
+      const pt = svg.createSVGPoint();
+      pt.x = clientX;
+      pt.y = clientY;
+      const ctm = svg.getScreenCTM();
+      return ctm ? pt.matrixTransform(ctm.inverse()) : { x: 160, y: 168 };
+    }
+
+    function formatArrowDesc(targetArrow) {
+      const closestArrow = Math.max(1, Math.min(7, Math.round(targetArrow / 5)));
+      const refBoard = closestArrow * 5;
+      const diff = targetArrow - refBoard;
+      let desc = `第 ${closestArrow} 箭頭 (${refBoard}板)`;
+      if (Math.abs(diff) >= 0.2) {
+        const goLeft = (currentHand === 'R') ? (diff > 0) : (diff < 0);
+        desc += ` 往${goLeft ? '左' : '右'} ${Math.abs(diff).toFixed(1)} 板`;
+      } else {
+        desc += ' 正中央';
+      }
+      return desc;
+    }
+
+    // 共用 Tesla Autopilot 風格 3D 球道底層繪製
+    function buildTeslaLaneBaseSvg(opts) {
+      const { idPrefix, targetArrow, oilDist, standingList, keyPin, interactivePins } = opts;
+      const pBL = { x: 160 - PERSP_HALF_W_BOTTOM, y: PERSP_Y_BOTTOM };
+      const pBR = { x: 160 + PERSP_HALF_W_BOTTOM, y: PERSP_Y_BOTTOM };
+      const pTL = { x: 160 - PERSP_HALF_W_TOP, y: PERSP_Y_TOP };
+      const pTR = { x: 160 + PERSP_HALF_W_TOP, y: PERSP_Y_TOP };
+      const pAL = { x: 160 - perspHalfW(-3.6), y: perspY(-3.6) };
+      const pAR = { x: 160 + perspHalfW(-3.6), y: perspY(-3.6) };
+
+      let html = `
+        <defs>
+          <linearGradient id="${idPrefix}Deck" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#13254a" stop-opacity="0.92"/>
+            <stop offset="55%" stop-color="#0d1b38" stop-opacity="0.96"/>
+            <stop offset="100%" stop-color="#071022" stop-opacity="0.98"/>
+          </linearGradient>
+          <linearGradient id="${idPrefix}Approach" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#101f40" stop-opacity="0.92"/>
+            <stop offset="100%" stop-color="#081124" stop-opacity="0.98"/>
+          </linearGradient>
+          <linearGradient id="${idPrefix}Beam" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#38d6ff"/>
+            <stop offset="65%" stop-color="#2ee59d"/>
+            <stop offset="100%" stop-color="#e0faff"/>
+          </linearGradient>
+          <filter id="${idPrefix}Glow" x="-40%" y="-40%" width="180%" height="180%">
+            <feGaussianBlur stdDeviation="3.2" result="blur"/>
+            <feMerge>
+              <feMergeNode in="blur"/>
+              <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+          </filter>
+        </defs>
+      `;
+
+      // 左右深色水溝區域
+      html += `<polygon points="${pBL.x - 18},${pBL.y} ${pBL.x},${pBL.y} ${pTL.x},${pTL.y} ${pTL.x - 8},${pTL.y}" fill="rgba(4, 9, 20, 0.85)" />`;
+      html += `<polygon points="${pBR.x},${pBR.y} ${pBR.x + 18},${pBR.y} ${pTR.x + 8},${pTR.y} ${pTR.x},${pTR.y}" fill="rgba(4, 9, 20, 0.85)" />`;
+
+      // 球道本體與助走區
+      html += `<polygon points="${pBL.x},${pBL.y} ${pBR.x},${pBR.y} ${pTR.x},${pTR.y} ${pTL.x},${pTL.y}" fill="url(#${idPrefix}Deck)" />`;
+      html += `<polygon points="${pAL.x},${pAL.y} ${pAR.x},${pAR.y} ${pBR.x},${pBR.y} ${pBL.x},${pBL.y}" fill="url(#${idPrefix}Approach)" />`;
+
+      // 油層區指示 (僅分頁 1 曲球使用)
+      if (oilDist) {
+        const oL = { x: 160 - perspHalfW(oilDist), y: perspY(oilDist) };
+        const oR = { x: 160 + perspHalfW(oilDist), y: perspY(oilDist) };
+        html += `<polygon points="${pBL.x},${pBL.y} ${pBR.x},${pBR.y} ${oR.x},${oR.y} ${oL.x},${oL.y}" fill="rgba(56, 214, 255, 0.065)" />`;
+        html += `<line x1="${oL.x}" y1="${oL.y}" x2="${oR.x}" y2="${oR.y}" stroke="rgba(245, 185, 66, 0.42)" stroke-width="1.2" stroke-dasharray="4,4" />`;
+      }
+
+      // 透視板線 (每 5 板主線 + 細微分隔線)
+      for (let b = 5; b <= 35; b += 5) {
+        const b0 = persp(b, 0);
+        const b1 = persp(b, 63);
+        const isCenter = (b === 20);
+        html += `<line x1="${b0.x.toFixed(1)}" y1="${b0.y.toFixed(1)}" x2="${b1.x.toFixed(1)}" y2="${b1.y.toFixed(1)}" stroke="${isCenter ? 'rgba(148,197,255,0.24)' : 'rgba(148,197,255,0.11)'}" stroke-width="${isCenter ? 1.2 : 0.8}" />`;
+        const lbl = persp(b, -3.1);
+        html += `<text x="${lbl.x.toFixed(1)}" y="${lbl.y.toFixed(1)}" fill="#6d84a8" font-size="9.5" font-weight="700" text-anchor="middle">${b}</text>`;
+      }
+
+      // 左右發光球道護欄線 (Tesla Autopilot 車道線質感)
+      html += `<line x1="${pBL.x}" y1="${pBL.y}" x2="${pTL.x}" y2="${pTL.y}" stroke="rgba(56, 214, 255, 0.45)" stroke-width="1.6" />`;
+      html += `<line x1="${pBR.x}" y1="${pBR.y}" x2="${pTR.x}" y2="${pTR.y}" stroke="rgba(56, 214, 255, 0.45)" stroke-width="1.6" />`;
+
+      // 距離刻度 (15' / 40' / 60')
+      [15, 40, 60].forEach(ft => {
+        const y = perspY(ft);
+        const lx = 160 - perspHalfW(ft) - 10;
+        html += `<text x="${lx.toFixed(1)}" y="${(y + 3).toFixed(1)}" fill="#5d7294" font-size="8.5" font-weight="600" text-anchor="end">${ft}'</text>`;
+      });
+
+      // 15 呎透視箭頭 (7 支)
+      for (let b = 5; b <= 35; b += 5) {
+        const ftAdj = 15.6 - (Math.abs(20 - b) / 15) * 1.1;
+        const ap = persp(b, ftAdj);
+        const isNear = Math.abs(b - targetArrow) <= 2.5;
+        const fill = isNear ? '#38d6ff' : 'rgba(148, 197, 255, 0.42)';
+        html += `<polygon points="${ap.x.toFixed(1)},${(ap.y - 6.5).toFixed(1)} ${(ap.x - 4.2).toFixed(1)},${(ap.y + 4.5).toFixed(1)} ${(ap.x + 4.2).toFixed(1)},${(ap.y + 4.5).toFixed(1)}" fill="${fill}" />`;
+      }
+
+      // 犯規線 (0 呎)
+      html += `<line x1="${pBL.x}" y1="${pBL.y}" x2="${pBR.x}" y2="${pBR.y}" stroke="rgba(251, 113, 133, 0.65)" stroke-width="1.8" />`;
+
+      // 頂端 10 顆立體感球瓶 (由後往前繪製 7,8,9,10 -> 4,5,6 -> 2,3 -> 1)
+      const drawOrder = [7, 8, 9, 10, 4, 5, 6, 2, 3, 1];
+      drawOrder.forEach(pNum => {
+        const pb = getPinBoardForHand(pNum);
+        const pt = persp(pb, PIN_GEOMETRY[pNum].ft);
+        const isKey = (pNum === keyPin);
+        const isStand = standingList.includes(pNum);
+        const clickAttr = interactivePins ? `data-pin="${pNum}" style="cursor:pointer;"` : '';
+
+        if (isKey) {
+          html += `
+            <g ${clickAttr} filter="url(#${idPrefix}Glow)">
+              <ellipse cx="${pt.x.toFixed(1)}" cy="${(pt.y + 1).toFixed(1)}" rx="6.5" ry="2.2" fill="rgba(56,214,255,0.45)" />
+              <path d="M ${(pt.x - 4.6).toFixed(1)},${(pt.y + 1).toFixed(1)} C ${(pt.x - 5.2).toFixed(1)},${(pt.y - 7).toFixed(1)} ${(pt.x - 2.2).toFixed(1)},${(pt.y - 12).toFixed(1)} ${(pt.x - 2.3).toFixed(1)},${(pt.y - 16).toFixed(1)} A 2.3 2.3 0 1 1 ${(pt.x + 2.3).toFixed(1)},${(pt.y - 16).toFixed(1)} C ${(pt.x + 2.2).toFixed(1)},${(pt.y - 12).toFixed(1)} ${(pt.x + 5.2).toFixed(1)},${(pt.y - 7).toFixed(1)} ${(pt.x + 4.6).toFixed(1)},${(pt.y + 1).toFixed(1)} Z" fill="#aef4ff" stroke="#38d6ff" stroke-width="1.2" />
+              <line x1="${(pt.x - 2.6).toFixed(1)}" y1="${(pt.y - 11.5).toFixed(1)}" x2="${(pt.x + 2.6).toFixed(1)}" y2="${(pt.y - 11.5).toFixed(1)}" stroke="#0ea5e9" stroke-width="1.4" />
+              <text x="${pt.x.toFixed(1)}" y="${(pt.y - 2.2).toFixed(1)}" fill="#041226" font-size="6.8" font-weight="900" text-anchor="middle">${pNum}</text>
+            </g>`;
+        } else if (isStand) {
+          html += `
+            <g ${clickAttr}>
+              <path d="M ${(pt.x - 4.2).toFixed(1)},${(pt.y + 1).toFixed(1)} C ${(pt.x - 4.8).toFixed(1)},${(pt.y - 6.5).toFixed(1)} ${(pt.x - 2).toFixed(1)},${(pt.y - 11).toFixed(1)} ${(pt.x - 2.1).toFixed(1)},${(pt.y - 14.8).toFixed(1)} A 2.1 2.1 0 1 1 ${(pt.x + 2.1).toFixed(1)},${(pt.y - 14.8).toFixed(1)} C ${(pt.x + 2).toFixed(1)},${(pt.y - 11).toFixed(1)} ${(pt.x + 4.8).toFixed(1)},${(pt.y - 6.5).toFixed(1)} ${(pt.x + 4.2).toFixed(1)},${(pt.y + 1).toFixed(1)} Z" fill="#e2efff" stroke="#2ee59d" stroke-width="1" />
+              <line x1="${(pt.x - 2.2).toFixed(1)}" y1="${(pt.y - 10.6).toFixed(1)}" x2="${(pt.x + 2.2).toFixed(1)}" y2="${(pt.y - 10.6).toFixed(1)}" stroke="#fb7185" stroke-width="1.2" />
+              <text x="${pt.x.toFixed(1)}" y="${(pt.y - 2).toFixed(1)}" fill="#0b1730" font-size="6.2" font-weight="800" text-anchor="middle">${pNum}</text>
+            </g>`;
+        } else {
+          html += `
+            <g ${clickAttr} opacity="0.34">
+              <path d="M ${(pt.x - 3.6).toFixed(1)},${(pt.y + 1).toFixed(1)} C ${(pt.x - 4).toFixed(1)},${(pt.y - 5.5).toFixed(1)} ${(pt.x - 1.8).toFixed(1)},${(pt.y - 9.5).toFixed(1)} ${(pt.x - 1.8).toFixed(1)},${(pt.y - 12.8).toFixed(1)} A 1.8 1.8 0 1 1 ${(pt.x + 1.8).toFixed(1)},${(pt.y - 12.8).toFixed(1)} C ${(pt.x + 1.8).toFixed(1)},${(pt.y - 9.5).toFixed(1)} ${(pt.x + 4).toFixed(1)},${(pt.y - 5.5).toFixed(1)} ${(pt.x + 3.6).toFixed(1)},${(pt.y + 1).toFixed(1)} Z" fill="#3b4f73" stroke="#64748b" stroke-width="0.7" />
+            </g>`;
+        }
+      });
+
+      return html;
+    }
+
+    function setHand(hand) {
+      currentHand = hand;
+      document.getElementById('btnRight').classList.toggle('active', hand === 'R');
+      document.getElementById('btnLeft').classList.toggle('active', hand === 'L');
+      const isR = (hand === 'R');
+
+      const spHandBtn = document.getElementById('spHandQuickBtn');
+      if (spHandBtn) spHandBtn.innerText = isR ? '右手' : '左手';
+      const footText = isR ? '左腳站位 (板)' : '右腳站位 (板)';
+      const aimFootEl = document.getElementById('aimFootLabel');
+      const spFootEl = document.getElementById('spFootLabel');
+      if (aimFootEl) aimFootEl.innerText = footText;
+      if (spFootEl) spFootEl.innerText = footText;
+
+      ['bpLeftHint'].forEach(id => { const el = document.getElementById(id); if (el) el.innerText = isR ? '左39' : '左1'; });
+      ['bpRightHint'].forEach(id => { const el = document.getElementById(id); if (el) el.innerText = isR ? '右1' : '右39'; });
+      document.getElementById('laneLeftLabel').innerText = isR ? '◀ 左39' : '◀ 左1';
+      document.getElementById('laneRightLabel').innerText = isR ? '右1 ▶' : '右39 ▶';
+      document.getElementById('spLaneLeftLabel').innerText = isR ? '◀ 左39' : '◀ 左1';
+      document.getElementById('spLaneRightLabel').innerText = isR ? '右1 ▶' : '右39 ▶';
+
+      document.getElementById('bpSlider').value = boardToSlider(bpBoard);
+
+      if (spareAutoStance && spareDragMode === 'lock') {
+        applySparePreset(sparePresetKey);
+      } else {
+        renderSpare();
+      }
+      renderAim();
+    }
+
+    /* ================= 分頁 1：曲球轉折點瞄準器 (3D 可拖拉球道) ================= */
+    let stanceBoard = 25.0;
+    let bpBoard = 8.0;
+    let aimDragging = null;
+
+    function updateAimSliders() {
+      bpBoard = sliderToBoard(parseFloat(document.getElementById('bpSlider').value));
+      renderAim();
+    }
+
+    function renderAim() {
+      const offset = parseFloat(document.getElementById('offsetSlider').value);
+      const bpDist = parseFloat(document.getElementById('bpDistSlider').value);
+      const curveLvl = parseInt(document.getElementById('curveSlider').value, 10);
+
+      document.getElementById('stanceGauge').innerText = stanceBoard.toFixed(1);
+      document.getElementById('offsetVal').innerText = offset.toFixed(1) + ' 板';
+      document.getElementById('bpBoardVal').innerText = bpBoard.toFixed(1) + ' 板';
+      document.getElementById('bpDistVal').innerText = bpDist + ' 呎';
+      const curveLabel = curveLvl <= 3 ? `弧線 ${curveLvl}` : (curveLvl <= 7 ? `標準 ${curveLvl}` : `急轉 ${curveLvl}`);
+      document.getElementById('curveVal').innerText = curveLabel;
+
+      const laydown = Math.max(1, Math.min(39, stanceBoard - offset));
+      document.getElementById('laydownInfo').innerText = '落球 ' + laydown.toFixed(1) + ' 板';
+
+      const targetArrow = laydown + (15 / bpDist) * (bpBoard - laydown);
+      document.getElementById('targetBoard').innerText = targetArrow.toFixed(1);
+      document.getElementById('targetDesc').innerText = formatArrowDesc(targetArrow);
+      document.getElementById('aimBpSummary').innerText = `轉折 ${bpBoard.toFixed(1)}板 · ${bpDist}呎`;
+
+      drawAimPerspectiveLane(stanceBoard, laydown, targetArrow, bpBoard, bpDist, curveLvl);
+    }
+
+    function drawAimPerspectiveLane(stance, laydown, arrow, bp, bpDist, curveLvl) {
+      const svg = document.getElementById('laneSvg');
+      const allPins = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      let html = buildTeslaLaneBaseSvg({
+        idPrefix: 'aim',
+        targetArrow: arrow,
+        oilDist: bpDist,
+        standingList: allPins,
+        keyPin: 1,
+        interactivePins: false
+      });
+
+      const pStance = persp(stance, 0);
+      const pFootHandle = persp(stance, -1.7);
+      const pLay = persp(laydown, 0);
+      const pArr = persp(arrow, 15);
+      const pBp = persp(bp, bpDist);
+      const pPoc = persp(17.5, 60);
+
+      // 滑步腳至落球偏移虛線
+      html += `<line x1="${pStance.x.toFixed(1)}" y1="${pStance.y.toFixed(1)}" x2="${pLay.x.toFixed(1)}" y2="${pLay.y.toFixed(1)}" stroke="rgba(148,197,255,0.6)" stroke-width="1.6" stroke-dasharray="3,3" />`;
+
+      // 直線滑行段 (0呎落球 -> 15呎箭頭 -> 轉折點)
+      html += `<polyline points="${pLay.x.toFixed(1)},${pLay.y.toFixed(1)} ${pArr.x.toFixed(1)},${pArr.y.toFixed(1)} ${pBp.x.toFixed(1)},${pBp.y.toFixed(1)}" fill="none" stroke="url(#aimBeam)" stroke-width="3.2" stroke-linecap="round" filter="url(#aimGlow)" />`;
+
+      // 尾段曲球進袋弧線 (依 curveLvl 1~10 控制轉折銳利度)
+      const ratio = 0.28 + (curveLvl - 1) * 0.068; // 越高越晚急轉
+      const ctrlFt = bpDist + (60 - bpDist) * ratio;
+      const ctrlBoard = bp + (curveLvl >= 7 ? -(curveLvl - 6) * 0.35 : (4 - curveLvl) * 0.25);
+      const pCtrl = persp(Math.max(1, Math.min(39, ctrlBoard)), ctrlFt);
+      html += `<path d="M ${pBp.x.toFixed(1)} ${pBp.y.toFixed(1)} Q ${pCtrl.x.toFixed(1)} ${pCtrl.y.toFixed(1)} ${pPoc.x.toFixed(1)} ${pPoc.y.toFixed(1)}" fill="none" stroke="#f5b942" stroke-width="3" stroke-linecap="round" filter="url(#aimGlow)" />`;
+
+      // 15 呎目標箭頭準星
+      html += `
+        <g pointer-events="none">
+          <circle cx="${pArr.x.toFixed(1)}" cy="${pArr.y.toFixed(1)}" r="10" fill="rgba(56,214,255,0.14)" stroke="#38d6ff" stroke-width="1.5" />
+          <circle cx="${pArr.x.toFixed(1)}" cy="${pArr.y.toFixed(1)}" r="3.2" fill="#ffffff" />
+          <text x="${(pArr.x + (pArr.x > 160 ? -14 : 14)).toFixed(1)}" y="${(pArr.y + 3).toFixed(1)}" fill="#38d6ff" font-size="10" font-weight="800" text-anchor="${pArr.x > 160 ? 'end' : 'start'}">瞄 ${arrow.toFixed(1)}</text>
+        </g>`;
+
+      // 落球點綠點
+      html += `<circle cx="${pLay.x.toFixed(1)}" cy="${pLay.y.toFixed(1)}" r="4.2" fill="#2ee59d" stroke="#061224" stroke-width="1.2" />`;
+
+      // 可拖拉：橘色轉折點節點
+      html += `
+        <g data-drag="aim-bp" style="cursor:grab;">
+          <circle cx="${pBp.x.toFixed(1)}" cy="${pBp.y.toFixed(1)}" r="16" fill="transparent" />
+          <circle cx="${pBp.x.toFixed(1)}" cy="${pBp.y.toFixed(1)}" r="9" fill="rgba(245,185,66,0.22)" stroke="#f5b942" stroke-width="1.8" filter="url(#aimGlow)" />
+          <circle cx="${pBp.x.toFixed(1)}" cy="${pBp.y.toFixed(1)}" r="3.5" fill="#fffbeb" />
+          <text x="${(pBp.x + (pBp.x > 160 ? -13 : 13)).toFixed(1)}" y="${(pBp.y + 3).toFixed(1)}" fill="#fde68a" font-size="9.5" font-weight="800" text-anchor="${pBp.x > 160 ? 'end' : 'start'}">折 ${bp.toFixed(1)}</text>
+        </g>`;
+
+      // 可拖拉：底部滑步腳節點
+      const footTag = currentHand === 'R' ? '左腳' : '右腳';
+      html += `
+        <g data-drag="aim-foot" style="cursor:grab;">
+          <circle cx="${pFootHandle.x.toFixed(1)}" cy="${pFootHandle.y.toFixed(1)}" r="22" fill="transparent" />
+          <line x1="${pFootHandle.x.toFixed(1)}" y1="${(pFootHandle.y - 8).toFixed(1)}" x2="${pStance.x.toFixed(1)}" y2="${pStance.y.toFixed(1)}" stroke="#38d6ff" stroke-width="1.8" />
+          <rect x="${(pFootHandle.x - 28).toFixed(1)}" y="${(pFootHandle.y - 10).toFixed(1)}" width="56" height="20" rx="10" fill="rgba(12, 26, 56, 0.95)" stroke="#38d6ff" stroke-width="1.5" filter="url(#aimGlow)" />
+          <text x="${pFootHandle.x.toFixed(1)}" y="${(pFootHandle.y + 3.5).toFixed(1)}" fill="#ffffff" font-size="9.5" font-weight="800" text-anchor="middle">${footTag} ${stance.toFixed(1)}</text>
+        </g>`;
+
+      svg.innerHTML = html;
+    }
+
+    // 綁定分頁 1 球道拖拉事件 (左腳站位 + 轉折點)
+    (function initAimDrag() {
+      const svg = document.getElementById('laneSvg');
+      svg.addEventListener('pointerdown', (e) => {
+        const handle = e.target.closest('[data-drag]');
+        if (handle) {
+          aimDragging = handle.getAttribute('data-drag');
+        } else {
+          const pt = getSvgPoint(svg, e.clientX, e.clientY);
+          aimDragging = (pt.y > 235) ? 'aim-foot' : 'aim-bp';
+        }
+        svg.classList.add('dragging');
+        svg.setPointerCapture(e.pointerId);
+        handleAimPointer(e);
+      });
+
+      svg.addEventListener('pointermove', (e) => {
+        if (!aimDragging) return;
+        handleAimPointer(e);
+      });
+
+      const endDrag = () => {
+        aimDragging = null;
+        svg.classList.remove('dragging');
+      };
+      svg.addEventListener('pointerup', endDrag);
+      svg.addEventListener('pointercancel', endDrag);
+
+      function handleAimPointer(e) {
+        const pt = getSvgPoint(svg, e.clientX, e.clientY);
+        if (aimDragging === 'aim-foot') {
+          stanceBoard = svgXToBoard(pt.x, 0);
+        } else if (aimDragging === 'aim-bp') {
+          const newDist = Math.max(35, Math.min(46, svgYToFt(pt.y)));
+          document.getElementById('bpDistSlider').value = newDist;
+          bpBoard = svgXToBoard(pt.x, newDist);
+          document.getElementById('bpSlider').value = boardToSlider(bpBoard);
+        }
+        renderAim();
+      }
+    })();
+
+    /* ================= 分頁 2：解Spare 3D透視互動瞄準器 ================= */
     let spareAutoStance = true;
+    let spareDragMode = 'lock'; // 'lock' = 鎖定球瓶算箭頭, 'free' = 拖拉腳位與箭頭自動算命中球瓶
     let sparePresetKey = '10';
     let standingPins = [10];
     let keyPinNum = 10;
     let spStanceBoard = 35.0;
     let spTargetPinBoard = 3.1;
     let spTargetPinFt = 62.6;
+    let spArrowBoard = 23.2;
+    let spareDragging = null;
 
-    function getPinBoardForHand(pinNum) {
-      const rh = PIN_GEOMETRY[pinNum].rhBoard;
-      return currentHand === 'R' ? rh : Math.round((40 - rh) * 10) / 10;
+    function togglePinRack() {
+      const drawer = document.getElementById('pinRackDrawer');
+      const btn = document.getElementById('spRackToggleBtn');
+      const isOpen = drawer.classList.toggle('open');
+      btn.innerText = isOpen ? '十瓶架 ▴' : '十瓶架 ▾';
     }
 
     function toggleSpareAutoStance() {
       spareAutoStance = !spareAutoStance;
       const btn = document.getElementById('spAutoStanceBtn');
-      btn.innerText = `自動跨道站位: ${spareAutoStance ? '開' : '關'}`;
+      btn.innerText = `自動站位: ${spareAutoStance ? '開' : '關'}`;
       btn.className = 'pill-btn ' + (spareAutoStance ? 'active-rose' : '');
-      if (spareAutoStance) applySparePreset(sparePresetKey);
+      if (spareAutoStance && spareDragMode === 'lock') applySparePreset(sparePresetKey);
     }
 
-    // 計算標準跨道站位 (右角打左邊、左角打右邊)
+    function toggleSpareDragMode() {
+      spareDragMode = (spareDragMode === 'lock') ? 'free' : 'lock';
+      updateSpareDragModeBadge();
+      renderSpare();
+    }
+
+    function updateSpareDragModeBadge() {
+      const btn = document.getElementById('spDragModeBtn');
+      if (!btn) return;
+      if (spareDragMode === 'free') {
+        btn.innerText = '自由拖拉';
+        btn.className = 'pill-btn active';
+      } else {
+        btn.innerText = '鎖定球瓶';
+        btn.className = 'pill-btn';
+      }
+    }
+
     function getRecommendedStance(targetBoard) {
-      if (targetBoard <= 6) return 35.0;       // 最外側角落瓶 (如右手10號瓶) -> 站35板大角度切入
-      if (targetBoard <= 11) return 31.0;      // 外側瓶 (如右手6號瓶) -> 站31板
-      if (targetBoard <= 16) return 27.0;      // 中右瓶 (如右手3號瓶) -> 站27板
-      if (targetBoard <= 24) return 23.0;      // 中央瓶 (如1、5號瓶) -> 站23板
-      if (targetBoard <= 29) return 19.0;      // 中左瓶 (如右手2號瓶) -> 站19板
-      if (targetBoard <= 34) return 16.0;      // 左側瓶 (如右手4號瓶) -> 站16板
-      return 14.0;                             // 最左側角落瓶 (如右手7號瓶) -> 站14板
+      if (targetBoard <= 6) return 35.0;
+      if (targetBoard <= 11) return 31.0;
+      if (targetBoard <= 16) return 27.0;
+      if (targetBoard <= 24) return 23.0;
+      if (targetBoard <= 29) return 19.0;
+      if (targetBoard <= 34) return 16.0;
+      return 14.0;
     }
 
     function selectSparePin(pinNum) {
+      spareDragMode = 'lock';
+      updateSpareDragModeBadge();
       sparePresetKey = String(pinNum);
       standingPins = [pinNum];
       keyPinNum = pinNum;
@@ -1618,10 +2100,6 @@
         spStanceBoard = getRecommendedStance(spTargetPinBoard);
       }
 
-      document.getElementById('spStanceSlider').value = boardToSlider(spStanceBoard);
-      document.getElementById('spPinSlider').value = boardToSlider(spTargetPinBoard);
-      document.getElementById('spLeaveLabel').innerText = `${pinNum}號瓶 (${spTargetPinBoard.toFixed(1)}板)`;
-
       document.querySelectorAll('#spPresetsWrap .chip').forEach(c => {
         c.classList.toggle('active-rose', c.innerText === `${pinNum}號瓶`);
       });
@@ -1630,6 +2108,8 @@
     }
 
     function applySparePreset(key) {
+      spareDragMode = 'lock';
+      updateSpareDragModeBadge();
       sparePresetKey = key;
       document.querySelectorAll('#spPresetsWrap .chip').forEach(c => {
         const label = c.innerText;
@@ -1649,202 +2129,251 @@
       if (key === '6-10') {
         standingPins = [6, 10];
         keyPinNum = 6;
-        // 擊打 6 與 10 號瓶中間 (約 6 號瓶外側一點)
         spTargetPinBoard = (getPinBoardForHand(6) + getPinBoardForHand(10)) / 2;
         spTargetPinFt = 62.0;
-        document.getElementById('spLeaveLabel').innerText = `6-10 兩瓶中間 (${spTargetPinBoard.toFixed(1)}板)`;
       } else if (key === '4-7') {
         standingPins = [4, 7];
         keyPinNum = 4;
         spTargetPinBoard = (getPinBoardForHand(4) + getPinBoardForHand(7)) / 2;
         spTargetPinFt = 62.0;
-        document.getElementById('spLeaveLabel').innerText = `4-7 兩瓶中間 (${spTargetPinBoard.toFixed(1)}板)`;
       } else if (key === '3-6-10') {
         standingPins = [3, 6, 10];
         keyPinNum = 3;
-        // 打 3 號瓶外側一點帶倒 6 與 10
         const b3 = getPinBoardForHand(3);
         const b6 = getPinBoardForHand(6);
-        spTargetPinBoard = Math.round(((b3 * 0.65 + b6 * 0.35)) * 10) / 10;
+        spTargetPinBoard = Math.round((b3 * 0.65 + b6 * 0.35) * 10) / 10;
         spTargetPinFt = 61.0;
-        document.getElementById('spLeaveLabel').innerText = `3-6-10 擊3號外側 (${spTargetPinBoard.toFixed(1)}板)`;
       } else if (key === '2-4-5') {
         standingPins = [2, 4, 5];
         keyPinNum = 2;
         const b2 = getPinBoardForHand(2);
         const b5 = getPinBoardForHand(5);
-        spTargetPinBoard = Math.round(((b2 * 0.7 + b5 * 0.3)) * 10) / 10;
+        spTargetPinBoard = Math.round((b2 * 0.7 + b5 * 0.3) * 10) / 10;
         spTargetPinFt = 61.0;
-        document.getElementById('spLeaveLabel').innerText = `2-4-5 擊2號袋口 (${spTargetPinBoard.toFixed(1)}板)`;
       } else if (key === 'washout') {
         standingPins = [1, 2, 4, 10];
         keyPinNum = 1;
-        // 1-2-4-10 必須薄切 1 號瓶右側把 1 號掃向 10 號
         const b1 = getPinBoardForHand(1);
         const b3 = getPinBoardForHand(3);
-        spTargetPinBoard = Math.round(((b1 * 0.65 + b3 * 0.35)) * 10) / 10;
+        spTargetPinBoard = Math.round((b1 * 0.65 + b3 * 0.35) * 10) / 10;
         spTargetPinFt = 60.0;
-        document.getElementById('spLeaveLabel').innerText = `1-2-4-10 薄切1號右側 (${spTargetPinBoard.toFixed(1)}板)`;
       }
 
       if (spareAutoStance) {
         spStanceBoard = getRecommendedStance(spTargetPinBoard);
       }
 
-      document.getElementById('spStanceSlider').value = boardToSlider(spStanceBoard);
-      document.getElementById('spPinSlider').value = boardToSlider(spTargetPinBoard);
       renderSpare();
     }
 
-    function onSpareStanceManual() {
-      spStanceBoard = sliderToBoard(parseFloat(document.getElementById('spStanceSlider').value));
-      renderSpare();
-    }
+    // 自由拖拉模式：由 (左腳站位 + 15呎箭頭) 自動推算 60~62.6 呎會擊中的球瓶
+    function computeAutoHitFromLine(laydown, arrow, hookComp) {
+      const boardAt = (ft) => {
+        const straight = laydown + (ft / 15) * (arrow - laydown);
+        const hook = (ft > 42 && hookComp > 0) ? hookComp * Math.min(1, (ft - 42) / 18) : 0;
+        return straight + hook;
+      };
 
-    function onSparePinManual() {
-      spTargetPinBoard = sliderToBoard(parseFloat(document.getElementById('spPinSlider').value));
-      document.getElementById('spLeaveLabel').innerText = `自訂目標點 (${spTargetPinBoard.toFixed(1)}板)`;
-      renderSpare();
+      const b45 = boardAt(45);
+      const b60 = boardAt(60);
+      if (b45 < 0.5 || b45 > 39.5 || b60 < 0.5 || b60 > 39.5) {
+        return { gutter: true, hitPins: [], primaryPin: null, endBoard: Math.max(0.5, Math.min(39.5, b60)), endFt: 60 };
+      }
+
+      const candidates = [];
+      for (let p = 1; p <= 10; p++) {
+        const pb = getPinBoardForHand(p);
+        const pft = PIN_GEOMETRY[p].ft;
+        const ballB = boardAt(pft);
+        const dist = Math.abs(ballB - pb);
+        if (dist <= 5.4) {
+          candidates.push({ pin: p, dist, ft: pft, ballB });
+        }
+      }
+
+      candidates.sort((a, b) => (a.dist - b.dist) || (a.ft - b.ft));
+      if (candidates.length === 0) {
+        return { gutter: false, hitPins: [], primaryPin: null, endBoard: b60, endFt: 62.6 };
+      }
+
+      const primary = candidates[0];
+      const hitPins = candidates.slice(0, 3).map(c => c.pin);
+      return { gutter: false, hitPins, primaryPin: primary.pin, endBoard: primary.ballB, endFt: primary.ft };
     }
 
     function renderSpare() {
-      // 更新頂部互動球瓶架亮燈狀態
+      const offset = parseFloat(document.getElementById('spOffsetSlider').value);
+      const hookComp = parseFloat(document.getElementById('spHookSlider').value);
+
+      document.getElementById('spOffsetVal').innerText = offset.toFixed(1) + ' 板';
+      document.getElementById('spHookVal').innerText = hookComp.toFixed(1) + ' 板';
+
+      const laydown = Math.max(1, Math.min(39, spStanceBoard - offset));
+      document.getElementById('spStanceGauge').innerText = spStanceBoard.toFixed(1);
+      document.getElementById('spLaydownInfo').innerText = `落球 ${laydown.toFixed(1)} 板`;
+
+      const hitPill = document.getElementById('spHitPill');
+      const leaveLbl = document.getElementById('spLeaveLabel');
+      let effectiveFarTarget, realPinBoard, pinFt, isGutter = false;
+
+      if (spareDragMode === 'lock') {
+        effectiveFarTarget = Math.max(1, spTargetPinBoard - hookComp);
+        spArrowBoard = laydown + (15 / spTargetPinFt) * (effectiveFarTarget - laydown);
+        realPinBoard = spTargetPinBoard;
+        pinFt = spTargetPinFt;
+        hitPill.classList.remove('warn');
+        const pinListTxt = standingPins.length > 1 ? standingPins.join('-') : `${keyPinNum} 號瓶`;
+        leaveLbl.innerText = `預計命中：${pinListTxt}`;
+      } else {
+        const res = computeAutoHitFromLine(laydown, spArrowBoard, hookComp);
+        isGutter = res.gutter;
+        standingPins = res.hitPins;
+        keyPinNum = res.primaryPin;
+        realPinBoard = res.endBoard;
+        pinFt = res.endFt;
+        effectiveFarTarget = laydown + (pinFt / 15) * (spArrowBoard - laydown);
+        spTargetPinBoard = Math.max(1, Math.min(39, realPinBoard));
+
+        if (res.gutter) {
+          hitPill.classList.add('warn');
+          leaveLbl.innerText = '偏離球道（落水溝）';
+        } else if (res.primaryPin !== null) {
+          hitPill.classList.remove('warn');
+          leaveLbl.innerText = res.hitPins.length > 1
+            ? `命中：${res.hitPins.join(' · ')} 號瓶`
+            : `命中：${res.primaryPin} 號瓶`;
+        } else {
+          hitPill.classList.add('warn');
+          leaveLbl.innerText = `空心穿過 (${realPinBoard.toFixed(1)}板)`;
+        }
+      }
+
+      // 同步十瓶架亮燈狀態
       for (let p = 1; p <= 10; p++) {
         const el = document.getElementById('pin' + p);
+        if (!el) continue;
         el.className = 'pin-btn';
         if (p === keyPinNum) el.classList.add('key-pin');
         else if (standingPins.includes(p)) el.classList.add('standing');
       }
 
-      const offset = parseFloat(document.getElementById('spOffsetSlider').value);
-      const hookComp = parseFloat(document.getElementById('spHookSlider').value);
+      document.getElementById('spTargetBoard').innerText = spArrowBoard.toFixed(1);
+      document.getElementById('spTargetDesc').innerText = formatArrowDesc(spArrowBoard);
 
-      document.getElementById('spStanceVal').innerText = spStanceBoard.toFixed(1) + ' 板';
-      document.getElementById('spTargetPinVal').innerText = spTargetPinBoard.toFixed(1) + ' 板';
-      document.getElementById('spOffsetVal').innerText = offset.toFixed(1) + ' 板';
-      document.getElementById('spHookVal').innerText = hookComp.toFixed(1) + ' 板';
-
-      const laydown = Math.max(1, Math.min(39, spStanceBoard - offset));
-      document.getElementById('spLaydownInfo').innerText = `落球 ${laydown.toFixed(1)} 板`;
-
-      // 若尾段會微勾 (hookComp > 0)，瞄準線在遠端需往外側(板數較小處)補償
-      const effectiveFarTarget = Math.max(1, spTargetPinBoard - hookComp);
-
-      // 直線幾何內插：從 0呎(落球) 連到 spTargetPinFt(60~62.6呎) 求出 15呎 箭頭板位
-      const targetArrow = laydown + (15 / spTargetPinFt) * (effectiveFarTarget - laydown);
-      document.getElementById('spTargetBoard').innerText = targetArrow.toFixed(1);
-
-      let closestArrow = Math.max(1, Math.min(7, Math.round(targetArrow / 5)));
-      const refBoard = closestArrow * 5;
-      const diff = targetArrow - refBoard;
-
-      let desc = `第 ${closestArrow} 箭頭 (${refBoard}板)`;
-      if (Math.abs(diff) >= 0.2) {
-        const goLeft = (currentHand === 'R') ? (diff > 0) : (diff < 0);
-        desc += ` 往${goLeft ? '左' : '右'} ${Math.abs(diff).toFixed(1)} 板`;
-      } else {
-        desc += ' 正中央';
-      }
-      document.getElementById('spTargetDesc').innerText = desc;
-
-      drawSpareLane(spStanceBoard, laydown, targetArrow, effectiveFarTarget, spTargetPinBoard, spTargetPinFt, hookComp);
+      drawSparePerspectiveLane(spStanceBoard, laydown, spArrowBoard, effectiveFarTarget, realPinBoard, pinFt, hookComp, isGutter);
     }
 
-    function drawSpareLane(stance, laydown, arrow, farAimBoard, realPinBoard, pinFt, hookComp) {
+    function drawSparePerspectiveLane(stance, laydown, arrow, farAimBoard, realPinBoard, pinFt, hookComp, isGutter) {
       const svg = document.getElementById('spareSvg');
-      const yFoul = ftToY(0), yTop = ftToY(63.5);
-      let html = '';
-
-      // 球道底圖與水溝
-      html += `<rect x="18" y="${yTop}" width="12" height="${yFoul - yTop + 30}" fill="#111827" />`;
-      html += `<rect x="230" y="${yTop}" width="12" height="${yFoul - yTop + 30}" fill="#111827" />`;
-      html += `<rect x="30" y="${yTop}" width="200" height="${yFoul - yTop}" fill="#2b2116" />`;
-      html += `<rect x="30" y="${yFoul}" width="200" height="35" fill="#231a11" />`;
-
-      // 板線與板號
-      for (let b = 1; b <= 39; b++) {
-        const x = boardToX(b);
-        if (b % 5 === 0) {
-          const isC = (b === 20);
-          html += `<line x1="${x}" y1="${yTop}" x2="${x}" y2="${yFoul + 30}" stroke="${isC ? '#785a37' : '#4a3723'}" stroke-width="${isC ? 2 : 1.2}" />`;
-          html += `<text x="${x}" y="648" fill="#94a3b8" font-size="11" text-anchor="middle">${b}</text>`;
-        } else {
-          html += `<line x1="${x}" y1="${yTop}" x2="${x}" y2="${yFoul}" stroke="#332619" stroke-width="0.5" />`;
-        }
-      }
-
-      // 尺標
-      [0, 15, 30, 45, 60].forEach(ft => {
-        html += `<text x="15" y="${ftToY(ft) + 4}" fill="#64748b" font-size="9" text-anchor="end">${ft}'</text>`;
+      let html = buildTeslaLaneBaseSvg({
+        idPrefix: 'sp',
+        targetArrow: arrow,
+        oilDist: 0,
+        standingList: standingPins,
+        keyPin: keyPinNum,
+        interactivePins: true
       });
 
-      // 7呎與12呎定位點
-      [5, 8, 11, 14, 20, 26, 29, 32, 35].forEach(b => html += `<circle cx="${boardToX(b)}" cy="${ftToY(7)}" r="1.8" fill="#64748b" />`);
-      [3, 5, 8, 11, 14, 26, 29, 32, 35, 37].forEach(b => html += `<circle cx="${boardToX(b)}" cy="${ftToY(12)}" r="2" fill="#94a3b8" />`);
+      const pStance = persp(stance, 0);
+      const pFootHandle = persp(stance, -1.7);
+      const pLay = persp(laydown, 0);
+      const pArr = persp(Math.max(1, Math.min(39, arrow)), 15);
+      const pEnd = persp(Math.max(0.5, Math.min(39.5, realPinBoard)), pinFt);
 
-      // 15呎 V字箭頭
-      for (let b = 5; b <= 35; b += 5) {
-        const ax = boardToX(b);
-        const ay = ftToY(16 - (Math.abs(20 - b) / 15) * 1.2);
-        const fill = Math.abs(b - arrow) <= 2.5 ? '#fb7185' : '#94a3b8';
-        html += `<polygon points="${ax},${ay - 9} ${ax - 4},${ay + 5} ${ax + 4},${ay + 5}" fill="${fill}" />`;
-      }
+      // 滑步腳至落球偏移虛線
+      html += `<line x1="${pStance.x.toFixed(1)}" y1="${pStance.y.toFixed(1)}" x2="${pLay.x.toFixed(1)}" y2="${pLay.y.toFixed(1)}" stroke="rgba(148,197,255,0.6)" stroke-width="1.6" stroke-dasharray="3,3" />`;
 
-      // 繪製頂端 10 顆球瓶 (已倒的暗色半透明，站立的高亮白球，關鍵目標紅球)
-      for (let p = 1; p <= 10; p++) {
-        const pb = getPinBoardForHand(p);
-        const px = boardToX(pb);
-        const py = ftToY(PIN_GEOMETRY[p].ft);
-        const isKey = (p === keyPinNum);
-        const isStand = standingPins.includes(p);
-
-        if (isKey) {
-          html += `<circle cx="${px}" cy="${py}" r="6.5" fill="#fb7185" stroke="#ffffff" stroke-width="2" />`;
-        } else if (isStand) {
-          html += `<circle cx="${px}" cy="${py}" r="5.5" fill="#f8fafc" stroke="#fb7185" stroke-width="1.8" />`;
-        } else {
-          html += `<circle cx="${px}" cy="${py}" r="4" fill="#334155" opacity="0.45" />`;
-        }
-      }
-
-      // 犯規線
-      html += `<line x1="30" y1="${yFoul}" x2="230" y2="${yFoul}" stroke="#ef4444" stroke-width="2" />`;
-
-      const xStance = boardToX(stance);
-      const xLay = boardToX(laydown);
-      const xArr = boardToX(arrow);
-      const xFarAim = boardToX(farAimBoard);
-      const xRealPin = boardToX(realPinBoard);
-      const yArr = ftToY(15);
-      const yPin = ftToY(pinFt);
-
-      // 滑步腳與落球連線
-      html += `<line x1="${xStance}" y1="${yFoul}" x2="${xLay}" y2="${yFoul}" stroke="#94a3b8" stroke-width="2" stroke-dasharray="3,3" />`;
-      html += `<circle cx="${xStance}" cy="${yFoul}" r="5" fill="#231a11" stroke="#94a3b8" stroke-width="2" />`;
-
-      if (hookComp > 0.1) {
-        // 若有尾段微弧補償：前 42 呎走直線瞄準，最後 18 呎微勾進目標瓶
-        const yBreak = ftToY(42);
-        const xBreak = xLay + (42 / pinFt) * (xFarAim - xLay);
-        html += `<polyline points="${xLay},${yFoul} ${xArr},${yArr} ${xBreak},${yBreak}" fill="none" stroke="#fb7185" stroke-width="3.5" />`;
-        html += `<path d="M ${xBreak} ${yBreak} Q ${xBreak} ${(yBreak + yPin) / 2} ${xRealPin} ${yPin}" fill="none" stroke="#fbbf24" stroke-width="3" stroke-dasharray="4,3" />`;
+      // 球路軌跡 (直球發光雷射線 或 尾段微弧)
+      const strokeColor = isGutter ? '#fb7185' : 'url(#spBeam)';
+      if (hookComp > 0.1 && !isGutter) {
+        const bBreak = laydown + (42 / 15) * (arrow - laydown);
+        const pBreak = persp(Math.max(1, Math.min(39, bBreak)), 42);
+        const pCtrl = persp(Math.max(1, Math.min(39, bBreak)), (42 + pinFt) / 2);
+        html += `<polyline points="${pLay.x.toFixed(1)},${pLay.y.toFixed(1)} ${pArr.x.toFixed(1)},${pArr.y.toFixed(1)} ${pBreak.x.toFixed(1)},${pBreak.y.toFixed(1)}" fill="none" stroke="${strokeColor}" stroke-width="3.2" stroke-linecap="round" filter="url(#spGlow)" />`;
+        html += `<path d="M ${pBreak.x.toFixed(1)} ${pBreak.y.toFixed(1)} Q ${pCtrl.x.toFixed(1)} ${pCtrl.y.toFixed(1)} ${pEnd.x.toFixed(1)} ${pEnd.y.toFixed(1)}" fill="none" stroke="#f5b942" stroke-width="2.8" stroke-dasharray="4,3" filter="url(#spGlow)" />`;
       } else {
-        // 純直線貫穿軌跡 (0呎 -> 15呎箭頭 -> 60呎目標瓶)
-        html += `<polyline points="${xLay},${yFoul} ${xArr},${yArr} ${xRealPin},${yPin}" fill="none" stroke="#fb7185" stroke-width="3.5" />`;
+        html += `<polyline points="${pLay.x.toFixed(1)},${pLay.y.toFixed(1)} ${pArr.x.toFixed(1)},${pArr.y.toFixed(1)} ${pEnd.x.toFixed(1)},${pEnd.y.toFixed(1)}" fill="none" stroke="${strokeColor}" stroke-width="3.2" stroke-linecap="round" filter="url(#spGlow)" />`;
       }
 
-      // 關鍵節點圓點與標籤
-      html += `<circle cx="${xLay}" cy="${yFoul}" r="5.5" fill="#10b981" />`;
-      html += `<circle cx="${xArr}" cy="${yArr}" r="5.5" fill="#38bdf8" />`;
+      // 落球點綠點
+      html += `<circle cx="${pLay.x.toFixed(1)}" cy="${pLay.y.toFixed(1)}" r="4.2" fill="#2ee59d" stroke="#061224" stroke-width="1.2" />`;
 
-      const alignL = currentHand === 'R';
-      const tag = (x, y, t, c, l) => `<text x="${l ? x - 9 : x + 9}" y="${y + 4}" fill="${c}" font-size="12" font-weight="bold" text-anchor="${l ? 'end' : 'start'}">${t}</text>`;
-      html += tag(xLay, yFoul - 8, `${laydown.toFixed(1)}板`, '#10b981', !alignL);
-      html += tag(xArr, yArr, `瞄${arrow.toFixed(1)}`, '#38bdf8', alignL);
-      html += tag(xRealPin, yPin + 16, `瓶${realPinBoard.toFixed(1)}`, '#fecdd3', realPinBoard < 20 ? false : true);
+      // 可拖拉：15 呎瞄準箭頭準星
+      html += `
+        <g data-drag="spare-arrow" style="cursor:grab;">
+          <circle cx="${pArr.x.toFixed(1)}" cy="${pArr.y.toFixed(1)}" r="20" fill="transparent" />
+          <circle cx="${pArr.x.toFixed(1)}" cy="${pArr.y.toFixed(1)}" r="11" fill="rgba(46,229,157,0.16)" stroke="#2ee59d" stroke-width="1.8" filter="url(#spGlow)" />
+          <line x1="${(pArr.x - 15).toFixed(1)}" y1="${pArr.y.toFixed(1)}" x2="${(pArr.x - 6).toFixed(1)}" y2="${pArr.y.toFixed(1)}" stroke="#2ee59d" stroke-width="1.4" />
+          <line x1="${(pArr.x + 6).toFixed(1)}" y1="${pArr.y.toFixed(1)}" x2="${(pArr.x + 15).toFixed(1)}" y2="${pArr.y.toFixed(1)}" stroke="#2ee59d" stroke-width="1.4" />
+          <circle cx="${pArr.x.toFixed(1)}" cy="${pArr.y.toFixed(1)}" r="3.4" fill="#ffffff" />
+          <text x="${(pArr.x + (pArr.x > 160 ? -17 : 17)).toFixed(1)}" y="${(pArr.y + 3.5).toFixed(1)}" fill="#2ee59d" font-size="10" font-weight="800" text-anchor="${pArr.x > 160 ? 'end' : 'start'}">瞄 ${arrow.toFixed(1)}</text>
+        </g>`;
+
+      // 可拖拉：底部滑步腳節點
+      const footTag = currentHand === 'R' ? '左腳' : '右腳';
+      html += `
+        <g data-drag="spare-foot" style="cursor:grab;">
+          <circle cx="${pFootHandle.x.toFixed(1)}" cy="${pFootHandle.y.toFixed(1)}" r="22" fill="transparent" />
+          <line x1="${pFootHandle.x.toFixed(1)}" y1="${(pFootHandle.y - 8).toFixed(1)}" x2="${pStance.x.toFixed(1)}" y2="${pStance.y.toFixed(1)}" stroke="#38d6ff" stroke-width="1.8" />
+          <rect x="${(pFootHandle.x - 28).toFixed(1)}" y="${(pFootHandle.y - 10).toFixed(1)}" width="56" height="20" rx="10" fill="rgba(12, 26, 56, 0.95)" stroke="#38d6ff" stroke-width="1.5" filter="url(#spGlow)" />
+          <text x="${pFootHandle.x.toFixed(1)}" y="${(pFootHandle.y + 3.5).toFixed(1)}" fill="#ffffff" font-size="9.5" font-weight="800" text-anchor="middle">${footTag} ${stance.toFixed(1)}</text>
+        </g>`;
 
       svg.innerHTML = html;
     }
+
+    // 綁定分頁 2 解Spare 球道拖拉與點選球瓶事件
+    (function initSpareDrag() {
+      const svg = document.getElementById('spareSvg');
+      svg.addEventListener('pointerdown', (e) => {
+        // 若直接點選上方 3D 球瓶，立刻鎖定該球瓶
+        const pinEl = e.target.closest('[data-pin]');
+        if (pinEl) {
+          selectSparePin(parseInt(pinEl.getAttribute('data-pin'), 10));
+          return;
+        }
+
+        const handle = e.target.closest('[data-drag]');
+        if (handle) {
+          spareDragging = handle.getAttribute('data-drag');
+        } else {
+          const pt = getSvgPoint(svg, e.clientX, e.clientY);
+          spareDragging = (pt.y > 235) ? 'spare-foot' : 'spare-arrow';
+        }
+
+        if (spareDragging === 'spare-arrow') {
+          spareDragMode = 'free';
+          updateSpareDragModeBadge();
+          document.querySelectorAll('#spPresetsWrap .chip').forEach(c => c.classList.remove('active-rose'));
+        }
+
+        svg.classList.add('dragging');
+        svg.setPointerCapture(e.pointerId);
+        handleSparePointer(e);
+      });
+
+      svg.addEventListener('pointermove', (e) => {
+        if (!spareDragging) return;
+        handleSparePointer(e);
+      });
+
+      const endDrag = () => {
+        spareDragging = null;
+        svg.classList.remove('dragging');
+      };
+      svg.addEventListener('pointerup', endDrag);
+      svg.addEventListener('pointercancel', endDrag);
+
+      function handleSparePointer(e) {
+        const pt = getSvgPoint(svg, e.clientX, e.clientY);
+        if (spareDragging === 'spare-foot') {
+          spStanceBoard = svgXToBoard(pt.x, 0);
+        } else if (spareDragging === 'spare-arrow') {
+          spArrowBoard = svgXToBoard(pt.x, 15);
+        }
+        renderSpare();
+      }
+    })();
 
     /* ================= 分頁 3 單局標會邏輯 ================= */
     let jiaScore = 255;
